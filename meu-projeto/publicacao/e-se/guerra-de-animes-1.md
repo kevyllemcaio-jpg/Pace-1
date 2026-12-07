@@ -1,6 +1,6 @@
 # GUERRA DE ANIMES #1 (3D, lutadores originais)
 
-**Arquivo:** `guerra-de-animes-1.mp4` (vertical 1080x1920, 3D a 24 fps, 30 s, **sem texto, sem legenda e sem capa**; só trilha e efeitos)
+**Arquivo:** `guerra-de-animes-1.mp4` (vertical 1080x1920, desenho 2D estilo anime a 30 fps, 32 s, **sem texto, sem legenda e sem capa**; só trilha e efeitos)
 
 **Lutadores originais em estilo anime.** Não uso personagens de animes existentes, para evitar reivindicação de direitos e strike.
 - **Kaito:** cabelo vermelho espetado, quimono laranja, poder de fogo.
