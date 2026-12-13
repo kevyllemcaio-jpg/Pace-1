@@ -36,14 +36,25 @@ const REC = path.join(__dirname, 'recursos');
 const tmp = fs.mkdtempSync(path.join(require('os').tmpdir(), 'edit-'));
 
 const dur0 = parseFloat(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', entrada]).toString());
-const usado = congelarEm ? parseFloat(congelarEm) : dur0; // trecho do original que vai ser usado
-const acel = duracaoAlvo ? usado / (parseFloat(duracaoAlvo) - (congelarEm ? FINAL : 0)) : parseFloat(opt('acelerar', '1'));
-const dur = usado / acel + (congelarEm ? FINAL : 0);
+const usado = congelarEm ? parseFloat(congelarEm) : dur0; // trecho do original usado até o final congelado
+const teaser = Math.min(parseFloat(opt('teaser', '0')), Math.max(0, (dur0 - usado) / 1.5)); // "spoiler" do resultado no começo
+const VEL_TEASER = 1.5;
+const foco = String(opt('foco', '0.5,0.45')).split(',').map(Number); // ponto (fração da imagem) onde o final aproxima
+const ZOOM_FIM = parseFloat(opt('zoom-final', '1.35'));
+// velocidades por trecho do original: --rapido "24-28:5" --lento "30.5-34.5:1.4"
+const faixas = (txt) => (txt && txt !== true ? String(txt).split(',').map((x) => { const [r, f] = x.split(':'); const [a, b] = r.split('-').map(Number); return { a, b, f: parseFloat(f) }; }) : []);
+const especiais = [...faixas(opt('rapido', null)), ...faixas(opt('lento', null))].filter((x) => x.a < usado).map((x) => ({ ...x, b: Math.min(x.b, usado) })).sort((x, y) => x.a - y.a);
+const durEsp = especiais.reduce((t, x) => t + (x.b - x.a), 0), durEspOut = especiais.reduce((t, x) => t + (x.b - x.a) / x.f, 0);
+const alvoMeio = duracaoAlvo ? parseFloat(duracaoAlvo) - (congelarEm ? FINAL : 0) - teaser : null;
+const acel = alvoMeio ? (usado - durEsp) / (alvoMeio - durEspOut) : parseFloat(opt('acelerar', '1')); // velocidade base
+const segs = []; { let t0 = 0; for (const x of especiais) { if (x.a > t0) segs.push({ a: t0, b: x.a, f: acel }); segs.push(x); t0 = x.b; } if (t0 < usado) segs.push({ a: t0, b: usado, f: acel }); }
+const dur = teaser + segs.reduce((t, x) => t + (x.b - x.a) / x.f, 0) + (congelarEm ? FINAL : 0);
+const mapa = (t) => { let o = teaser; for (const x of segs) { if (t < x.b) return o + (t - x.a) / x.f; o += (x.b - x.a) / x.f; } return o; };
 const temAudio = execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'a', '-show_entries', 'stream=index', '-of', 'csv=p=0', entrada]).toString().trim() !== '';
 
 // 1) cortes do vídeo (para piscar a linha branca)
 const det = spawnSync('ffmpeg', ['-i', entrada, '-vf', (recorte ? `crop=${recorte},` : '') + "select='gt(scene,0.32)',showinfo", '-f', 'null', '-'], { encoding: 'utf8' }).stderr;
-const cortes = [...det.matchAll(/pts_time:([\d.]+)/g)].map((m) => parseFloat(m[1]) / acel).filter((t) => t > 0.3 && t < dur - FINAL);
+const cortes = [...det.matchAll(/pts_time:([\d.]+)/g)].map((m) => parseFloat(m[1])).filter((t) => t < usado).map(mapa).filter((t) => t > teaser + 0.3 && t < dur - FINAL);
 
 // 2) camadas gráficas (título e final animado) desenhadas no navegador
 const b64 = (f) => 'data:image/png;base64,' + fs.readFileSync(path.join(REC, f)).toString('base64');
@@ -96,10 +107,21 @@ const html = (corpo) => `<html><head>${estilo}</head><body>${corpo}</body></html
   if (musica) ins.push('-stream_loop', '-1', '-i', musica);
   const iT = titulo ? 1 : null, iF = titulo ? 2 : 1, iM = musica ? iF + 1 : null;
   const linhas = cortes.map((c, n) => `drawbox=x=${120 + ((n * 397) % 840)}:y=${BY}:w=5:h=${BH}:color=white@0.85:t=fill:enable='between(t,${c.toFixed(3)},${(c + 2 / FPS).toFixed(3)})'`).join(',');
-  let v = `[0:v]${recorte ? `crop=${recorte},` : ''}setpts=PTS/${acel},fps=${FPS},${congelarEm ? `trim=0:${(usado / acel).toFixed(3)},setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration=${FINAL},` : ''}scale=${Math.round(W * 1.04)}:${Math.round(BH * 1.04)}:force_original_aspect_ratio=increase,crop=${W}:${BH}:x='(iw-ow)/2+if(between(t,${(dur - FINAL).toFixed(2)},${(dur - FINAL + 0.4).toFixed(2)}),14*sin(t*95),0)':y='(ih-oh)/2+if(between(t,${(dur - FINAL).toFixed(2)},${(dur - FINAL + 0.4).toFixed(2)}),10*cos(t*83),0)',` +
-    `eq=saturation=1.65:contrast=1.1:brightness=0.015,vibrance=intensity=0.25,unsharp=5:5:0.7,pad=${W}:${H}:0:${BY}:black${linhas ? ',' + linhas : ''}[base]`;
+  const partes = [...(teaser ? [{ a: usado, b: usado + teaser * VEL_TEASER, f: VEL_TEASER }] : []), ...segs];
+  const T0 = (dur - FINAL).toFixed(3), K = `clip((t-${T0})/0.3,0,1)`, Z = `(1+${(ZOOM_FIM - 1).toFixed(3)}*${K})`;
+  const treme = (amp, w) => `if(between(t,${T0},${(dur - FINAL + 0.4).toFixed(3)}),${amp}*sin(t*${w}),0)`;
+  const Wc = Math.round(W * 1.04 / 2) * 2, Hc = Math.round(BH * 1.04 / 2) * 2;
+  let v = `[0:v]${recorte ? `crop=${recorte},` : ''}fps=${FPS},split=${partes.length}${partes.map((_, n) => `[s${n}]`).join('')};` +
+    partes.map((x, n) => `[s${n}]trim=start=${x.a.toFixed(3)}:end=${x.b.toFixed(3)},setpts=(PTS-STARTPTS)/${x.f.toFixed(4)}[p${n}]`).join(';') + ';' +
+    `${partes.map((_, n) => `[p${n}]`).join('')}concat=n=${partes.length}:v=1:a=0,fps=${FPS},` +
+    `${congelarEm ? `tpad=stop_mode=clone:stop_duration=${FINAL},` : ''}` +
+    `scale=${Wc}:${Hc}:force_original_aspect_ratio=increase,crop=${Wc}:${Hc},` +
+    `scale=w='trunc(${Wc}*${Z}/2)*2':h='trunc(${Hc}*${Z}/2)*2':eval=frame,` +
+    `crop=${W}:${BH}:x='clip(iw*(0.5+(${foco[0]}-0.5)*${K})-ow/2+${treme(14, 95)},0,iw-ow)':y='clip(ih*(0.5+(${foco[1]}-0.5)*${K})-oh/2+${treme(10, 83)},0,ih-oh)',` +
+    `eq=saturation=1.65:contrast=1.1:brightness=0.015,vibrance=intensity=0.25,unsharp=5:5:0.7,pad=${W}:${H}:0:${BY}:black` +
+    `${linhas ? ',' + linhas : ''}${teaser ? `,drawbox=x=0:y=${BY}:w=${W}:h=${BH}:color=white@0.55:t=fill:enable='between(t,${teaser.toFixed(3)},${(teaser + 2 / FPS).toFixed(3)})'` : ''}[base]`;
   let ult = 'base';
-  if (titulo) { v += `;[base][${iT}:v]overlay=0:0:enable='lt(t,2.5)'[c1]`; ult = 'c1'; }
+  if (titulo) { v += `;[base][${iT}:v]overlay=0:0:enable='lt(t,${(teaser + 2.3).toFixed(2)})'[c1]`; ult = 'c1'; }
   v += `;[${ult}][${iF}:v]overlay=0:0:eof_action=pass[v]`;
   // áudio: música do usuário (preferida) e/ou som original acelerado; volume final -14 LUFS
   let a = '';

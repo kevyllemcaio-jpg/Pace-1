@@ -14,10 +14,22 @@ Este estilo foi copiado do vídeo de referência enviado em 13/12/2026.
 | Final (~1,8 s) | Vinheta **azul**, "?/10" grande em vermelho com contorno branco e emoji 3D grande que entra quicando | `--final "?/10"` (qualquer texto) |
 | Áudio | Só música, sem narração, comprimida, -14 LUFS | `--musica arquivo.mp3`; sem ela, usa o som do vídeo. `--manter-audio` mistura os dois |
 
+## Recursos de retenção (adicionados em 13/12)
+
+| Opção | O que faz |
+|---|---|
+| `--teaser 0.6` | Abre com 0,6 s do resultado (logo depois do congelamento), com um flash, e então volta ao começo. Como o final trava nesse mesmo ponto, o vídeo emenda em loop |
+| `--rapido "24-28:5"` / `--lento "30.5-34.5:1.4"` | Velocidade por trecho do original: passa voando nas partes paradas e deixa respirar os momentos-chave. O resto se ajusta para fechar a duração |
+| `--congelar-em 34.5` | Segundo do original em que a imagem trava e entra o final (fogo saindo) |
+| `--foco 0.42,0.42` / `--zoom-final 1.35` | Aproximação rápida no resultado quando a imagem trava, com tremor na batida |
+| `--duracao 17.04` | Duração total (a da música) |
+
 ## Uso
 
 ```bash
-node editor-estilo/editar.js MEU_VIDEO.mp4 --titulo "Canhão de *FOGO*..." --emoji caveira --final "?/10" --acelerar 1.5 --musica minha_musica.mp3
+node editor-estilo/editar.js MEU_VIDEO.mp4 --recorte 624:572:0:270 --duracao 17.04 --congelar-em 34.5 --teaser 0.6 \
+  --rapido "24-28:5" --lento "30.5-34.5:1.4" --foco 0.42,0.42 \
+  --titulo "Canhão de *FOGO* insano..." --emoji caveira --final "?/10" --musica musica.m4a
 ```
 
 - O resultado sai como `MEU_VIDEO-editado.mp4`, ou no caminho de `--saida`.
