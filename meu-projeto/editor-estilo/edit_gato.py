@@ -11,7 +11,7 @@ import json, os, subprocess, sys, tempfile
 
 ENT, SAI = sys.argv[1], sys.argv[2]
 MUSICA = sys.argv[3] if len(sys.argv) > 3 else None       # música escolhida (mp3/wav), opcional
-MUSICA_INI = float(sys.argv[4]) if len(sys.argv) > 4 else 0  # segundo da música onde começar
+MUSICA_INI = float(sys.argv[4]) if len(sys.argv) > 4 else 0  # >0: pula esse trecho da música; <0: música entra atrasada
 RAIZ = os.path.dirname(os.path.abspath(__file__)); PROJ = os.path.dirname(RAIZ)
 TMP = tempfile.mkdtemp(prefix='gato-')
 W, H, BY, BH, FPS = 1080, 1920, 234, 1452, 30
@@ -104,7 +104,7 @@ ins = ['-i', f'{TMP}/base.mov']
 for k in range(len(TEXTOS)): ins += ['-loop', '1', '-t', f'{TOTAL:.2f}', '-i', f'{TMP}/t{k}.png']
 iS0 = len(TEXTOS) + 1
 for nm, t0 in SFX: ins += ['-itsoffset', f'{max(0, t0):.3f}', '-i', ARQ[nm]]
-if MUSICA: ins += ['-ss', str(MUSICA_INI), '-i', MUSICA]
+if MUSICA: ins += (['-ss', str(MUSICA_INI)] if MUSICA_INI > 0 else []) + ['-i', MUSICA]
 
 fc = []; cur = '[0:v]'
 for k, (a, b, _h) in enumerate(TEXTOS):
@@ -112,10 +112,10 @@ for k, (a, b, _h) in enumerate(TEXTOS):
 fc.append(f"{cur}drawbox=x=0:y={BY}:w={W}:h={BH}:color=white@0.35:t=fill:enable='between(t,{RIP:.3f},{RIP + 0.06:.3f})'[v]")
 sfx = ''.join(f'[{iS0 + k}:a]' for k in range(len(SFX)))
 fc.append(f'{sfx}amix=inputs={len(SFX)}:normalize=0,volume=0.6[sfx]')
-fc.append('[0:a]volume=1.3[jogo]')
-mix = '[sfx][jogo]'
+fc.append(f"[0:a]volume={0.55 if MUSICA else 1.3}[jogo]")
+mix = '[jogo][sfx]'
 if MUSICA:
-    fc.append(f'[{iS0 + len(SFX)}:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=0.8,afade=t=out:st={TOTAL - 0.6:.2f}:d=0.6[mus]')
+    fc.append(f'[{iS0 + len(SFX)}:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=1.0'+(f',adelay={int(-MUSICA_INI*1000)}:all=1' if MUSICA_INI < 0 else '')+f',afade=t=out:st={TOTAL - 0.6:.2f}:d=0.6[mus]')
     mix += '[mus]'
 fc.append(f'{mix}amix=inputs={mix.count("[")}:normalize=0:duration=first,alimiter=limit=0.9,loudnorm=I=-14:TP=-1.2:LRA=11,atrim=0:{TOTAL:.3f}[a]')
 sh('ffmpeg', '-y', '-v', 'error', *ins, '-filter_complex', ';'.join(fc), '-map', '[v]', '-map', '[a]', '-t', f'{TOTAL:.3f}',
