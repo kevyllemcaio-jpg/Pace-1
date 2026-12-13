@@ -29,14 +29,16 @@ const titulo = opt('titulo', null), emoji = opt('emoji', 'caveira'), textoFinal 
 const musica = opt('musica', null), manterAudio = opt('manter-audio', false) === true;
 const recorte = opt('recorte', null); // "w:h:x:y" — parte útil do vídeo original (ex.: tirar faixas pretas que já existem)
 const duracaoAlvo = opt('duracao', null); // segundos: acelera o vídeo inteiro para caber nessa duração
+const congelarEm = opt('congelar-em', null); // segundo do vídeo ORIGINAL em que a imagem trava (fogo saindo) e entra o final
 const saida = opt('saida', path.join(path.dirname(entrada), path.basename(entrada, path.extname(entrada)) + '-editado.mp4'));
 const W = 1080, H = 1920, BY = 249, BH = 1428, FPS = 30, FINAL = 1.8;
 const REC = path.join(__dirname, 'recursos');
 const tmp = fs.mkdtempSync(path.join(require('os').tmpdir(), 'edit-'));
 
 const dur0 = parseFloat(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', entrada]).toString());
-const acel = duracaoAlvo ? dur0 / parseFloat(duracaoAlvo) : parseFloat(opt('acelerar', '1'));
-const dur = dur0 / acel;
+const usado = congelarEm ? parseFloat(congelarEm) : dur0; // trecho do original que vai ser usado
+const acel = duracaoAlvo ? usado / (parseFloat(duracaoAlvo) - (congelarEm ? FINAL : 0)) : parseFloat(opt('acelerar', '1'));
+const dur = usado / acel + (congelarEm ? FINAL : 0);
 const temAudio = execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'a', '-show_entries', 'stream=index', '-of', 'csv=p=0', entrada]).toString().trim() !== '';
 
 // 1) cortes do vídeo (para piscar a linha branca)
@@ -47,11 +49,11 @@ const cortes = [...det.matchAll(/pts_time:([\d.]+)/g)].map((m) => parseFloat(m[1
 const b64 = (f) => 'data:image/png;base64,' + fs.readFileSync(path.join(REC, f)).toString('base64');
 const imgEmoji = b64(emoji === 'fogo' ? 'fogo_3d.png' : 'caveira_3d.png');
 const fonte = (f) => 'data:font/ttf;base64,' + fs.readFileSync(path.join(REC, f)).toString('base64');
-const estilo = `<style>@font-face{font-family:Mont;src:url(${fonte('Montserrat.ttf')});font-weight:100 900}@font-face{font-family:Lilita;src:url(${fonte('LilitaOne.ttf')})}
+const estilo = `<style>@font-face{font-family:Mont;src:url(${fonte('OpenSans.ttf')});font-weight:300 800}@font-face{font-family:Lilita;src:url(${fonte('LilitaOne.ttf')})}
 *{margin:0}body{width:${W}px;height:${H}px;background:transparent;overflow:hidden;font-family:Mont,sans-serif}
-.t{position:absolute;font-weight:800;color:#fff;-webkit-text-stroke:10px #000;paint-order:stroke fill;white-space:nowrap;letter-spacing:.5px}
-.t b{display:inline-block;background:#E01B1B;border-radius:10px;padding:0 10px;margin:0 2px;-webkit-text-stroke:0;color:#fff;line-height:1.15}
-.f{position:absolute;left:0;right:0;text-align:center;font-family:Lilita,sans-serif;color:#F01E1E;-webkit-text-stroke:22px #fff;paint-order:stroke fill;filter:drop-shadow(0 0 2px #000) drop-shadow(0 6px 4px rgba(0,0,0,.55))}</style>`;
+.t{position:absolute;font-weight:800;color:#fff;-webkit-text-stroke:7px #1A1A1A;paint-order:stroke fill;white-space:nowrap;letter-spacing:-.5px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.45))}
+.t b{font-weight:800;color:#E3100F}
+.f{position:absolute;left:0;right:0;text-align:center;font-family:Lilita,sans-serif;color:#F2100E;-webkit-text-stroke:20px #0A0A0A;paint-order:stroke fill;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))}</style>`;
 const html = (corpo) => `<html><head>${estilo}</head><body>${corpo}</body></html>`;
 
 (async () => {
@@ -80,6 +82,7 @@ const html = (corpo) => `<html><head>${estilo}</head><body>${corpo}</body></html
       <div class="f" style="top:${BY + 170}px;font-size:170px;transform:scale(${k < 0.1 ? 1.4 - k * 4 : 1})">${textoFinal}</div>
       <div style="position:absolute;left:0;top:${BY}px;width:${W}px;height:${BH}px;overflow:hidden"><div style="position:absolute;left:${ox - 420 * (0.6 + anel * 0.5)}px;top:${oy - BY - 420 * (0.6 + anel * 0.5)}px;width:${840 * (0.6 + anel * 0.5)}px;height:${840 * (0.6 + anel * 0.5)}px;border-radius:50%;background:radial-gradient(circle,rgba(220,255,220,.0) 55%,rgba(220,255,220,.28) 70%,rgba(220,255,220,0) 72%);opacity:${1 - anel * 0.6}"></div></div>
       <img src="${imgEmoji}" style="position:absolute;left:${ox - s / 2}px;top:${oy - s / 2}px;width:${s}px;opacity:${op};filter:drop-shadow(0 18px 24px rgba(0,0,0,.45))">
+      ${k > 0.2 && k < 0.5 ? `<img src="${imgEmoji}" style="position:absolute;left:${ox - 360 * 1.9 / 2}px;top:${oy - 360 * 1.9 / 2 - 40}px;width:${360 * 1.9}px;opacity:${0.55 * (1 - (k - 0.2) / 0.3)}">` : ''}
       ${emoji === 'caveira' ? `<div style="position:absolute;left:${ox + olho - s * 0.12}px;top:${oy + olhoY - s * 0.12}px;width:${s * 0.24}px;height:${s * 0.24}px;border-radius:50%;background:radial-gradient(circle,#fff 0%,#FF2A2A 18%,rgba(255,0,0,.55) 40%,rgba(255,0,0,0) 70%);opacity:${op}"></div>` : ''}`));
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({ path: path.join(tmp, 'fim', `${String(i).padStart(3, '0')}.png`), omitBackground: true });
@@ -93,8 +96,8 @@ const html = (corpo) => `<html><head>${estilo}</head><body>${corpo}</body></html
   if (musica) ins.push('-stream_loop', '-1', '-i', musica);
   const iT = titulo ? 1 : null, iF = titulo ? 2 : 1, iM = musica ? iF + 1 : null;
   const linhas = cortes.map((c, n) => `drawbox=x=${120 + ((n * 397) % 840)}:y=${BY}:w=5:h=${BH}:color=white@0.85:t=fill:enable='between(t,${c.toFixed(3)},${(c + 2 / FPS).toFixed(3)})'`).join(',');
-  let v = `[0:v]${recorte ? `crop=${recorte},` : ''}setpts=PTS/${acel},fps=${FPS},scale=${W}:${BH}:force_original_aspect_ratio=increase,crop=${W}:${BH},` +
-    `eq=saturation=1.35:contrast=1.06:brightness=0.01,unsharp=5:5:0.6,pad=${W}:${H}:0:${BY}:black${linhas ? ',' + linhas : ''}[base]`;
+  let v = `[0:v]${recorte ? `crop=${recorte},` : ''}setpts=PTS/${acel},fps=${FPS},${congelarEm ? `trim=0:${(usado / acel).toFixed(3)},setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration=${FINAL},` : ''}scale=${Math.round(W * 1.04)}:${Math.round(BH * 1.04)}:force_original_aspect_ratio=increase,crop=${W}:${BH}:x='(iw-ow)/2+if(between(t,${(dur - FINAL).toFixed(2)},${(dur - FINAL + 0.4).toFixed(2)}),14*sin(t*95),0)':y='(ih-oh)/2+if(between(t,${(dur - FINAL).toFixed(2)},${(dur - FINAL + 0.4).toFixed(2)}),10*cos(t*83),0)',` +
+    `eq=saturation=1.65:contrast=1.1:brightness=0.015,vibrance=intensity=0.25,unsharp=5:5:0.7,pad=${W}:${H}:0:${BY}:black${linhas ? ',' + linhas : ''}[base]`;
   let ult = 'base';
   if (titulo) { v += `;[base][${iT}:v]overlay=0:0:enable='lt(t,2.5)'[c1]`; ult = 'c1'; }
   v += `;[${ult}][${iF}:v]overlay=0:0:eof_action=pass[v]`;
