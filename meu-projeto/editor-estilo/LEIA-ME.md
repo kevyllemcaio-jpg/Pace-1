@@ -10,7 +10,7 @@ Este estilo foi copiado do vídeo de referência enviado em 13/12/2026.
 | Cor | Bem saturada | `saturation 1.35`, `contrast 1.06`, nitidez (`unsharp`) |
 | Ritmo | Cortes rápidos, construção acelerada | `--acelerar` (ex.: 1.5); cortes detectados automaticamente |
 | Transição | Linha branca vertical fina piscando nos cortes | Linha branca de 5 px por 2 quadros em cada corte |
-| Título | Pequeno, no alto da faixa, branco com contorno preto, 1 palavra em vermelho, emoji embaixo, por ~2,5 s | `--titulo "Canhão de *FOGO*..."` (palavra entre * fica vermelha) e `--emoji caveira\|fogo` |
+| Título | Pequeno, no alto da faixa, branco com contorno preto, 1 palavra em vermelho, emoji embaixo, por ~2,5 s | `--titulo "Canhão de *FOGO*..."` (palavra entre * fica vermelha) e `--emoji braba\|caveira\|fogo` (padrão: braba) |
 | Final (~1,8 s) | Vinheta **azul**, "?/10" grande em vermelho com contorno branco e emoji 3D grande que entra quicando | `--final "?/10"` (qualquer texto) |
 | Áudio | Só música, sem narração, comprimida, -14 LUFS | `--musica arquivo.mp3`; sem ela, usa o som do vídeo. `--manter-audio` mistura os dois |
 

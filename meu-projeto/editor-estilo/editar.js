@@ -25,7 +25,7 @@ const args = process.argv.slice(2);
 const entrada = args.find((a, i) => !a.startsWith('--') && (i === 0 || !args[i - 1].startsWith('--')));
 const opt = (n, def) => { const i = args.indexOf('--' + n); return i >= 0 && args[i + 1] && !args[i + 1].startsWith('--') ? args[i + 1] : (i >= 0 ? true : def); };
 if (!entrada) { console.error('Uso: node editar.js ENTRADA.mp4 [--titulo "..."] [--emoji caveira] [--final "?/10"] [--musica x.mp3] [--acelerar 1.5] [--saida out.mp4]'); process.exit(1); }
-const titulo = opt('titulo', null), emoji = opt('emoji', 'caveira'), textoFinal = opt('final', '?/10');
+const titulo = opt('titulo', null), emoji = opt('emoji', 'braba'), textoFinal = opt('final', '?/10');
 const musica = opt('musica', null), manterAudio = opt('manter-audio', false) === true;
 const recorte = opt('recorte', null); // "w:h:x:y" — parte útil do vídeo original (ex.: tirar faixas pretas que já existem)
 const duracaoAlvo = opt('duracao', null); // segundos: acelera o vídeo inteiro para caber nessa duração
@@ -58,7 +58,8 @@ const cortes = [...det.matchAll(/pts_time:([\d.]+)/g)].map((m) => parseFloat(m[1
 
 // 2) camadas gráficas (título e final animado) desenhadas no navegador
 const b64 = (f) => 'data:image/png;base64,' + fs.readFileSync(path.join(REC, f)).toString('base64');
-const imgEmoji = b64(emoji === 'fogo' ? 'fogo_3d.png' : 'caveira_3d.png');
+const imgEmoji = b64(emoji === 'fogo' ? 'fogo_3d.png' : emoji === 'braba' ? 'caveira_braba.png' : 'caveira_3d.png');
+const esc = emoji === 'braba' ? 1.25 : 1; // a caveira braba tem margem para o brilho vermelho
 const fonte = (f) => 'data:font/ttf;base64,' + fs.readFileSync(path.join(REC, f)).toString('base64');
 const estilo = `<style>@font-face{font-family:Mont;src:url(${fonte('OpenSans.ttf')});font-weight:300 800}@font-face{font-family:Lilita;src:url(${fonte('LilitaOne.ttf')})}
 *{margin:0}body{width:${W}px;height:${H}px;background:transparent;overflow:hidden;font-family:Mont,sans-serif}
@@ -74,7 +75,7 @@ const html = (corpo) => `<html><head>${estilo}</head><body>${corpo}</body></html
   const camadas = [];
   if (titulo) {
     const t = String(titulo).replace(/\*([^*]+)\*/g, '<b>$1</b>');
-    await page.setContent(html(`<div class="t" style="left:72px;top:${BY + 128}px;font-size:52px">${t}</div><img src="${imgEmoji}" style="position:absolute;left:${300}px;top:${BY + 206}px;width:70px">`));
+    await page.setContent(html(`<div class="t" style="left:72px;top:${BY + 128}px;font-size:52px">${t}</div><img src="${imgEmoji}" style="position:absolute;left:${300 - (esc - 1) * 35}px;top:${BY + 206 - (esc - 1) * 35}px;width:${70 * esc}px">`));
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({ path: path.join(tmp, 'titulo.png'), omitBackground: true });
     camadas.push('titulo');
@@ -92,8 +93,8 @@ const html = (corpo) => `<html><head>${estilo}</head><body>${corpo}</body></html
     await page.setContent(html(`<div style="position:absolute;left:0;right:0;top:${BY}px;height:${BH}px;background:radial-gradient(ellipse 70% 62% at 50% 50%,rgba(30,90,255,0) 55%,rgba(30,90,255,.55) 100%);opacity:${op}"></div>
       <div class="f" style="top:${BY + 170}px;font-size:170px;transform:scale(${k < 0.1 ? 1.4 - k * 4 : 1})">${textoFinal}</div>
       <div style="position:absolute;left:0;top:${BY}px;width:${W}px;height:${BH}px;overflow:hidden"><div style="position:absolute;left:${ox - 420 * (0.6 + anel * 0.5)}px;top:${oy - BY - 420 * (0.6 + anel * 0.5)}px;width:${840 * (0.6 + anel * 0.5)}px;height:${840 * (0.6 + anel * 0.5)}px;border-radius:50%;background:radial-gradient(circle,rgba(220,255,220,.0) 55%,rgba(220,255,220,.28) 70%,rgba(220,255,220,0) 72%);opacity:${1 - anel * 0.6}"></div></div>
-      <img src="${imgEmoji}" style="position:absolute;left:${ox - s / 2}px;top:${oy - s / 2}px;width:${s}px;opacity:${op};filter:drop-shadow(0 18px 24px rgba(0,0,0,.45))">
-      ${k > 0.2 && k < 0.5 ? `<img src="${imgEmoji}" style="position:absolute;left:${ox - 360 * 1.9 / 2}px;top:${oy - 360 * 1.9 / 2 - 40}px;width:${360 * 1.9}px;opacity:${0.55 * (1 - (k - 0.2) / 0.3)}">` : ''}
+      <img src="${imgEmoji}" style="position:absolute;left:${ox - s * esc / 2}px;top:${oy - s * esc / 2}px;width:${s * esc}px;opacity:${op};filter:drop-shadow(0 18px 24px rgba(0,0,0,.45))">
+      ${k > 0.2 && k < 0.5 ? `<img src="${imgEmoji}" style="position:absolute;left:${ox - 360 * 1.9 * esc / 2}px;top:${oy - 360 * 1.9 * esc / 2 - 40}px;width:${360 * 1.9 * esc}px;opacity:${0.55 * (1 - (k - 0.2) / 0.3)}">` : ''}
       ${emoji === 'caveira' ? `<div style="position:absolute;left:${ox + olho - s * 0.12}px;top:${oy + olhoY - s * 0.12}px;width:${s * 0.24}px;height:${s * 0.24}px;border-radius:50%;background:radial-gradient(circle,#fff 0%,#FF2A2A 18%,rgba(255,0,0,.55) 40%,rgba(255,0,0,0) 70%);opacity:${op}"></div>` : ''}`));
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({ path: path.join(tmp, 'fim', `${String(i).padStart(3, '0')}.png`), omitBackground: true });
