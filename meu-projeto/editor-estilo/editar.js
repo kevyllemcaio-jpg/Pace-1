@@ -58,8 +58,8 @@ const cortes = [...det.matchAll(/pts_time:([\d.]+)/g)].map((m) => parseFloat(m[1
 
 // 2) camadas gráficas (título e final animado) desenhadas no navegador
 const b64 = (f) => 'data:image/png;base64,' + fs.readFileSync(path.join(REC, f)).toString('base64');
-const imgEmoji = b64(emoji === 'fogo' ? 'fogo_3d.png' : emoji === 'braba' ? 'caveira_braba.png' : 'caveira_3d.png');
-const esc = emoji === 'braba' ? 1.25 : 1; // a caveira braba tem margem para o brilho vermelho
+const imgEmoji = b64(emoji === 'fogo' ? 'fogo_3d.png' : emoji === 'braba' ? 'caveira_braba.png' : emoji === 'ossos' ? 'caveira_ossos_braba.png' : 'caveira_3d.png');
+const esc = emoji === 'braba' || emoji === 'ossos' ? 1.25 : 1; // a caveira braba tem margem para o brilho vermelho
 const fonte = (f) => 'data:font/ttf;base64,' + fs.readFileSync(path.join(REC, f)).toString('base64');
 const estilo = `<style>@font-face{font-family:Mont;src:url(${fonte('OpenSans.ttf')});font-weight:300 800}@font-face{font-family:Lilita;src:url(${fonte('LilitaOne.ttf')})}
 *{margin:0}body{width:${W}px;height:${H}px;background:transparent;overflow:hidden;font-family:Mont,sans-serif}
