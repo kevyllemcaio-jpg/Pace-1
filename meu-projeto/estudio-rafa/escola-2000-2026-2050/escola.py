@@ -37,16 +37,16 @@ cyl('lapis0', 0.025, 0.6, (X0 - 0.5, 0.25, 1.44), mat('lapisAm', '#f2c230', 0.5)
 cube('janela0', (2.4, 0.12, 2.0), (X0 - 5.2, 4.8, 4.2), emis('janelaLuz', '#fff1d6', 1.5), 0.02)
 # ================= 2026 (x=50): sala colorida
 X1 = 50
-cube('piso1', (14, 14, 0.2), (X1, 2, -0.1), mat('pisoVinil', '#e9e2d8', 0.5), 0)
+cube('piso1', (14, 14, 0.2), (X1, 2, -0.1), mat('pisoVinil', '#f2c14e', 0.5), 0)
 cube('parede1', (14, 0.3, 8), (X1, 5, 4), mat('paredeTurq', '#5ec7c2', 0.8), 0)
 for i, c in enumerate(('#ff6b9a', '#ffd23f', '#7b61ff', '#3fd17a')): cube(f'painel1{i}', (1.4, 0.1, 1.4), (X1 - 4.5 + i * 3, 4.82, 5.2 + (i % 2) * 0.6), mat('pn' + c, c, 0.6), 0.08, rot=(0, R(8 * (-1) ** i), 0))
 for i, c in enumerate(('#ff6b9a', '#ffd23f', '#7b61ff')): sphere(f'bola1{i}', 0.35, (X1 - 4.5 + i * 0.9, 4.6, 1.2), mat('bl' + c, c, 0.4))
 cube('telao1', (4.6, 0.12, 2.6), (X1 - 0.5, 4.78, 3.9), mat('telaoMold', '#1d1d24', 0.3), 0.05)
 cube('telaoTela1', (4.3, 0.05, 2.3), (X1 - 0.5, 4.7, 3.9), emis('telaoLuz', '#7fb5ff', 1.6), 0.01)
 for k, (c, x, z, s) in enumerate((('#ffd23f', -1.6, 4.4, 0.4), ('#ff6b9a', 0.2, 3.6, 0.55), ('#3fd17a', 1.2, 4.5, 0.35))): sphere(f'formaT{k}', s, (X1 - 0.5 + x, 4.62, z), emis('ft' + c, c, 2.5), scale=(1, 0.2, 1))
-cube('mesa1', (2.4, 1.4, 0.1), (X1, 0.4, 1.35), mat('mesaBranca', '#f7f7fa', 0.3), 0.04)
+cube('mesa1', (2.4, 1.4, 0.1), (X1, 0.4, 1.35), mat('mesaAzulClaro', '#8fb8ff', 0.4), 0.04)
 for sx in (-1, 1): cube(f'peM1{sx}', (0.08, 1.2, 1.3), (X1 + sx * 1.1, 0.4, 0.65), mat('peRosa', '#ff6b9a', 0.4), 0.03)
-cube('painelM1', (2.3, 0.08, 1.05), (X1, -0.25, 0.82), mat('mesaBranca', '#f7f7fa', 0.3), 0.03)
+cube('painelM1', (2.3, 0.08, 1.05), (X1, -0.25, 0.82), mat('mesaAzulClaro', '#8fb8ff', 0.4), 0.03)
 cube('assento1', (1.3, 1.1, 0.14), (X1, 1.45, 0.62), mat('cadeiraAz', '#3a86ff', 0.4), 0.06)
 cyl('peA1', 0.07, 0.62, (X1, 1.45, 0.31), mat('cromo', '#c9cfd6', 0.2, 0.9), bevel=0)
 mochila1 = cube('mochila1', (0.8, 0.5, 1.0), (X1 + 1.7, -0.2, 0.5), mat('mochilaLaranja', '#ff7a1a', 0.5), 0.18)
@@ -58,8 +58,8 @@ for k, c in enumerate(('#ffd23f', '#ff6b9a', '#3fd17a', '#ffffff')): cube(f'tabI
 cube('janela1', (2.4, 0.12, 2.0), (X1 - 5.2, 4.8, 4.2), emis('janelaLuz', '#fff1d6', 1.5), 0.02)
 # ================= 2050 (x=100): sala do futuro
 X2 = 100
-cube('piso2', (14, 14, 0.2), (X2, 2, -0.1), mat('pisoBrilho', '#e8ecf5', 0.15, 0.2), 0)
-cube('parede2', (14, 0.3, 8), (X2, 5, 4), mat('paredeFut', '#dfe6f2', 0.3), 0)
+cube('piso2', (14, 14, 0.2), (X2, 2, -0.1), mat('pisoFut', '#3a4a7a', 0.4), 0)
+cube('parede2', (14, 0.3, 8), (X2, 5, 4), mat('paredeFut', '#2a2f55', 0.5), 0)
 for k in range(5): cube(f'neon2{k}', (14, 0.06, 0.07), (X2, 4.82, 1.2 + k * 1.4), emis('neon' + str(k % 2), ['#00e5ff', '#ff3df2'][k % 2], 6), 0)
 cube('neonChao2', (0.07, 14, 0.04), (X2 - 3, 2, 0.02), emis('neon0', '#00e5ff', 6), 0); cube('neonChao3', (0.07, 14, 0.04), (X2 + 3, 2, 0.02), emis('neon1', '#ff3df2', 6), 0)
 holo = empty('holo', (X2, 0.6, 2.6)); holos = []
@@ -75,12 +75,12 @@ sphere('nucleo2', 0.09, (X2, 0.9, 3.9), emis('nuc', '#ff6bf0', 8))
 cyl('plataforma2', 1.2, 0.1, (X2, 0.3, 0.05), emis('plat', '#7ff7ff', 2), bevel=0.03)
 part = [sphere(f'part{i}', 0.04, (X2 + math.cos(i) * 3, 1 + math.sin(i * 1.3) * 2, 1 + (i % 7) * 0.6), emis('partM', '#bff8ff', 8)) for i in range(24)]
 # ================= Rafa
-RAFA = dict(skin='#F1C9A5', top='#F7F7F7', top2='#E2E2E8', pants='#2D3B55', sole='#F2F2F2', hair='#1F7BFF', faces='rafa', quiff=1, spiky=1, phones=1, nobolt=1, headsc=0.82)
+RAFA = dict(skin='#F1C9A5', top='#F7F7F7', top2='#E2E2E8', pants='#2D3B55', sole='#F2F2F2', hair='#1F7BFF', faces='rafa', quiff=1, spiky=1, phones=1, nobolt=1, headsc=1.0)
 Rf = make('rafa', RAFA)
 PHONES = [o for o in bpy.data.objects if o.name.startswith(('rafa_band2', 'rafa_cup', 'rafa_pad'))]
 visor = cube('visor', (0.86, 0.06, 0.24), (0, -0.44, 0.48), glassm('visorM', '#38f3ff', 0.55, 3.5), 0.05, Rf.J['head'])
 # ================= luz / câmera
-sun = bpy.data.objects.new('sol', bpy.data.lights.new('sol', 'SUN')); S.collection.objects.link(sun); sun.rotation_euler = (R(55), 0, R(-35))
+sun = bpy.data.objects.new('sol', bpy.data.lights.new('sol', 'SUN')); S.collection.objects.link(sun); sun.rotation_euler = (R(40), 0, R(-25))
 def area(n, loc, rot, e, col, size=4):
     bpy.ops.object.light_add(type='AREA', location=loc, rotation=rot); L = bpy.context.object; L.name = n; L.data.energy = e; L.data.color = col; L.data.size = size; return L
 LZ = {0: [area('k0', (X0 + 3, -4, 5), (R(55), 0, R(35)), 700, (1, 0.86, 0.66)), area('r0', (X0 - 3, 3, 4), (R(-60), 0, R(200)), 250, (1, 0.9, 0.7))],
@@ -100,8 +100,8 @@ def head(x=0, y=0, z=0): Rf.J['head'].rotation_euler = (R(x), R(y), R(z))
 def era(k):
     for kk, Ls in LZ.items():
         for L in Ls: L.hide_render = kk != k
-    sun.data.energy = [2.2, 3.2, 2.0][k]; sun.data.color = [(1, 0.82, 0.6), (1, 0.98, 0.94), (0.8, 0.9, 1)][k]
-    BG.inputs['Color'].default_value = [(0.6, 0.5, 0.38, 1), (0.75, 0.85, 1, 1), (0.85, 0.92, 1, 1)][k]; BG.inputs['Strength'].default_value = 0.6
+    sun.data.energy = [2.6, 2.8, 2.2][k]; sun.data.color = [(1, 0.95, 0.85), (1, 1, 1), (0.92, 0.96, 1)][k]; sun.data.angle = 0.02
+    BG.inputs['Color'].default_value = [(0.75, 0.8, 0.9, 1), (0.8, 0.88, 1, 1), (0.85, 0.92, 1, 1)][k]; BG.inputs['Strength'].default_value = 0.55
     for o in PHONES: o.hide_render = k != 1
     visor.hide_render = k != 2
     for o in [tablet] + list(tablet.children_recursive): o.hide_render = k != 1
@@ -117,7 +117,7 @@ def cena(t):
         Rf.face(expr); Rf.root.location.z = SENTADO_Z + 0.03 * math.sin(lt * 1.2)
         pont_min.rotation_euler = (0, R(-lt * 6), 0)
         z = ez((lt - 3.5) / 0.6)
-        cam.location = lp((X0 + 0.4, -4.6, 2.6), (X0 + 0.1, -1.3, 2.45), z); tg.location = lp((X0, 1.3, 2.0), (X0, 1.3, 2.3), z); cam.data.lens = lp((30,), (45,), z)[0]
+        cam.location = lp((X0 + 0.4, -4.6, 2.6), (X0 + 0.1, -1.3, 2.45), z); tg.location = lp((X0, 1.3, 2.0), (X0, 1.3, 2.3), z); cam.data.lens = lp((30,), (38,), z)[0]
     elif k == 1:  # 2026: empolgado com tablet e fone, balançando no ritmo
         b = abs(math.sin(lt * 4.2)); Rf.place(X1, 1.35, SENTADO_Z + 0.06 * b, 0); legs(-90, -90)
         arms(60, -12, 60, -12); head(6 * b, 0, 8 * math.sin(lt * 2.1))
@@ -127,7 +127,7 @@ def cena(t):
         tabTela.data.materials[0].node_tree.nodes['Principled BSDF'].inputs['Emission Color'].default_value = [(0.3, 0.8, 0.95, 1), (1, 0.4, 0.6, 1), (0.5, 0.4, 1, 1), (0.25, 0.85, 0.45, 1)][int(lt * 2) % 4]
         Rf.face('piscando' if blink and lt < 2 else ('uau' if 2.3 < lt < 3.1 else 'feliz'))
         z = ez((lt - 3.6) / 0.5)
-        cam.location = lp((X1 - 0.6, -4.4, 2.9), (X1 + 0.1, -1.3, 2.5), z); tg.location = lp((X1, 1.2, 2.0), (X1, 1.3, 2.3), z); cam.data.lens = lp((30,), (45,), z)[0]
+        cam.location = lp((X1 - 0.6, -4.4, 2.9), (X1 + 0.1, -1.3, 2.5), z); tg.location = lp((X1, 1.2, 2.0), (X1, 1.3, 2.3), z); cam.data.lens = lp((30,), (38,), z)[0]
     else:  # 2050: em pé na plataforma, viseira, aula holográfica girando, comemora
         hop = max(0, math.sin(lt * 5.5)) * 0.35 if lt > 1.4 else 0
         Rf.place(X2, 0.3, 0.1 + hop, 0); legs(0, 0)
@@ -142,9 +142,25 @@ def cena(t):
         at.rotation_euler = (lt * 2, 0, lt); at2.rotation_euler = (R(60) + lt * 2, lt, 0)
         for i, p in enumerate(part): p.location.z = 0.5 + ((i * 0.37 + lt * 0.6) % 4)
         z = ez((lt - 3.6) / 0.5)
-        cam.location = lp((X2 + 0.6, -4.6, 2.3), (X2 + 0.1, -1.8, 2.7), z); tg.location = lp((X2, 0.4, 2.1), (X2, 0.3, 2.6 + (0.25 if lt > 1.4 else 0)), z); cam.data.lens = lp((28,), (42,), z)[0]
+        cam.location = lp((X2 + 0.6, -4.6, 2.3), (X2 + 0.1, -1.8, 2.7), z); tg.location = lp((X2, 0.4, 2.1), (X2, 0.3, 2.6 + (0.25 if lt > 1.4 else 0)), z); cam.data.lens = lp((28,), (36,), z)[0]
 def quadro(t):
     cena(t); k = 0 if t < SEG[0][1] else (1 if t < SEG[1][1] else 2); era(k)
+def roblox_style():
+    # visual de jogo: cantos retos, plástico liso, luz clara e chapada, sem desfoque, sem filme
+    for o in bpy.data.objects:
+        if o.type != 'MESH': continue
+        for m in o.modifiers:
+            if m.type == 'BEVEL': m.width = min(m.width, 0.025); m.segments = 1
+        for m in o.data.materials:
+            if m and m.use_nodes:
+                b = m.node_tree.nodes.get('Principled BSDF')
+                if b: b.inputs['Roughness'].default_value = 0.45; b.inputs['Metallic'].default_value = 0.0
+    cam.data.dof.use_dof = False
+    S.view_settings.view_transform = 'Standard'; S.view_settings.look = 'None'
+    S.cycles.max_bounces = 2
+    for Ls in LZ.values():
+        for L in Ls: L.data.energy *= 0.3; L.data.size = 1.0
+roblox_style()
 if __name__ == '__main__':
     import argparse; ap = argparse.ArgumentParser(); ap.add_argument('--part', default='0/1'); ap.add_argument('--frames', default=''); a = ap.parse_args()
     fr = [int(x) for x in a.frames.split(',')] if a.frames else list(range(int(TOTAL * FPS)))
