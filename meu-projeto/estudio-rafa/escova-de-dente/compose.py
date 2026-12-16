@@ -16,7 +16,7 @@ for sg in range(NS):
     ws = [w for w in W if w['seg'] == sg]; cur = []
     for w in ws:
         txt = ' '.join(x['texto'] for x in cur + [w])
-        if cur and (len(cur) >= 2 or len(txt) > 13 or cur[-1]['texto'][-1] in ',.:!?…'):
+        if cur and (len(cur) >= 2 or len(txt) > 13 or cur[-1]['texto'][-1] in ',.:!?…' or (len(cur) >= 1 and limpa(cur[-1]['texto']) in ('um', 'dois', 'três') and any(limpa(x['texto']) == 'número' for x in cur))):
             G.append(cur); cur = []
         cur.append(w)
     if cur: G.append(cur)
@@ -59,10 +59,10 @@ def frame(fi):
         d.rounded_rectangle((60, 1480, 60 + tw + 60, 1580), 26, fill=c, outline='black', width=6)
         d.text((90, 1530), nm, font=f_tag, fill='white', anchor='lm', stroke_width=3, stroke_fill='black')
     if sg in PISTA:
-        n = PISTA[sg]; k = min(1, tl / 0.15); r = int(95 * (0.5 + 0.5 * k)); cx, cy = 900, 230
+        n = PISTA[sg]; k = min(1, tl / 0.15); r = int(95 * (0.5 + 0.5 * k)); cx, cy = 910, 175
         d.ellipse((cx - r, cy - r, cx + r, cy + r), fill='#e8323c', outline='white', width=10)
         d.text((cx, cy + 4), str(n), font=f_num, fill='white', anchor='mm', stroke_width=4, stroke_fill='black')
-        texto_borda(d, (cx, cy + 140), 'PISTA', f_tag, 'white', 7)
+        texto_borda(d, (cx - 150, cy), 'PISTA', f_tag, 'white', 7)
     if sg == 11 or sg == 12:
         y0 = 1640
         for i, (nm, c) in enumerate([('NINA', '#ff5fb8'), ('PAI', '#e8323c'), ('LEO', '#2f9e44')]):
