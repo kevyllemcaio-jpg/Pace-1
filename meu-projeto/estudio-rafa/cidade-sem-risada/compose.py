@@ -27,6 +27,8 @@ for sg in range(NS):
 GT = []
 for i, g in enumerate(G):
     a = g[0]['inicio']; b = G[i + 1][0]['inicio'] if i + 1 < len(G) and G[i + 1][0]['seg'] == g[0]['seg'] else g[-1]['fim'] + 0.3
+    nx = [w['inicio'] for w in W if w['seg'] > g[0]['seg']]
+    if nx: b = min(b, nx[0] - 0.05)
     GT.append((a, b, g))
 def legenda(im, t, y0=1130):
     for a, b, g in GT:
