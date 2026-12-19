@@ -62,6 +62,8 @@ const SONS = {
   coracao: 'aevalsrc=0.9*sin(2*PI*55*t)*exp(-18*t)+0.7*sin(2*PI*50*(t-0.22))*exp(-18*(t-0.22))*gt(t\\,0.22):d=0.7',
   // choro: "uéééé" de bebê (vogal com vibrato)
   choro: 'aevalsrc=(0.3*sin(2*PI*(480+60*sin(2*PI*6*t))*t)+0.15*sin(2*PI*2*(480+60*sin(2*PI*6*t))*t))*(0.6+0.4*sin(2*PI*1.6*t))*min(1\\,t*8):d=1.6,lowpass=f=2500,afade=t=out:st=1.2:d=0.4',
+  // espirro: "a-a-TCHIM" (inspira + estouro de ar)
+  espirro: 'anoisesrc=d=0.9:c=pink:a=0.9,highpass=f=1200,volume=\'if(lt(t\\,0.3)\\,0.15*t/0.3\\,if(lt(t\\,0.34)\\,0\\,1.6*exp(-(t-0.34)*6)))\':eval=frame,lowpass=f=7000',
   fogo: 'anoisesrc=d=2.5:c=brown:a=0.9,lowpass=f=300,afade=t=in:d=0.3,afade=t=out:st=1.5:d=1.0,volume=2.2',
 };
 
