@@ -48,7 +48,7 @@ export function criarAcademia(ctx, de = 0, ate = Infinity) {
   const alunos = Array.from({ length: 8 }, () => criarStick(ELENCO.ALUNO));
   const prata = criarStick({ coroa: true, coroaCor: '#DCE6F2' });
   const TODOS = [teo, bia, duda, kael, diretor, dirPij, prof, ...mon, ...alunos, prata];
-  TODOS.forEach((p) => cena.add(p));
+  TODOS.forEach((p) => { cena.add(p); p.traverse((m) => { if (m.isMesh) m.receiveShadow = false; }); });
   // brilho dourado que fica no laço da Bia
   const brilhoLaco = new THREE.Sprite(new THREE.SpriteMaterial({ map: texBrilho(), color: '#FFD23F', transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }));
   brilhoLaco.scale.setScalar(0.45); bia.laco.add(brilhoLaco);
@@ -97,7 +97,20 @@ export function criarAcademia(ctx, de = 0, ate = Infinity) {
     const A = W(loc, pos), At = W(loc, alvo);
     const B = pos2 ? W(loc, pos2) : A.map((v, i) => mistura(v, At[i], 0.07));
     const Bt = alvo2 ? W(loc, alvo2) : At;
-    return (lt, b) => { const k = suave(lt / b.dur); return { pos: A.map((v, i) => mistura(v, B[i], k)), alvo: At.map((v, i) => mistura(v, Bt[i], k)) }; };
+    return (lt, b) => { const k = suave(lt / b.dur); const r = { pos: A.map((v, i) => mistura(v, B[i], k)), alvo: At.map((v, i) => mistura(v, Bt[i], k)) }; desocluir(r.pos, r.alvo, null); return r; };
+  }
+  /** Esconde (só neste quadro) quem estiver entre a câmera e o alvo. */
+  function desocluir(pos, alvo, alvoP) {
+    const A = new THREE.Vector3(...pos), Bv = new THREE.Vector3(...alvo); const dir = Bv.clone().sub(A); const dist = dir.length(); if (dist > 6) return; dir.normalize();
+    TODOS.forEach((p) => {
+      if (!p.visible || p === alvoP) return;
+      for (const y of [0.45, 1.15]) {
+        const v = new THREE.Vector3(p.position.x, p.position.y + y * p.scale.y, p.position.z).sub(A); const ao = v.dot(dir);
+        if (ao < 0.05 || ao > dist * 0.8) continue;
+        const perp = v.clone().addScaledVector(dir, -ao).length();
+        if ((perp - (y > 1 ? 0.3 : 0.2)) / ao < 0.62) { p.visible = false; break; }
+      }
+    });
   }
   const cabecaDe = (p) => new THREE.Vector3(p.position.x, p.position.y + 1.15 * p.scale.y, p.position.z);
   /** Câmera na frente do rosto de `p` (calculada na hora, segue a posição/rotação real). lado = giro (rad) em volta do personagem. */
@@ -106,7 +119,7 @@ export function criarAcademia(ctx, de = 0, ate = Infinity) {
       const h = cabecaDe(p); const a = p.rotation.y + lado;
       const k = zoom ? saida((lt - t0) / 0.25) : 1; const d = zoom ? mistura(dist * 2.4, dist, k) : dist;
       const tr = zoom && lt > t0 && lt - t0 < 0.5 ? Math.sin(lt * 70) * 0.012 * (1 - (lt - t0) / 0.5) : 0;
-      return { pos: [h.x + Math.sin(a) * d + tr, h.y + dy, h.z + Math.cos(a) * d], alvo: [h.x + tr, h.y + alvoDy, h.z] };
+      const r = { pos: [h.x + Math.sin(a) * d + tr, h.y + dy, h.z + Math.cos(a) * d], alvo: [h.x + tr, h.y + alvoDy, h.z] }; desocluir(r.pos, r.alvo, p); return r;
     };
   }
   /** Zoom de reação no personagem mais perto do ponto `rosto` (chega rápido, com tremidinha). */
@@ -129,7 +142,7 @@ export function criarAcademia(ctx, de = 0, ate = Infinity) {
     brilhoLaco.material.opacity = 0; corLaco.color.set('#FF5FA8');
     ['medidor', 'pedra', 'palco', 'purpurina', 'bolo', 'cacosPlaca', 'placaNova', 'incendio', 'raio'].forEach((k) => (P[k].visible = false));
     P.placaVelha.visible = true; P.cristal.scale.set(0.8, 2.0, 0.8); P.brilhoMedidor.material.opacity = 0.5; P.brilhoMedidor.scale.setScalar(2.5);
-    P.pedra.position.set(3.5, 0, -2.6); P.brilhoPedra.material.opacity = 0.35;
+    P.pedra.position.set(3.5, 0, -2.6); P.pedra.scale.set(1, 1, 1); P.brilhoPedra.material.opacity = 0.35;
     P.livros.children.forEach((b) => { const u = b.userData; b.position.set(u.x, u.y0, u.z); b.rotation.set(0, u.r, 0); });
     P.pena.position.set(L.sala, 0.68, -0.4); P.pena.rotation.set(0, 0.4, 0);
     P.mesaTeo.position.set(L.sala, 0, -0.6); P.mesaTeo.rotation.set(0, 0, 0);
@@ -236,8 +249,8 @@ export function criarAcademia(ctx, de = 0, ate = Infinity) {
     ap: (lt) => { P.luz('salao'); por(teo, 'salao', -0.9, 0, 0, { expr: lt < 1.0 ? 'deboche' : 'serio', bracos: lt < 1.0 ? 'abre' : 'normal' }); },
   });
   B('Dizem que, anos atrás, um aluno ficou forte demais e quase derrubou a torre inteira.', {
-    d: ['torre'], cam: cam('telhado', [1.8, 2.2, 4.2], [-2.2, 4.5, -10], [1.4, 2.6, 3.2]), sons: [{ em: 'derrubou', tipo: 'rachando' }, { em: 'torre', tipo: 'impacto' }],
-    ap: (lt, b) => { S.telhadoNoite(); const k = lim((lt - quando(b, 'derrubou')) / 1.2); por(alunos[7], 'telhado', -1.2, -4, 0.4, { bracos: 'cima', expr: 'choque', treme: true }); alunos[7].orbe(0.5 + k * 0.5); luzOrbe(alunos[7], 20); P.torre.rotation.z = Math.sin(lt * 30) * 0.01 * k + k * 0.05; },
+    d: ['torre'], cam: cam('telhado', [1.6, 2.8, 4.4], [-1.6, 3.6, -9], [1.2, 3.0, 3.2]), sons: [{ em: 'derrubou', tipo: 'rachando' }, { em: 'torre', tipo: 'impacto' }],
+    ap: (lt, b) => { S.telhadoNoite(); const k = lim((lt - quando(b, 'derrubou')) / 1.2); por(alunos[7], 'telhado', -1.4, -5, 0.4, { bracos: 'cima', expr: 'choque', treme: true, voa: true }, 2.2); alunos[7].orbe(0.5 + k * 0.5); luzOrbe(alunos[7], 20); P.torre.rotation.z = Math.sin(lt * 30) * 0.01 * k + k * 0.05; },
     fx: () => memoria(),
   });
   B('Desde então, quem passa do limite vai pra Pedra do Silêncio.', {
@@ -654,7 +667,7 @@ export function criarAcademia(ctx, de = 0, ate = Infinity) {
     d: ['verdadeiro', 'farsa'], cam: cam('salao', [-1.4, 1.5, 2.4], [0.3, 1.15, -0.8]),
     ap: (lt) => { P.luz('salao'); kaelChefe(kael, 'salao', 0.3, -0.8, Math.sin(lt * 0.8) * 0.8, { expr: 'serio', bracos: 'normal', andar: 0 }); },
   });
-  const fila = (lt) => { S.medicao(); P.brilhoMedidor.material.opacity = 0.8; P.brilhoMedidor.scale.setScalar(3.5 + Math.sin(lt * 5) * 0.4); kaelChefe(kael, 'salao', -1.2, -1.8, 0.6, { bracos: 'aponta', expr: 'deboche' }); [[1.0, -1.3], [1.75, -1.25], [2.5, -1.2], [3.25, -1.15]].forEach(([x, z], i) => por(i === 2 ? bia : alunos[5 + (i % 3)], 'salao', x, z, -Math.PI / 2 + (i === 2 ? 0.5 : 0), { expr: 'medo' })); };
+  const fila = (lt) => { S.medicao(); P.brilhoMedidor.material.opacity = 0.8; P.brilhoMedidor.scale.setScalar(3.5 + Math.sin(lt * 5) * 0.4); kaelChefe(kael, 'salao', -1.2, -1.8, 0.6, { bracos: 'aponta', expr: 'deboche' }); [[0.4, -1.3], [1.45, -1.25], [2.5, -0.95], [3.6, -1.15]].forEach(([x, z], i) => por(i === 2 ? bia : alunos[5 + (i % 3)], 'salao', x, z, -Math.PI / 2 + (i === 2 ? 0.5 : 0), { expr: 'medo' })); };
   B('Então ele começou a caça. Quem tivesse poder suspeito… ia pro Medidor de novo.', {
     d: ['caça', 'Medidor'], cam: cam('salao', [0.5, 2.0, 5.0], [0.5, 1.2, -1.6], [0.5, 1.8, 4.0]), sons: [{ em: 'caça', tipo: 'tum' }, { em: 'Medidor', tipo: 'brilho' }], ap: fila,
   });
@@ -667,7 +680,7 @@ export function criarAcademia(ctx, de = 0, ate = Infinity) {
     ap: (lt) => { fila(lt); brilhoLaco.material.opacity = 0.35 + 0.25 * Math.sin(lt * 5); },
   });
   B('A Bia.', {
-    d: ['Bia'], pausa: 0.4, cam: frente(bia, 1.1, 0.8, 0.2, 0.18, true), sons: [{ em: 'Bia', tipo: 'brilho' }, { em: 'Bia', tipo: 'tum', depois: 0.3 }],
+    d: ['Bia'], pausa: 0.4, cam: frente(bia, 1.5, 0.8, 0.15, 0.12, true), sons: [{ em: 'Bia', tipo: 'brilho' }, { em: 'Bia', tipo: 'tum', depois: 0.3 }],
     ap: (lt) => { fila(lt); brilhoLaco.material.opacity = 0.8; }, fx: (lt) => reacao(lt),
   });
 
@@ -777,7 +790,7 @@ export function criarAcademia(ctx, de = 0, ate = Infinity) {
   });
 
   // ===================== CENA 19 — A Pedra =====================
-  const salaoDourado = () => { julgamento(); P.medidor.visible = false; P.purpurina.visible = true; P.purpurina.children.forEach((c) => { const u = c.userData; c.position.set(L.salao + Math.cos(u.a) * u.v * 1.2, 0.03, -2.6 + Math.sin(u.a) * u.v * 1.2); }); kaelChefe(kael, 'salao', -1.6, -1.6, 0.6, { expr: 'choque' }); kael.anel.visible = kael.gema.visible = false; por(diretor, 'salao', -2.8, -2.6, 0.7, { expr: 'serio' }); };
+  const salaoDourado = () => { julgamento(); P.pedra.scale.set(1, 0.82, 1); P.medidor.visible = false; P.purpurina.visible = true; P.purpurina.children.forEach((c) => { const u = c.userData; c.position.set(L.salao + Math.cos(u.a) * u.v * 1.2, 0.03, -2.6 + Math.sin(u.a) * u.v * 1.2); }); kaelChefe(kael, 'salao', -1.6, -1.6, 0.6, { expr: 'choque' }); kael.anel.visible = kael.gema.visible = false; por(diretor, 'salao', -2.8, -2.6, 0.7, { expr: 'serio' }); };
   B('Aí o salão ficou em silêncio de novo. Regra é regra.', {
     d: ['silêncio', 'regra'], cam: cam('salao', [0, 2.4, 7], [0, 1.2, -2], [0, 2.1, 5.8]), sons: [{ em: 'Regra', tipo: 'tum' }],
     ap: () => { salaoDourado(); por(teo, 'salao', -0.3, 1.0, Math.PI, { expr: 'serio' }); por(bia, 'salao', 3.0, -1.9, 0.4, { expr: 'medo' }); },
@@ -791,17 +804,17 @@ export function criarAcademia(ctx, de = 0, ate = Infinity) {
     ap: () => { salaoDourado(); por(teo, 'salao', 3.4, -1.75, -1.4, { expr: 'serio' }); por(bia, 'salao', 2.6, -1.2, 0.4, { expr: 'medo' }); diretor.rotation.y = 1.4; },
   });
   B('E eu coloquei a mão na pedra. Ela começou a puxar minha luz.', {
-    d: ['pedra', 'luz'], cam: cam('salao', [3.2, 1.25, -0.4], [3.2, 1.0, -2.55], [3.2, 1.2, -0.8]), sons: [{ em: 'pedra', tipo: 'gargalo' }],
-    ap: (lt, b) => { salaoDourado(); por(teo, 'salao', 2.85, -2.55, Math.PI / 2, { bracos: 'segura1', expr: 'fechados', coroaBrilho: 0.6 }); const k = lim((lt - quando(b, 'puxar')) / 1.5); P.brilhoPedra.material.opacity = 0.6 + 0.3 * k; teo.orbe(0.12 * (1 - k)); const m = new THREE.Vector3(); teo.orbeObj.getWorldPosition(m); if (k > 0) fios([[m.x, m.y + 0.1, m.z]], [L.salao + 3.5, 1.25, -2.6], lt, '#FFD23F'); },
+    d: ['pedra', 'luz'], cam: cam('salao', [3.15, 1.15, 0.7], [3.15, 1.0, -2.55], [3.15, 1.12, 0.2]), sons: [{ em: 'pedra', tipo: 'gargalo' }],
+    ap: (lt, b) => { salaoDourado(); por(teo, 'salao', 2.85, -2.55, Math.PI / 2, { bracos: 'segura1', expr: 'fechados', coroaBrilho: 0.6 }); const k = lim((lt - quando(b, 'puxar')) / 1.5); P.brilhoPedra.material.opacity = 0.6 + 0.3 * k; teo.orbe(0.12 * (1 - k)); const m = new THREE.Vector3(); teo.orbeObj.getWorldPosition(m); if (k > 0) fios([[m.x, m.y + 0.1, m.z]], [L.salao + 3.5, 1.05, -2.6], lt, '#FFD23F'); },
   });
   B('Meus dedos ficaram cinza.', {
-    d: ['cinza'], cam: cam('salao', [3.3, 1.0, -1.5], [3.2, 0.92, -2.5], [3.28, 0.98, -1.75]), sons: [{ em: 'cinza', tipo: 'descarga' }],
+    d: ['cinza'], cam: cam('salao', [3.15, 0.98, -1.05], [3.15, 0.85, -2.55], [3.15, 0.95, -1.3]), sons: [{ em: 'cinza', tipo: 'descarga' }],
     ap: (lt, b) => { salaoDourado(); por(teo, 'salao', 2.85, -2.55, Math.PI / 2, { bracos: 'segura1', expr: 'triste', coroaBrilho: 0.2 }); teo.tingir('#7E7E7E', 0.75 * lim(lt / b.dur)); },
     fx: () => vinheta(0.65),
   });
   B('E aí… o Diretor segurou meu pulso.', {
-    d: ['pulso'], pausa: 0.4, cam: planos([[0, cam('salao', [3.0, 1.3, -0.2], [2.9, 1.0, -2.4])], [em('pulso'), frente(teo, 1.3, 0.6, 0.04, -0.03, true)]]), sons: [{ em: 'pulso', tipo: 'tum' }],
-    ap: (lt, b) => { salaoDourado(); por(teo, 'salao', 2.85, -2.55, Math.PI / 2, { bracos: 'segura1', expr: lt > quando(b, 'pulso') ? 'surpreso' : 'triste' }); teo.tingir('#7E7E7E', 0.75); const k = lim((lt - quando(b, 'Diretor')) / 0.7); por(diretor, 'salao', mistura(-1.0, 2.35, k), mistura(-1.0, -2.0, k), mistura(1.2, 2.3, k), { andar: k < 1 ? 1 : 0, bracos: 'aponta', expr: 'serio' }); },
+    d: ['pulso'], pausa: 0.4, cam: planos([[0, cam('salao', [4.9, 1.4, -0.3], [3.0, 1.0, -2.2])], [em('pulso'), frente(teo, 1.4, -0.9, 0.04, -0.03, true)]]), sons: [{ em: 'pulso', tipo: 'tum' }],
+    ap: (lt, b) => { salaoDourado(); por(teo, 'salao', 2.85, -2.55, Math.PI / 2, { bracos: 'segura1', expr: lt > quando(b, 'pulso') ? 'surpreso' : 'triste' }); teo.tingir('#7E7E7E', 0.75); const k = lim((lt - quando(b, 'Diretor')) / 0.7); por(diretor, 'salao', mistura(0.8, 2.95, k), mistura(0.2, -1.78, k), mistura(1.2, Math.PI, k), { andar: k < 1 ? 1 : 0, bracos: 'aponta', expr: 'serio' }); },
     fx: (lt, b) => (lt > quando(b, 'pulso') ? reacao(lt - quando(b, 'pulso')) : vinheta(0.6)),
   });
 
@@ -812,8 +825,8 @@ export function criarAcademia(ctx, de = 0, ate = Infinity) {
   });
   B('Aí ele contou. Que o aluno que quase derrubou a torre, anos atrás… era ele.', {
     d: ['torre', 'ele'], sons: [{ em: 'torre', tipo: 'rachando' }, { em: 'ele', tipo: 'impacto' }],
-    cam: planos([[0, frente(diretor, 1.7, 0.2)], [em('torre'), cam('telhado', [1.8, 2.2, 4.2], [-2.2, 4.5, -10], [1.4, 2.6, 3.2])]]),
-    ap: (lt, b) => { if (lt < quando(b, 'torre')) { salaoDourado(); por(diretor, 'salao', 4.2, -1.7, -0.4, { expr: 'triste' }); diretor.bigode.position.y = -0.15; diretor.bigode.rotation.z = 0.35; por(teo, 'salao', 3.5, -1.7, 0.6, { expr: 'surpreso' }); return; } S.telhadoNoite(); const k = lim((lt - quando(b, 'torre')) / 1); por(diretor, 'telhado', -1.2, -4, 0.4, { bracos: 'cima', expr: 'choque', treme: true }); diretor.scale.setScalar(0.85); diretor.orbe(0.5 + 0.5 * k); luzOrbe(diretor, 20); P.torre.rotation.z = Math.sin(lt * 30) * 0.01 + k * 0.05; },
+    cam: planos([[0, frente(diretor, 1.7, 0.2)], [em('torre'), cam('telhado', [1.6, 2.8, 4.4], [-1.6, 3.6, -9], [1.2, 3.0, 3.2])]]),
+    ap: (lt, b) => { if (lt < quando(b, 'torre')) { salaoDourado(); por(diretor, 'salao', 4.2, -1.7, -0.4, { expr: 'triste' }); diretor.bigode.position.y = -0.15; diretor.bigode.rotation.z = 0.35; por(teo, 'salao', 3.5, -1.7, 0.6, { expr: 'surpreso' }); return; } S.telhadoNoite(); const k = lim((lt - quando(b, 'torre')) / 1); por(diretor, 'telhado', -1.4, -5, 0.4, { bracos: 'cima', expr: 'choque', treme: true, voa: true }, 2.2); diretor.scale.setScalar(0.85); diretor.orbe(0.5 + 0.5 * k); luzOrbe(diretor, 20); P.torre.rotation.z = Math.sin(lt * 30) * 0.01 + k * 0.05; },
     fx: (lt, b) => (lt > quando(b, 'torre') ? memoria() : ''),
   });
   B('Que ele criou a regra por medo de si mesmo.', {
@@ -829,7 +842,7 @@ export function criarAcademia(ctx, de = 0, ate = Infinity) {
     ap: () => { salaoDourado(); por(teo, 'salao', 3.5, -1.7, 0.3, { expr: 'serio' }); kael.estado = { expr: 'vergonha', bracos: 'cobre' }; },
   });
   B('Ele quebrou a placa da regra ali mesmo.', {
-    d: ['quebrou', 'placa'], cam: cam('salao', [2.4, 2.0, 0.6], [0.3, 2.0, -6.2]), sons: [{ em: 'quebrou', tipo: 'vidro' }, { em: 'placa', tipo: 'quebra' }],
+    d: ['quebrou', 'placa'], cam: cam('salao', [2.6, 1.7, 0.9], [0.4, 1.7, -6.0]), sons: [{ em: 'quebrou', tipo: 'vidro' }, { em: 'placa', tipo: 'quebra' }],
     ap: (lt, b) => { salaoDourado(); por(diretor, 'salao', 0.9, -5.6, -0.3, { bracos: lt > quando(b, 'quebrou') ? 'empurra' : 'aponta', expr: 'bravo' }); diretor.bigode.position.y = -0.15; diretor.bigode.rotation.z = 0.35; const t0 = quando(b, 'quebrou') + 0.15; const f = Math.max(0, lt - t0); P.placaVelha.visible = f === 0; P.cacosPlaca.visible = f > 0; P.cacosPlaca.children.forEach((c) => { const u = c.userData; c.position.set(u.x * 0.6 + u.vx * f, u.y - 2.5 * f * f, 0.15 + f * 0.5); c.rotation.set(u.r * f, u.r + f * 4, f * 2); c.material.color.set(f > 0.6 ? '#FFF2A8' : '#FFE08A'); }); },
     fx: (lt, b) => flashOuro(0.35 * lim(1 - Math.abs(lt - quando(b, 'quebrou') - 0.2) / 0.3)),
   });
