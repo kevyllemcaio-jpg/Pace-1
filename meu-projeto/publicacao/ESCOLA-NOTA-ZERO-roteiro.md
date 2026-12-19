@@ -64,7 +64,7 @@ Short em animação 3D estilo bloco (Roblox-like) · 6 cenas · ~56 s · 9:16
 **Legenda:** NA SEGUNDA / PROVA DEIXEI / EM **BRANCO** / GANHEI DEZ / PELA LETRA / **BONITA** / NA TERCEIRA / ESCREVI SÓ / **BESTEIRA** / NOTA **UM** / EU TAVA / **QUASE** LÁ
 
 **Visual:**
-- 15:00 — Prova em branco, só o nome "RAFA" escrito em letra caprichada. Recebe carimbo "10 — LETRA LINDA". Rafa fica de boca aberta de choque. ⚠️ Use olhos arregalados com a boca FECHADA.
+- 15:00 — Prova em branco, só o nome "RAFA" escrito em letra caprichada. Recebe carimbo "10 — LETRA LINDA". Rafa congela de choque: olhos arregalados, boca FECHADA.
 - 20:00 — Rafa desenha um gato e uma pizza nas respostas.
 - 23:00 — A prova volta com um "1" vermelho. Rafa aperta o punho, quase sorrindo, determinado.
 
