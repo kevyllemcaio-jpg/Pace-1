@@ -129,6 +129,12 @@ const arquivoSom = (tipo) => gerarSom(tipo, pastaVoz);
   }
   const duracao = await page.evaluate(() => MOTOR.duracao());
   const inicios = await page.evaluate(() => MOTOR.inicios());
+  // --so-tempos: salva os inícios dos blocos (para montar a trilha por cena) e sai
+  if (args.includes('--so-tempos')) {
+    fs.writeFileSync(path.join(pastaSaida, `${nome}-tempos.json`), JSON.stringify({ duracao, inicios }));
+    console.log(`tempos: saida/${nome}-tempos.json (${duracao.toFixed(1)} s)`);
+    await browser.close(); servidor.close(); return;
+  }
   const desenhar = (t) => page.evaluate((t) => MOTOR.quadro(t), t);
 
   if (previa) {
