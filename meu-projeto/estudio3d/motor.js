@@ -240,7 +240,7 @@ export function iniciar(video) {
       }
     }
     if (b.camada) html += b.camada(lt, b);
-    if (b.corteSeco && i > 0 && lt < 0.14) html += `<div style="position:absolute;inset:0;background:#fff;opacity:${0.85 * (1 - lt / 0.14)}"></div>`;
+    if (b.corteSeco && !b.semFlash && !video.config.semFlash && i > 0 && lt < 0.14) html += `<div style="position:absolute;inset:0;background:#fff;opacity:${0.85 * (1 - lt / 0.14)}"></div>`;
     camada.innerHTML = limpo ? '' : html;
     // cenario2d?(lt, b): desenho 2D ATRÁS do 3D (personagem 3D na frente de cenário 2D; use cena.background = null)
     if (cenario2d) cenario2d.innerHTML = b.cenario2d ? b.cenario2d(lt, b) : '';
