@@ -15,17 +15,39 @@ function texCanvas(w, h, f) {
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 }
 
-// calça larga (perfil torneado): larga na coxa/canela, presa no tornozelo
-const PERFIL_CALCA = [[0.001, -0.38], [0.05, -0.385], [0.062, -0.35], [0.086, -0.29], [0.09, -0.18], [0.082, -0.06], [0.072, 0.02], [0.001, 0.03]].map(([r, y]) => new THREE.Vector2(r, y));
-const GEO_CALCA = new THREE.LatheGeometry(PERFIL_CALCA, 20);
+// calça larga em duas partes (coxa + canela), com joelho articulado
+const V2 = (a) => a.map(([r, y]) => new THREE.Vector2(r, y));
+const GEO_COXA = new THREE.LatheGeometry(V2([[0.001, -0.215], [0.08, -0.21], [0.09, -0.12], [0.082, -0.05], [0.072, 0.02], [0.001, 0.03]]), 20);
+const GEO_CANELA = new THREE.LatheGeometry(V2([[0.001, -0.18], [0.05, -0.185], [0.062, -0.15], [0.086, -0.09], [0.088, -0.02], [0.082, 0.01], [0.001, 0.02]]), 20);
+const cap = (r, h) => new THREE.CapsuleGeometry(r, h, 6, 14);
+const esf = (r) => new THREE.SphereGeometry(r, 18, 12);
+/** Cotovelos: troca o braço inteiriço por braço + antebraço (p.antebracos[i], rotation.x negativo = dobra). */
+function articularBracos(p) {
+  p.antebracos = p.bracos.map((b) => {
+    const mat = b.children[0].material, maoMat = b.children[1].material;
+    b.children[0].visible = false; b.children[1].visible = false;
+    if (p.anel) p.anel.visible = p.gema.visible = false;
+    b.add(malha(cap(0.041, 0.11), mat, [0, -0.09, 0]));
+    const a = new THREE.Group(); a.position.y = -0.185; b.add(a);
+    a.add(malha(esf(0.04), mat));
+    a.add(malha(cap(0.038, 0.11), mat, [0, -0.085, 0]));
+    a.add(malha(esf(0.056), maoMat, [0, -0.19, 0]));
+    return a;
+  });
+}
 function calcaLarga(p, cor, corTornozelo) {
   const mat = new THREE.MeshToonMaterial({ color: cor, gradientMap: GRAD() });
-  p.pernas.forEach((g, i) => {
-    g.children[0].visible = false; // perna fina original
-    g.add(malha(GEO_CALCA, mat, [0, 0, 0], [1, 1, 1.05]));
-    // dobras do tecido
-    g.add(malha(new THREE.TorusGeometry(0.083, 0.008, 6, 20), mat, [0, -0.2, 0], [1, 1, 1], [Math.PI / 2, 0, 0], 0.004));
-    g.add(malha(new THREE.CylinderGeometry(0.05, 0.05, 0.05, 16), M(corTornozelo), [0, -0.355, 0], [1, 1, 1], [0, 0, 0], 0.008));
+  p.canelas = []; p.pes = [];
+  p.pernas.forEach((g) => {
+    const peMat = g.children[1].material;
+    g.children[0].visible = false; g.children[1].visible = false; // perna fina e pé originais
+    g.add(malha(GEO_COXA, mat, [0, 0, 0], [1, 1, 1.05]));
+    const c = new THREE.Group(); c.position.y = -0.2; g.add(c);
+    c.add(malha(esf(0.086), mat, [0, 0, 0], [1, 0.8, 1.05], [0, 0, 0], 0.01));
+    c.add(malha(GEO_CANELA, mat, [0, 0, 0], [1, 1, 1.05]));
+    c.add(malha(new THREE.CylinderGeometry(0.05, 0.05, 0.05, 16), M(corTornozelo), [0, -0.16, 0], [1, 1, 1], [0, 0, 0], 0.008));
+    const pe = malha(new THREE.SphereGeometry(0.07, 20, 14), peMat, [0, -0.195, 0.035], [0.95, 0.55, 1.35]); c.add(pe);
+    p.canelas.push(c); p.pes.push(pe);
   });
   // quadril (cós da calça)
   p.tronco.add(malha(new THREE.CylinderGeometry(0.128, 0.14, 0.12, 22), mat, [0, -0.01, 0], [1, 1, 0.86]));
@@ -81,6 +103,7 @@ function bichoRoxo() {
 
 export function vestirPreto(p) {
   p.tronco.children[0].material = M('#1E1F26');          // camiseta preta justa
+  articularBracos(p);
   mangas(p, '#1E1F26', 0.12);
   calcaLarga(p, '#ECECF2', '#1B1B22');
   p.tronco.add(malha(new THREE.CylinderGeometry(0.134, 0.134, 0.045, 22), M('#16161C'), [0, 0.035, 0], [1, 1, 0.87], [0, 0, 0], 0.008)); // faixa preta
@@ -88,8 +111,8 @@ export function vestirPreto(p) {
   const bicho = bichoRoxo(); p.corpo.add(bicho); p.bicho = bicho;
   const lam = lamina();
   // na mão direita (bracos[0]); aponta para frente/baixo com o braço solto
-  lam.position.set(0, -0.37, 0.02); lam.rotation.set(0, -Math.PI / 2, -1.25);
-  p.bracos[0].add(lam); p.lamina = lam;
+  lam.position.set(0, -0.19, 0.02); lam.rotation.set(0, -Math.PI / 2, -1.25);
+  p.antebracos[0].add(lam); p.lamina = lam;
   return p;
 }
 
@@ -107,6 +130,7 @@ export function vestirRosa(p) {
   const pele = new THREE.MeshToonMaterial({ map: listras, gradientMap: GRAD() });
   p.tronco.children[0].material = pele;
   p.bracos.forEach((b) => (b.children[0].material = pele));
+  articularBracos(p);
   // rosto: linhas azuis verticais (do topo da testa até o queixo), atrás dos olhos
   const cabTex = texCanvas(512, 256, (g, w, h) => {
     g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, w, h);
@@ -128,7 +152,7 @@ export function vestirRosa(p) {
   p.tronco.add(malha(new THREE.CylinderGeometry(0.136, 0.136, 0.05, 22), verde, [0, 0.03, 0], [1, 1, 0.87], [0, 0, 0], 0.008));
   p.tronco.add(malha(new THREE.BoxGeometry(0.045, 0.16, 0.02), verde, [-0.07, -0.05, 0.11], [1, 1, 1], [0.1, 0, -0.25], 0.006));
   // pulseiras de contas (azul-escuro)
-  p.bracos.forEach((b) => b.add(malha(new THREE.TorusGeometry(0.05, 0.014, 6, 16), M('#22306E'), [0, -0.31, 0], [1, 1, 1], [Math.PI / 2, 0, 0], 0.004)));
+  p.antebracos.forEach((b) => b.add(malha(new THREE.TorusGeometry(0.05, 0.014, 6, 16), M('#22306E'), [0, -0.13, 0], [1, 1, 1], [Math.PI / 2, 0, 0], 0.004)));
   // cabelo rosa espetado
   const cab = new THREE.Group(); p.cabeca.add(cab);
   const corCab = new THREE.MeshToonMaterial({ color: '#FF4F93', gradientMap: GRAD() });

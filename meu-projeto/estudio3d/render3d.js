@@ -137,6 +137,17 @@ const arquivoSom = (tipo) => gerarSom(tipo, pastaVoz);
   }
   const desenhar = (t) => page.evaluate((t) => MOTOR.quadro(t), t);
 
+  // --quadros=1.2,3.4  -> um PNG em cada instante (para conferir impactos)
+  const quadrosArg = args.find((a) => a.startsWith('--quadros='));
+  if (quadrosArg) {
+    for (const t of quadrosArg.split('=')[1].split(',').map(Number)) {
+      await desenhar(t);
+      const arq = path.join(pastaSaida, `${nome}-t${t.toFixed(2)}.png`);
+      await page.screenshot({ path: arq });
+      console.log(arq);
+    }
+    await browser.close(); servidor.close(); return;
+  }
   if (previa) {
     for (let i = 0; i < inicios.length; i++) {
       const fim = i + 1 < inicios.length ? inicios[i + 1] : duracao;
