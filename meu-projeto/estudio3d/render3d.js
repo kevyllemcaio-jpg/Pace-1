@@ -247,6 +247,8 @@ const arquivoSom = (tipo) => gerarSom(tipo, pastaVoz);
   if (narr) faixas.push([path.join(__dirname, 'narracao', narr.audio), 0, 1.0]);
   sons.forEach((s) => SONS[s.tipo] && faixas.push([arquivoSom(s.tipo), Math.max(0, s.t), 0.55]));
   const entradas = ['-i', semAudio];
+  // sem voz e sem efeitos (ex.: o áudio entra depois): faixa de silêncio para o amix não falhar
+  if (!faixas.length) { const silencio = path.join(pastaVoz, 'silencio.wav'); if (!fs.existsSync(silencio)) ffmpeg(['-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=mono', '-t', '1', silencio]); faixas.push([silencio, 0, 1]); }
   faixas.forEach(([a]) => entradas.push('-i', a));
   const filtro =
     faixas.map(([, ini, vol], i) => `[${i + 1}:a]aresample=44100,${ini < 0 ? `atrim=start=${(-ini).toFixed(3)},asetpts=PTS-STARTPTS,` : ''}volume=${vol},adelay=${Math.round(Math.max(0, ini) * 1000)}:all=1[s${i}]`).join(';') +
