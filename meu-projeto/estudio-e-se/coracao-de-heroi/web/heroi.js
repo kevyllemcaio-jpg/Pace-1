@@ -1,7 +1,8 @@
 // extras for "E se você recebesse o coração de um herói?":
 // nurse, sets 'hospital' / 'banho' / 'cidade', props hbed / monitor / tree / billboard, fx heart / boom / smoke, screen tags
+CAST.heroi = { skin: '#d9a27a', hair: 'boy', hc: '#2b1b1e', pj: '#3a86ff', pj2: '#8ab8ff', pat: 'none', pants: '#2b2d42', slip: '#e63946' };
 CAST.enf = { skin: '#e0a98a', hair: 'bunTop', hc: '#3a2314', pj: '#7fd1c7', pj2: '#b8ece5', pat: 'none', pants: '#4fb3a7', slip: '#ffffff', adult: true, dress: true };
-CAST.medico = { skin: '#f2caa6', hair: 'short', hc: '#5a4030', pj: '#ffffff', pj2: '#e8f4ff', pat: 'none', pants: '#3b6fb6', slip: '#2b1b1e', adult: true, glasses: true };
+CAST.medico = { skin: '#f2caa6', hair: 'boy', hc: '#5a4030', pj: '#ffffff', pj2: '#e8f4ff', pat: 'none', pants: '#3b6fb6', slip: '#2b1b1e', adult: true, glasses: true };
 POSES.lift1 = { L: [20, 40], R: [175, 0] };
 POSES.flyR = { L: [100, 10], R: [168, 0] };
 POSES.towel = { L: [70, -120], R: [70, -120] };
@@ -75,7 +76,7 @@ drawSet = function (ctx, st, cam, f) {
       rr(ctx, bx - 620, by - 420, 1240, 1020, 24); paint(ctx, '#ffd23f', INK, wink(1.3));
       rr(ctx, bx - 580, by - 380, 1160, 940, 16); paint(ctx, '#3a0ca3', INK, wink());
       const rays = ctx.createRadialGradient(bx, by + 40, 20, bx, by + 40, 600); rays.addColorStop(0, '#7b2ff7'); rays.addColorStop(1, '#3a0ca3'); ctx.fillStyle = rays; ctx.fillRect(bx - 580, by - 380, 1160, 940);
-      drawKid(ctx, { who: 'boy', x: bx, y: by + 500, s: 0.95, pose: 'hero', expr: 'proud', look: [0, 0], cape: true }, f);
+      drawKid(ctx, { who: 'heroi', x: bx, y: by + 500, s: 0.95, pose: 'hero', expr: 'proud', look: [0, 0], cape: true }, f);
       const [hx, hy] = [bx, by + 500 - 440 * 0.95]; heartShape(ctx, hx, hy, 52); paint(ctx, '#ff3b5c', INK, wink());
       sign(ctx, 'HERÓI DA CIDADE', bx, by + 470, 78, '#ffffff', '#e63946', 40);
     }

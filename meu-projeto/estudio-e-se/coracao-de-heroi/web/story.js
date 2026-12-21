@@ -3,7 +3,7 @@ const TOTAL = 800;
 const FLASHES = [463, 645];
 const ks = (y) => 0.5 * (0.94 + y / 2500);
 const G = (who, x, y, o = {}) => Object.assign({ who, x, y, s: ks(y), layer: 'front' }, o);
-const B = (x, y, o = {}) => G('boy', x, y, o);
+const B = (x, y, o = {}) => G('heroi', x, y, o);
 const pop = (f, a, b = a + 8) => backOut(prog(f, a, b));
 const tagS = (f, f0, f1, text, y = 250) => (f >= f0 && f < f1 ? [{ text, y, k: pop(f, f0) * (1 - prog(f, f1 - 8, f1)) }] : []);
 const heartOn = (a, o = {}) => { const [x, y] = chestPos(a); return Object.assign({ type: 'heart', x, y, r: 34 * (a.s / 0.5), rate: 1.3 }, o); };
@@ -99,7 +99,7 @@ const SHOTS = [
     build(f) {
       if (f < 587) { // bed
         const t = yank(f, 574, 586);
-        const kid = G('boy', lerp(-180, 900, t), lerp(-60, -500, t), { sit: t < 0.05, s: 0.5, expr: f < 574 ? 'bliss' : 'shocked', look: [1, 0], rot: t * 0.6, pose: f >= 574 ? 'flyR' : 'hang', noShadow: true });
+        const kid = G('heroi', lerp(-180, 900, t), lerp(-60, -500, t), { sit: t < 0.05, s: 0.5, expr: f < 574 ? 'bliss' : 'shocked', look: [1, 0], rot: t * 0.6, pose: f >= 574 ? 'flyR' : 'hang', noShadow: true });
         return { world: { set: 'bedroom', sun: 0 }, actors: [kid].concat(t < 0.05 ? [{ type: 'blanket', x: -180, y: 60, layer: 'front' }] : []),
           fx: [heartOn(kid, { rate: 3 })].concat(f < 574 ? [{ type: 'zzz', x: -40, y: -560 }] : [{ type: 'speed', x: kid.x - 320, y: kid.y - 250, dir: -1 }]),
           lights: [{ x: 0, y: -300, r: 700, i: 0.9 }] };
