@@ -5,9 +5,9 @@ set -e; cd "$(dirname "$0")"; S=$1; D=videos/$S; export NODE_PATH=/opt/node22/li
 python3 voz.py $D
 INFO=$(python3 -c "
 from linhas import linhas; import json
-f,L,T=linhas('$D'); c=f.get('capa',{}); q=c.get('quadro','auto:'+L[-2]['tpl'])
+f,L,T=linhas('$D'); c=f.get('capa',{}); q=c.get('quadro','auto:'+str(L[-2].get('tpl')))
 if str(q).startswith('auto:'):
-    l=[x for x in L if x['tpl']==q[5:]][0]; q=l['a']+int((l['b']-l['a'])*0.4)
+    l=([x for x in L if x.get('tpl')==q[5:]] or [L[-2]])[0]; q=l['a']+int((l['b']-l['a'])*0.4)
 prev=','.join(str(int(x['a']+(x['b']-x['a'])*float(__import__('os').environ.get('PREVK','0.55')))) for x in L)
 print(T, q, prev)")
 read TOTAL CAPA PREV <<< "$INFO"

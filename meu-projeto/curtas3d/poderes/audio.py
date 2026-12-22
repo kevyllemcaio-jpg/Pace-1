@@ -15,16 +15,26 @@ def pad(t0, t1, root, g=0.13):
 TENSO = {'invasao', 'batalha', 'mae'}
 blocos = []
 for l in L:
-    k = 'tenso' if l['tpl'] in TENSO else ('fim' if l['tpl'] == 'fim' else 'leve')
+    tp = l.get('tpl', '')
+    k = l.get('musica') or ('tenso' if tp in TENSO else ('fim' if tp == 'fim' else 'leve'))
     if blocos and blocos[-1][0] == k: blocos[-1][2] = l['b']
     else: blocos.append([k, l['a'], l['b']])
 for k, a, b in blocos:
     if k == 'leve': march(mus, F(a), F(b), 124, True)
     elif k == 'tenso': march(mus, F(a), F(b), 138, False); pad(F(a), F(b), 38, 0.12)
+    elif k == 'suave': pad(F(a), F(b), 45, 0.13)
+    elif k == 'nada': pass
     else: pad(F(a), F(b), 48, 0.15)
 fade = np.ones(N); k2 = int(0.8 * SR); fade[-k2:] = np.linspace(1, 0, k2); mus *= fade
+SONS = {'pop': lambda: pop(), 'ting': lambda: ting(1760), 'tingalto': lambda: ting(2637), 'whoosh': lambda: whoosh(0.6), 'thud': lambda: thud(), 'lowhit': lambda: lowhit(),
+        'boing': lambda: boing(), 'cheer': lambda: cheer(1.4), 'dingdong': lambda: dingdong(), 'crash': lambda: crash(0.7), 'trovao': lambda: trovao(1.4), 'risada': lambda: cheer(1.8)}
 for l in L:
-    a, b, t, p = l['a'], l['b'], l['tpl'], l['pal']
+    for g in l.get('sfx', []):
+        w, som, ganho = (g + [0.45])[:3]
+        q = l['pal'](w) if isinstance(w, str) else l['a'] + w
+        if q is not None: put(sfx, SONS[som](), F(q), ganho)
+for l in L:
+    a, b, t, p = l['a'], l['b'], l.get('tpl', ''), l['pal']
     em = (p(l['em']) if l.get('em') else None) or a + 12
     if l.get('etiqueta'): put(sfx, ting(1760), F(a + 2), 0.35)
     if t == 'abre': put(sfx, whoosh(0.8), F(a), 0.4); put(sfx, ting(2637), F(a + 60), 0.35)

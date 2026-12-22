@@ -1,0 +1,18 @@
+{
+ "titulo": "E se tudo que você desenhasse virasse real?",
+ "proprio": true,
+ "protagonista": "tyk",
+ "capa": { "quadro": 0, "esq": [5, 0.6], "dir": [6, 0.5], "offs": [-270, -270], "l1": "DESENHOU,", "l2": "VIROU REAL!" },
+ "linhas": [
+  { "texto": "E se tudo que você desenhasse no caderno virasse real?", "cena": "abre", "musica": "leve", "sfx": [["real", "pop", 0.5], ["real", "tingalto", 0.35]] },
+  { "texto": "Primeiro eu desenhei uma pizza. Ela saiu da folha... e tinha gosto de giz de cera.", "cena": "pizza", "musica": "leve", "sfx": [["saiu", "pop", 0.5], ["gosto", "boing", 0.4]] },
+  { "texto": "Depois desenhei um cachorro. Saiu torto, mas era o melhor cachorro do mundo.", "cena": "cachorro", "musica": "leve", "sfx": [["cachorro", "pop", 0.5], ["melhor", "ting", 0.35]] },
+  { "texto": "Na prova, desenhei uma ponte até a janela pra fugir.", "cena": "ponte", "musica": "leve", "sfx": [["ponte", "pop", 0.5], ["fugir", "whoosh", 0.4]] },
+  { "texto": "O professor confiscou meu caderno. E levou pra casa no fim de semana.", "cena": "confisca", "musica": "suave", "sfx": [["confiscou", "thud", 0.5]] },
+  { "texto": "Só que ele desenhou um dragão... e ele desenhava muito mal.", "cena": "dragao", "musica": "tenso", "sfx": [["dragão", "lowhit", 0.7], ["mal", "trovao", 0.5]] },
+  { "texto": "O dragão torto cuspiu fogo na cidade inteira.", "cena": "fogo", "musica": "tenso", "sfx": [["cuspiu", "crash", 0.6], ["cidade", "trovao", 0.5]] },
+  { "texto": "Eu peguei o giz e fiz a coisa mais difícil da minha vida: desenhei com capricho.", "cena": "capricho", "musica": "tenso", "sfx": [["giz", "pop", 0.4], ["capricho", "tingalto", 0.4]] },
+  { "texto": "Uma borracha gigante. E apaguei o dragão do mapa.", "cena": "borracha", "musica": "tenso", "sfx": [["borracha", "pop", 0.5], ["apaguei", "whoosh", 0.6], ["mapa", "cheer", 0.45]] },
+  { "texto": "Agora o professor me deixa desenhar na aula. Mas só se eu desenhar ele bonito.", "cena": "fim", "musica": "fim", "sfx": [["bonito", "boing", 0.4]] }
+ ]
+}

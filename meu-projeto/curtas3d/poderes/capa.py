@@ -3,11 +3,14 @@ import sys, json
 from PIL import Image, ImageDraw, ImageFont
 from linhas import linhas
 d = sys.argv[1].rstrip('/'); slug = d.split('/')[-1]
-ficha, L, T = linhas(d); l = [x for x in L if x['tpl'] == 'mae'][0]
-fa = l['a'] + int((l['b'] - l['a']) * 0.42); fb = l['a'] + int((l['b'] - l['a']) * 0.85)
+ficha, L, T = linhas(d); cp = ficha['capa']
+def q(par): l = L[par[0]]; return l['a'] + int((l['b'] - l['a']) * par[1])
+if 'esq' in cp: fa, fb = q(cp['esq']), q(cp['dir'])
+else:
+    l = [x for x in L if x.get('tpl') == 'mae'][0]; fa = l['a'] + int((l['b'] - l['a']) * 0.42); fb = l['a'] + int((l['b'] - l['a']) * 0.85)
 A = Image.open(f'{d}/frames/f{fa:04d}.jpg').convert('RGB'); B = Image.open(f'{d}/frames/f{fb:04d}.jpg').convert('RGB')
 W, H = A.size; im = Image.new('RGB', (W, H))
-im.paste(A.crop((W // 2 - 380, 0, W // 2 + 160, H)), (0, 0)); im.paste(B.crop((W // 2 - 270, 0, W // 2 + 270, H)), (540, 0))
+ox = cp.get('offs', [-380, -270]); im.paste(A.crop((W // 2 + ox[0], 0, W // 2 + ox[0] + 540, H)), (0, 0)); im.paste(B.crop((W // 2 + ox[1], 0, W // 2 + ox[1] + 540, H)), (540, 0))
 g = ImageDraw.Draw(im); g.line([(540, 0), (540, H)], fill=(255, 210, 31), width=14); g.line([(540, 0), (540, H)], fill=(36, 23, 38), width=4)
 fp = '/usr/share/fonts/opentype/inter/Inter-Black.otf'
 def big(txt, y, fill, rot=-4):

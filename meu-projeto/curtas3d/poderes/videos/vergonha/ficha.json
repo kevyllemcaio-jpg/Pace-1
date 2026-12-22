@@ -1,0 +1,19 @@
+{
+ "titulo": "E se o seu superpoder só funcionasse quando você passa vergonha?",
+ "proprio": true,
+ "protagonista": "tyk",
+ "capa": { "quadro": 0, "esq": [8, 0.35], "dir": [8, 0.92], "offs": [-300, -270], "l1": "CHAMEI A PROF", "l2": "DE MÃE!" },
+ "linhas": [
+  { "texto": "E se o seu superpoder só funcionasse quando você passa vergonha?", "cena": "abre", "musica": "leve", "sfx": [[0, "whoosh", 0.4], ["vergonha", "boing", 0.4]] },
+  { "texto": "Na feira de ciências, meu vulcão não explodiu. E o auditório inteiro riu de mim.", "cena": "feira", "musica": "leve", "sfx": [["explodiu", "pop", 0.4], ["riu", "risada", 0.5]] },
+  { "texto": "Meu rosto ficou vermelho... e meus pés saíram do chão.", "cena": "flutua", "musica": "suave", "sfx": [["pés", "tingalto", 0.4]] },
+  { "texto": "Aí eu entendi: quanto mais vergonha, mais poder.", "cena": "entende", "musica": "suave", "sfx": [["vergonha", "ting", 0.35]] },
+  { "texto": "Tropecei na frente da escola inteira, e levantei um carro com uma mão.", "cena": "forca", "musica": "leve", "sfx": [["tropecei", "thud", 0.5], ["levantei", "lowhit", 0.6], ["levantei", "cheer", 0.4]] },
+  { "texto": "Cantei desafinado no recreio, e saiu laser dos meus olhos.", "cena": "laser", "musica": "leve", "sfx": [["laser", "whoosh", 0.5], ["olhos", "crash", 0.4]] },
+  { "texto": "Até que um meteoro apareceu em cima da cidade.", "cena": "ceu", "musica": "tenso", "sfx": [[0, "lowhit", 0.7], ["meteoro", "trovao", 0.5]] },
+  { "texto": "E eu estava calmo demais pra ter poder nenhum.", "cena": "calmo", "musica": "tenso", "sfx": [["calmo", "boing", 0.35]] },
+  { "texto": "Então eu fiz a pior coisa possível: chamei a professora de mãe. Na frente de todo mundo.", "cena": "mae", "musica": "tenso", "sfx": [["mãe", "pop", 0.5], ["todo mundo", "risada", 0.55], ["todo mundo", "lowhit", 0.6]] },
+  { "texto": "Fiquei tão vermelho que voei até o meteoro e chutei ele pro espaço.", "cena": "chute", "musica": "tenso", "sfx": [["voei", "whoosh", 0.5], ["chutei", "crash", 0.6], ["espaço", "tingalto", 0.4]] },
+  { "texto": "Hoje eu sou o herói da cidade. Mas todo mundo ainda me chama de filho da professora.", "cena": "fim", "musica": "fim", "sfx": [["herói", "cheer", 0.45], ["professora", "boing", 0.4]] }
+ ]
+}

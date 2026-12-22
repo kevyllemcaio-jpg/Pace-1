@@ -1,0 +1,19 @@
+{
+ "titulo": "E se você crescesse um metro por hora?",
+ "proprio": true,
+ "protagonista": "kairo",
+ "parceiro": "tyk",
+ "capa": { "quadro": 0, "esq": [4, 0.6], "dir": [1, 0.75], "offs": [-270, -270], "l1": "1 METRO", "l2": "POR HORA!" },
+ "linhas": [
+  { "texto": "E se você acordasse crescendo um metro por hora?", "cena": "acorda", "musica": "leve", "sfx": [["crescendo", "boing", 0.45], ["hora", "ting", 0.35]] },
+  { "texto": "Às oito, eu já não passava na porta de casa.", "cena": "porta", "musica": "leve", "sfx": [["porta", "thud", 0.55]] },
+  { "texto": "Às dez, assisti aula sentado na rua, pela janela.", "cena": "aula", "musica": "leve", "sfx": [["janela", "pop", 0.4]] },
+  { "texto": "Ao meio-dia, o Tyk me trouxe o almoço. Quarenta pizzas. Eu ainda tava com fome.", "cena": "almoco", "musica": "leve", "sfx": [["quarenta", "pop", 0.45], ["fome", "boing", 0.45]] },
+  { "texto": "Às três da tarde, os prédios batiam no meu joelho. E a cidade inteira gritava comigo.", "cena": "predios", "musica": "tenso", "sfx": [["joelho", "lowhit", 0.6], ["gritava", "risada", 0.4]] },
+  { "texto": "Eu fui sentar atrás das montanhas. Ninguém quer um gigante por perto.", "cena": "sozinho", "musica": "suave", "sfx": [] },
+  { "texto": "Até que veio a maior tempestade da história da cidade.", "cena": "tempestade", "musica": "tenso", "sfx": [[0, "lowhit", 0.6], ["tempestade", "trovao", 0.6]] },
+  { "texto": "Eu voltei correndo e abri os braços em cima de todo mundo.", "cena": "bracos", "musica": "tenso", "sfx": [["correndo", "thud", 0.5], ["braços", "whoosh", 0.5]] },
+  { "texto": "Os raios bateram em mim. A chuva também. Mas ninguém lá embaixo se molhou.", "cena": "protege", "musica": "tenso", "sfx": [["raios", "trovao", 0.6], ["chuva", "crash", 0.35], ["ninguém", "tingalto", 0.35]] },
+  { "texto": "No dia seguinte, eu parei de crescer. E a cidade construiu uma porta do meu tamanho.", "cena": "fim", "musica": "fim", "sfx": [["parei", "ting", 0.4], ["porta", "cheer", 0.5]] }
+ ]
+}
