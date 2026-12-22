@@ -546,6 +546,8 @@ const FACE = {
         ],
         mouth: "teeth"
     },
+    smirk: { eye: ["lid", "lid"], brow: [6, -3], mouth: "smirk" },
+    evil: { eye: ["lid", "lid"], brow: [7, -4], mouth: "grin" },
     smile: {
         eye: [
             "dot",
@@ -1698,6 +1700,9 @@ export const bodyFront = (p, o, opts)=>{
     hatOn(p, o, hp, H, 300, hc, light, seed, facing, false);
     const brim = o.capBadge && o.hat === "cap" ? 2 : !!o.hat && o.hat !== "hair" && o.hat !== "spiky" && o.hat !== "bonnet" && o.hat !== "cap";
     faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout");
+    if (o.marcas) { const u3 = W / 100, mc = o.marcas === true ? "#14101a" : o.marcas, fxx = 300 + 7 * u3 * facing;
+        for (const s of [-1, 1]) { const x0 = fxx + s * 17 * u3; for (const k of [0, 1]) p.stroke([[x0 - s * 4 * u3, hc + (14 + k * 5) * u3], [x0 + s * 6 * u3, hc + (12 + k * 5) * u3]], 2.2 * u3, mc); }
+        p.stroke([[fxx - 9 * u3, hc - 27 * u3], [fxx, hc - 23 * u3], [fxx + 9 * u3, hc - 27 * u3]], 2.4 * u3, mc); }
     if (o.venda != null && o.venda < 1) { const u2 = W / 100, vy = hc + o.venda * 52 * u2, hw = 49 * u2 * Math.sqrt(Math.max(0.2, 1 - (o.venda * 0.9) ** 2));
         p.stroke([[300 - hw, vy - 2 * u2], [300, vy + 1.5 * u2], [300 + hw, vy - 2 * u2]], 19 * u2, INK); p.stroke([[300 - hw + 3 * u2, vy - 5 * u2], [300 + hw - 3 * u2, vy - 5 * u2]], 2.5 * u2, "#2a2a33"); }
     p.rot = null;

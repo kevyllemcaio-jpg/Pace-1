@@ -1,0 +1,216 @@
+{
+ "titulo": "E se eu acordasse com os poderes do Sukuna?",
+ "proprio": true,
+ "legendas": true,
+ "destaque": [
+  "temidas",
+  "cortes",
+  "invisíveis",
+  "nada",
+  "fácil",
+  "começo",
+  "gigantescas",
+  "chamas",
+  "céu",
+  "espetáculo",
+  "regeneração",
+  "parar",
+  "absurdo",
+  "domínio",
+  "território",
+  "ninguém",
+  "desafiar",
+  "derrotar"
+ ],
+ "linhas": [
+  {
+   "texto": "E se eu acordasse amanhã com os poderes de uma das criaturas mais temidas desse universo?",
+   "cena": "desperta",
+   "musica": "tenso",
+   "sfx": [
+    [
+     0,
+     "lowhit",
+     0.6
+    ],
+    [
+     "temidas",
+     "trovao",
+     0.4
+    ]
+   ]
+  },
+  {
+   "texto": "Meu primeiro poder seria controlar cortes invisíveis... e aparentemente eu nem precisaria tocar em nada.",
+   "cena": "corte",
+   "musica": "tenso",
+   "sfx": [
+    [
+     "cortes",
+     "whoosh",
+     0.5
+    ],
+    [
+     "tocar",
+     "crash",
+     0.45
+    ]
+   ]
+  },
+  {
+   "texto": "Interessante... isso é muito mais fácil do que imaginei.",
+   "cena": "corteFala",
+   "musica": "suave",
+   "sfx": [
+    [
+     "fácil",
+     "tingalto",
+     0.3
+    ]
+   ]
+  },
+  {
+   "texto": "Mas esse era apenas o começo. Eu também conseguiria lançar ataques capazes de derrotar criaturas gigantescas a distância.",
+   "cena": "monstro",
+   "musica": "tenso",
+   "sfx": [
+    [
+     "começo",
+     "trovao",
+     0.45
+    ],
+    [
+     "lançar",
+     "whoosh",
+     0.55
+    ],
+    [
+     "gigantescas",
+     "crash",
+     0.7
+    ]
+   ]
+  },
+  {
+   "texto": "Agora vamos testar algo um pouco mais interessante.",
+   "cena": "chamaFala",
+   "musica": "suave",
+   "sfx": [
+    [
+     "testar",
+     "whoosh",
+     0.35
+    ]
+   ]
+  },
+  {
+   "texto": "E eu ainda teria controle sobre chamas capazes de transformar o céu em um verdadeiro espetáculo.",
+   "cena": "chama",
+   "musica": "tenso",
+   "sfx": [
+    [
+     "chamas",
+     "whoosh",
+     0.5
+    ],
+    [
+     "céu",
+     "crash",
+     0.8
+    ],
+    [
+     "espetáculo",
+     "trovao",
+     0.5
+    ]
+   ]
+  },
+  {
+   "texto": "E como se tudo isso não fosse suficiente, eu também teria regeneração sobrenatural.",
+   "cena": "regen",
+   "musica": "suave",
+   "sfx": [
+    [
+     "regeneração",
+     "tingalto",
+     0.4
+    ]
+   ]
+  },
+  {
+   "texto": "Então praticamente nada consegue me parar.",
+   "cena": "regenFala",
+   "musica": "suave",
+   "sfx": [
+    [
+     "parar",
+     "lowhit",
+     0.5
+    ]
+   ]
+  },
+  {
+   "texto": "Mas meu poder mais absurdo seria minha expansão de domínio. Dentro desse território, minhas técnicas alcançariam um nível completamente diferente.",
+   "cena": "dominio",
+   "musica": "tenso",
+   "sfx": [
+    [
+     "expansão",
+     "lowhit",
+     0.7
+    ],
+    [
+     "domínio",
+     "trovao",
+     0.6
+    ],
+    [
+     "território",
+     "crash",
+     0.5
+    ]
+   ]
+  },
+  {
+   "texto": "Agora vocês entenderam por que ninguém deveria me desafiar.",
+   "cena": "poder",
+   "musica": "tenso",
+   "sfx": [
+    [
+     "ninguém",
+     "lowhit",
+     0.6
+    ]
+   ]
+  },
+  {
+   "texto": "Agora me diz... quem conseguiria me derrotar?",
+   "cena": "final",
+   "musica": "nada",
+   "sfx": [
+    [
+     "derrotar",
+     "lowhit",
+     0.9
+    ]
+   ]
+  }
+ ],
+ "capa": {
+  "quadro": 0,
+  "esq": [
+   0,
+   0.9
+  ],
+  "dir": [
+   8,
+   0.8
+  ],
+  "offs": [
+   -270,
+   -270
+  ],
+  "l1": "REI DAS",
+  "l2": "MALDIÇÕES"
+ }
+}
