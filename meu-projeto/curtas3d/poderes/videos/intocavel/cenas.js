@@ -27,7 +27,7 @@ export function abre(c) {
   pelota(fx, x + 0.3, 1.45 * SR, z + 0.6, 0); if (f >= ac + 20) barreira(fx, x + 0.3, 1.45 * SR, z + 0.55, ((f - ac - 20) % 30) / 30, 0.8);
   if (f >= ac && f < ac + 14) fx.push({ key: "acende" + Math.floor((f - ac) / 2), kind: "glow", cw: 256, ch: 256, x, y: 1.41 * SR, z: z + 0.3, w: 0.2 + (f - ac) * 0.05, h: 0.12 + (f - ac) * 0.015, draw: (p) => { const g = p.g, gr = g.createRadialGradient(128, 128, 2, 128, 128, 124); gr.addColorStop(0, `rgba(220,240,255,${1 - (f - ac) / 14})`); gr.addColorStop(0.3, `rgba(80,160,255,${0.7 * (1 - (f - ac) / 14)})`); gr.addColorStop(1, "rgba(40,120,255,0)"); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); } });
   const gente = [ravi(x, z, { expr: f >= ac ? "smile" : "neutral", olhoAzul: f >= ac ? 1 : 0, look: 0 }), ator(c.H, x + 1.3, z + 0.6, { expr: "shock", blink: 0, look: -1 }, { scale: 0.85, seed: 3 })];
-  const perto = { pos: [x + 0.02, 1.41 * SR, z + 1.05], look: [x, 1.41 * SR, z], fov: 30 }, longe = { pos: [x + 0.4, 1.5, z + 3.6], look: [x + 0.35, 1.32, z], fov: 42 };
+  const perto = { pos: [x + 0.02, 1.41 * SR, z + 1.05 + 0.25 * Math.max(0, 1 - f / 24)], look: [x, 1.41 * SR, z], fov: 30 }, longe = { pos: [x + 0.4, 1.5, z + 3.6], look: [x + 0.35, 1.32, z], fov: 42 };
   const cam = desliza(c, perto, longe, k);
   return quadro({ dim: 0.25, cam: kick(cam, f, ac, 0.6), foco: [x, 1.4, z], gente, fx, pts, flash: f >= ac && f < ac + 3 ? [0.4, 0.22, 0.08][f - ac] : 0 });
 }
