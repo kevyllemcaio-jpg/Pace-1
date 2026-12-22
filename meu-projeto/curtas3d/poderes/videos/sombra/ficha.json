@@ -1,0 +1,18 @@
+{
+ "titulo": "E se a sua sombra cansasse de te seguir?",
+ "proprio": true,
+ "protagonista": "tyk",
+ "parceiro": "kairo",
+ "capa": { "quadro": 0, "esq": [0, 0.85], "dir": [5, 0.8], "offs": [-270, -270], "l1": "MINHA SOMBRA", "l2": "FUGIU!" },
+ "linhas": [
+  { "texto": "E se a sua sombra cansasse de te seguir... e decidisse viver a sua vida?", "cena": "abre", "musica": "tenso", "sfx": [["decidisse", "lowhit", 0.6], ["vida", "whoosh", 0.4]] },
+  { "texto": "Um dia, o Tyk olhou pro chão... e a sombra dele tinha sumido.", "cena": "sumiu", "musica": "suave", "sfx": [["chão", "ting", 0.4], ["sumido", "boing", 0.45]] },
+  { "texto": "Ela foi pra escola no lugar dele. E tirou dez em tudo.", "cena": "prova", "musica": "leve", "sfx": [["escola", "pop", 0.4], ["dez", "tingalto", 0.5], ["tudo", "cheer", 0.35]] },
+  { "texto": "Jantou com a família. E a mãe achou ela mais educada.", "cena": "janta", "musica": "leve", "sfx": [["jantou", "dingdong", 0.35], ["educada", "risada", 0.4]] },
+  { "texto": "Aí o Kairo pensou: sem luz, não existe sombra. E apagou a cidade inteira.", "cena": "apaga", "musica": "tenso", "sfx": [["luz", "ting", 0.35], ["apagou", "thud", 0.7], ["inteira", "lowhit", 0.5]] },
+  { "texto": "Só que no escuro... todas as sombras da cidade acordaram.", "cena": "acordam", "musica": "tenso", "sfx": [["escuro", "lowhit", 0.55], ["acordaram", "trovao", 0.5]] },
+  { "texto": "Mil sombras correndo atrás de dois moleques!", "cena": "fuga", "musica": "tenso", "sfx": [[0, "whoosh", 0.5], ["moleques", "crash", 0.45]] },
+  { "texto": "O Tyk ligou a lanterna do celular... e cada sombra voltou pro seu dono.", "cena": "lanterna", "musica": "suave", "sfx": [["lanterna", "tingalto", 0.5], ["voltou", "whoosh", 0.5], ["dono", "pop", 0.4]] },
+  { "texto": "Todas voltaram. Menos a do Kairo, que agora vive no shopping gastando a mesada dele.", "cena": "fim", "musica": "fim", "sfx": [["menos", "boing", 0.4], ["mesada", "risada", 0.45]] }
+ ]
+}

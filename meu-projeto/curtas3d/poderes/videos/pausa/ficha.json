@@ -1,0 +1,184 @@
+{
+ "titulo": "E se você tivesse um botão que pausa o mundo... só por dez segundos?",
+ "proprio": true,
+ "protagonista": "tyk",
+ "parceiro": "kairo",
+ "capa": {
+  "quadro": 0,
+  "esq": [
+   6,
+   0.8
+  ],
+  "dir": [
+   9,
+   0.7
+  ],
+  "offs": [
+   -260,
+   -270
+  ],
+  "l1": "SÓ 10",
+  "l2": "SEGUNDOS!"
+ },
+ "linhas": [
+  {
+   "texto": "E se você tivesse um botão que pausa o mundo... só por dez segundos?",
+   "cena": "abre",
+   "musica": "leve",
+   "sfx": [
+    [
+     "pausa",
+     "lowhit",
+     0.6
+    ],
+    [
+     "segundos",
+     "ting",
+     0.35
+    ]
+   ]
+  },
+  {
+   "texto": "O Kairo achou ele no fundo da fonte do shopping.",
+   "cena": "acha",
+   "musica": "leve",
+   "sfx": [
+    [
+     "achou",
+     "tingalto",
+     0.4
+    ]
+   ]
+  },
+  {
+   "texto": "Primeiro teste: comemos todas as amostras grátis da sorveteria.",
+   "cena": "sorvete",
+   "musica": "leve",
+   "sfx": [
+    [
+     "teste",
+     "lowhit",
+     0.5
+    ],
+    [
+     "grátis",
+     "pop",
+     0.45
+    ]
+   ]
+  },
+  {
+   "texto": "Segundo teste: trocamos o cabelo do segurança.",
+   "cena": "seguranca",
+   "musica": "leve",
+   "sfx": [
+    [
+     "teste",
+     "lowhit",
+     0.5
+    ],
+    [
+     "cabelo",
+     "boing",
+     0.45
+    ]
+   ]
+  },
+  {
+   "texto": "Terceiro teste: eu bati o recorde do fliperama.",
+   "cena": "recorde",
+   "musica": "leve",
+   "sfx": [
+    [
+     "teste",
+     "lowhit",
+     0.5
+    ],
+    [
+     "recorde",
+     "cheer",
+     0.45
+    ]
+   ]
+  },
+  {
+   "texto": "Aí a gente percebeu: dez segundos não dá pra nada.",
+   "cena": "tedio",
+   "musica": "suave",
+   "sfx": []
+  },
+  {
+   "texto": "Até que uma menina escorregou lá do segundo andar.",
+   "cena": "cai",
+   "musica": "tenso",
+   "sfx": [
+    [
+     "escorregou",
+     "whoosh",
+     0.5
+    ],
+    [
+     "andar",
+     "lowhit",
+     0.6
+    ]
+   ]
+  },
+  {
+   "texto": "Eu apertei o botão. Ela ficou parada no ar.",
+   "cena": "para",
+   "musica": "tenso",
+   "sfx": [
+    [
+     "apertei",
+     "lowhit",
+     0.7
+    ],
+    [
+     "ar",
+     "ting",
+     0.35
+    ]
+   ]
+  },
+  {
+   "texto": "A gente correu, empilhou todas as almofadas da loja... e no último segundo, eu despausei.",
+   "cena": "almofadas",
+   "musica": "tenso",
+   "sfx": [
+    [
+     "correu",
+     "whoosh",
+     0.45
+    ],
+    [
+     "almofadas",
+     "pop",
+     0.4
+    ],
+    [
+     "despausei",
+     "tingalto",
+     0.45
+    ]
+   ]
+  },
+  {
+   "texto": "Ela caiu no fofo. Foram os dez segundos mais bem usados da minha vida.",
+   "cena": "fim",
+   "musica": "fim",
+   "sfx": [
+    [
+     "fofo",
+     "boing",
+     0.5
+    ],
+    [
+     "fofo",
+     "cheer",
+     0.5
+    ]
+   ]
+  }
+ ]
+}
