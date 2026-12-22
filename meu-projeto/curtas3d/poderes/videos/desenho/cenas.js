@@ -3,13 +3,13 @@ import { ator, pis, desliza, quadro, sm, pr, eo, lerp, kick, shake, aura, balao,
 const QX = 200.7, QZ = 200.6; // Tyk no quarto
 const [EX, , EZ] = ESCOLA, TX = EX, TZ = EZ + 1.9; // Tyk na carteira do meio
 const DX = 18, DZ = 6; // rua onde o dragão ataca
-const DRG = (f, a) => [DX + 4 + Math.sin(f * 0.05) * 3, 3.5 + Math.sin(f * 0.13) * 0.8, DZ - 22]; // dragão no céu
+const DRG = (f, a) => [DX - 3.2 + Math.sin(f * 0.04) * 0.6, 6 + Math.sin(f * 0.13) * 0.4, DZ - 9]; // na frente dos prédios, cabeça perto do centro // dragão no céu
 const salaAula = (f, expr, pose) => [0, 1, 2, 3].map((i) => ator(POVO(i * 6 + 4), EX - 2.8 + (i % 2) * 5.6, EZ - 0.6 + Math.floor(i / 2) * 2.2, { expr: typeof expr === "function" ? expr(i) : expr, pose, blink: pis(f, i + 2), look: i % 2 ? -1 : 1 }, { scale: 0.74, seed: i + 8 }));
 
 export function abre(c) {
   const { f } = c, r = c.em("real", c.b - 30), k = eo(pr(f, r, r + 12)), fx = [], pts = [];
   caderno(fx, QX + 0.32, 1.05, QZ + 0.2, 0.6);
-  rabisco(fx, "dragao", QX + 0.35 + k * 0.4, 1.0 + k * 0.6, QZ + 0.1, 0.5 + k * 1.3, 1);
+  rabisco(fx, "dragao", QX + 0.35 + k * 0.4, 1.0 + k * 0.5, QZ + 0.1, 0.6 + k * 1.4, 1, f);
   if (k > 0) aura(fx, pts, QX + 0.6, 1.0, QZ, f, "ouro", 0.6 * k, 1.6);
   const cam = desliza(c, { pos: [QX + 0.3, 1.5, QZ + 4.4], look: [QX + 0.2, 1.3, QZ], fov: 44 }, { pos: [QX + 0.3, 1.45, QZ + 3.0], look: [QX + 0.3, 1.45, QZ], fov: 42 });
   return quadro({ interior: true, cam: kick(cam, f, r, 1), foco: [QX, 1.3, QZ], gente: [ator(c.H, QX - 0.2, QZ, { expr: k > 0 ? "shock" : "smile", pose: "carry", blink: pis(f, 1), look: 1 }, { scale: 0.85, seed: 3 })], fx, pts });
@@ -48,24 +48,24 @@ export function confisca(c) {
 }
 export function dragao(c) {
   const { f } = c, dr = c.em("dragão", c.a + 15), k = eo(pr(f, dr, dr + 20)), d = DRG(f), fx = [], pts = [];
-  rabisco(fx, "dragao", d[0], d[1] - 4 * k, d[2], 16 * k + 0.01, 1);
+  rabisco(fx, "dragao", d[0], d[1] - 4 * k, d[2], 16 * k + 0.01, 1, f);
   const gente = [0, 1, 2].map((i) => ator(POVO(i * 5 + 3), DX - 2 + i * 2, DZ + 1 - (i % 2), { expr: k > 0 ? "shock" : "neutral", pose: k > 0 ? (i % 2 ? "cheeks" : "point") : undefined, blink: 0 }, { scale: 0.88, seed: i + 4 }));
   gente.push(ator(c.H, DX + 0.3, DZ + 2.5, { expr: "shock", blink: 0, look: 0 }, { scale: 0.82, seed: 3 }));
-  const cam = desliza(c, { pos: [DX + 0.8, 1.2, DZ + 8], look: [DX + 1.5, 4.5, DZ - 10], fov: 60 }, { pos: [DX + 0.5, 0.9, DZ + 7], look: [d[0], d[1] + 6, d[2]], fov: 62 });
+  const cam = desliza(c, { pos: [DX + 0.6, 1.2, DZ + 9], look: [DX + 0.8, 4.5, DZ - 9], fov: 60 }, { pos: [DX + 0.6, 0.9, DZ + 8], look: [DX + 0.8, 6.5, DZ - 9], fov: 62 });
   return quadro({ luz: "golden", sun: { az: 240, el: 6 }, dim: 0.6, cam: shake(cam, f, k > 0 && k < 1 ? 1 : 0.3), gente, fx, pts });
 }
 export function fogo(c) {
   const { f } = c, cu = c.em("cuspiu", c.a + 10), d = DRG(f), fx = [], pts = [];
-  rabisco(fx, "dragao", d[0], d[1] - 4, d[2], 16, 1);
+  rabisco(fx, "dragao", d[0], d[1] - 4, d[2], 16, 1, f);
   for (let i = 0; i < 5; i++) { const x = DX - 8 + i * 5, z = DZ - 8 - (i % 2) * 6; if (f > cu + i * 5) { chamas(fx, pts, x, 0, z, f + i * 7, 2.2); fumaca(fx, x, 3, z, ((f - cu) * 0.03 + i * 0.2) % 1, 4); } }
-  if (f >= cu && f < cu + 20) for (let i = 0; i < 3; i++) fx.push({ key: "baforada" + i, kind: "glow", cw: 256, ch: 256, x: lerp(d[0] + 4, DX, (f - cu) / 20 + i * 0.1), y: lerp(d[1], 1, (f - cu) / 20), z: lerp(d[2], DZ - 6, (f - cu) / 20), w: 5, h: 5, draw: (p) => { const g = p.g, gr = g.createRadialGradient(128, 128, 5, 128, 128, 120); gr.addColorStop(0, "rgba(255,230,120,1)"); gr.addColorStop(1, "rgba(255,90,20,0)"); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); } });
+  if (f >= cu && f < cu + 20) for (let i = 0; i < 3; i++) fx.push({ key: "baforada" + i, kind: "glow", cw: 256, ch: 256, x: lerp(d[0] + 4.6, DX - 4, (f - cu) / 20 + i * 0.1), y: lerp(d[1] + 6.2, 1, (f - cu) / 20), z: lerp(d[2] + 0.5, DZ - 6, (f - cu) / 20), w: 5, h: 5, draw: (p) => { const g = p.g, gr = g.createRadialGradient(128, 128, 5, 128, 128, 120); gr.addColorStop(0, "rgba(255,230,120,1)"); gr.addColorStop(1, "rgba(255,90,20,0)"); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); } });
   explosao(fx, DX, 2, DZ - 8, pr(f, cu + 18, cu + 34), 6);
-  const cam = desliza(c, { pos: [DX - 6, 6, DZ + 14], look: [DX + 2, 4, DZ - 14], fov: 56 }, { pos: [DX - 3, 4.5, DZ + 12], look: [DX + 3, 5, DZ - 14], fov: 56 });
+  const cam = desliza(c, { pos: [DX - 1, 4, DZ + 14], look: [DX + 0.6, 5.5, DZ - 9], fov: 58 }, { pos: [DX - 0.4, 3.4, DZ + 12.5], look: [DX + 0.8, 5.5, DZ - 9], fov: 58 });
   return quadro({ luz: "golden", sun: { az: 240, el: 6 }, dim: 0.55, cam: shake(cam, f, 0.8), gente: [ator(c.H, DX - 1, DZ + 3, { expr: "shock", pose: "cheeks", blink: 0 }, { scale: 0.85, seed: 3 })], fx, pts, flash: f >= cu + 18 && f < cu + 21 ? 0.3 : 0 });
 }
 export function capricho(c) {
   const { f } = c, gz = c.em("giz", c.a + 15), ca = c.em("capricho", c.b - 30), d = DRG(f), fx = [], pts = [];
-  rabisco(fx, "dragao", d[0], d[1] - 4, d[2], 16, 1); chamas(fx, pts, DX - 6, 0, DZ - 9, f, 2);
+  rabisco(fx, "dragao", d[0], d[1] - 4, d[2], 16, 1, f); chamas(fx, pts, DX - 6, 0, DZ - 9, f, 2);
   fx.push({ key: "folhaGrande", cw: 256, ch: 256, x: DX + 0.7, y: 0.05, z: DZ + 2.2, w: 1.0, h: 0.7, draw: (p) => p.poly([[8, 8], [248, 8], [248, 248], [8, 248]], "#fffdf5", 8) });
   if (f >= ca) { aura(fx, pts, DX, 0, DZ + 2.4, f, "ouro", eo(pr(f, ca, ca + 10))); rabisco(fx, "borracha", DX + 0.7, 0.1, DZ + 2.3, 0.9 * eo(pr(f, ca, ca + 10)), 1); }
   const cam = desliza(c, { pos: [DX + 0.15, 1.5, DZ + 7.4], look: [DX + 0.15, 1.0, DZ + 2.4], fov: 44 }, { pos: [DX + 0.15, 1.4, DZ + 6.6], look: [DX + 0.15, 1.0, DZ + 2.4], fov: 42 });
@@ -74,10 +74,10 @@ export function capricho(c) {
 export function borracha(c) {
   const { f } = c, ap = c.em("apaguei", c.a + 25), d = DRG(f), k = sm(pr(f, ap, ap + 26)), fx = [], pts = [];
   const bx = lerp(d[0] - 14, d[0] + 10, k), by = d[1] - 4 + Math.sin(k * 18) * 2;
-  if (k < 0.75) rabisco(fx, "dragao", d[0], d[1] - 4, d[2], 16 * (1 - sm(pr(k, 0.35, 0.75))) + 0.01, 1);
+  if (k < 0.75) rabisco(fx, "dragao", d[0], d[1] - 4, d[2], 16 * (1 - sm(pr(k, 0.35, 0.75))) + 0.01, 1, f);
   rabisco(fx, "borracha", bx, by, d[2] + 2, 11, 1); aura(fx, pts, bx, by + 3, d[2] + 2, f, "ouro", 1.4, 10);
   if (k > 0.3 && k < 0.9) for (let i = 0; i < 4; i++) fumaca(fx, d[0] + (i - 1.5) * 4, d[1] + (i % 2) * 3, d[2] + 1, ((f - ap) * 0.05 + i * 0.25) % 1, 4);
-  const fe = k >= 1, cam = desliza(c, { pos: [DX - 1, 1.2, DZ + 9], look: [d[0], d[1] + 5, d[2]], fov: 62 }, { pos: [DX - 0.5, 1.2, DZ + 8], look: [d[0], d[1] + 4, d[2]], fov: 62 });
+  const fe = k >= 1, cam = desliza(c, { pos: [DX + 0.5, 1.2, DZ + 9.5], look: [DX + 0.6, 6, d[2]], fov: 62 }, { pos: [DX + 0.5, 1.2, DZ + 9], look: [DX + 0.6, 5.5, d[2]], fov: 62 });
   return quadro({ luz: "golden", sun: { az: 240, el: 8 }, dim: lerp(0.6, 0.95, k), cam: shake(cam, f, k > 0 && k < 1 ? 0.7 : 0), gente: [ator(c.H, DX, DZ + 3, { expr: fe ? "laugh" : "stern", pose: "up", blink: pis(f, 1) }, { scale: 0.85, seed: 3 }), ...[0, 1].map((i) => ator(POVO(i * 9 + 2), DX - 1.6 + i * 3.4, DZ + 2, { expr: fe ? "laugh" : "shock", pose: fe ? "up" : "cheeks", blink: pis(f, i) }, { scale: 0.85, seed: i + 5 }))], fx, pts });
 }
 export function fim(c) {
