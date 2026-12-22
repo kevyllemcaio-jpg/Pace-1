@@ -38,7 +38,7 @@ export const T = {
   // nascimento no hospital: bebê brilhando, médico desmaia
   nasce(c) {
     const { f, a, p, W } = c, Z = HOSP; W.camaBase(); W.mon.desenhar(f, 1.3, false);
-    const fall = ei(pr(f, em(c, "desmaio", a + 30), em(c, "desmaio", a + 30) + 12));
+    const fall = p.desmaio ? ei(pr(f, em(c, "desmaio", a + 30), em(c, "desmaio", a + 30) + 12)) : 0;
     const bebe = { ...c.H, build: "kid", hat: c.H.hat === "spiky" ? "spiky" : null };
     const ppl = [P(bebe, -0.5, 0.86, Z - 0.2, { mode: "sit", expr: "laugh", blink: blink(f, 1), look: 0.4 }, { scale: 0.6, noBlob: true, seed: 3 }),
       P(MED, lerp(-1.45, -1.7, fall), lerp(0, 0.1, fall), Z + 1.0, { mode: fall > 0 ? "fall" : "stand", expr: fall > 0 ? "dazed" : "shock", blink: 0, look: 1, pose: fall ? undefined : "cheeks" }, { seed: 5, roll: fall * 1.35, ground: 0 }),
