@@ -6,7 +6,7 @@ import { facadeHD, roofHD, planksHD, ctex } from "../../kit/paint.js";
 import { construir as cidade } from "../../coracao/web/world.js";
 const box = (w, h, d, m, x, y, z, ry = 0) => { const g = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); g.position.set(x, y + h / 2, z); g.rotation.y = ry; g.castShadow = g.receiveShadow = true; return g; };
 const cor = (c) => lam("c" + c, () => ({ color: c }));
-export const CASA = [75, 0, 32], PORTA = [75, 0, 36.9], QUINTAL = [75, 0, 40], ESCOLA = [250, 0, 200], CAMPO = [40, 0, 80], AUDITORIO = [300, 0, 200], SHOPPING = [360, 0, 200], LAB = [440, 0, 200], PARQUE = [-60, 0, 60], QUADRA = [820, 0, 200], FERRO = [620, 0, 200], MIRANTE = [720, 0, 200], CORREDOR = [720, 0, 320];
+export const CASA = [75, 0, 32], PORTA = [75, 0, 36.9], QUINTAL = [75, 0, 40], ESCOLA = [250, 0, 200], CAMPO = [40, 0, 80], AUDITORIO = [300, 0, 200], SHOPPING = [360, 0, 200], LAB = [440, 0, 200], PARQUE = [-60, 0, 60], QUADRA = [820, 0, 200], FERRO = [620, 0, 200], MIRANTE = [720, 0, 200], CORREDOR = [720, 0, 320], TEMPLO = [920, 0, 200], TOQUIO = [920, 0, 320];
 /** pontos de ancoragem das cenas declarativas (y = altura do chão do lugar) */
 export const LUGAR = { quintal: [75, 0, 40], porta: [75, 0, 37.2], rua: [0, 0, 2], praca: [40, 0, 22], campo: [40, 0, 84], escola: [250, 0, 202.4], palco: [300, 0.7, 197.6], plateia: [300, 0, 203], shopping: [360, 0, 199], quarto: [200, 0, 201], cozinha: [215, 0, 201], banheiro: [230, 0, 200], hospital: [0, 0, 300], ceu: [75, 16, 42], telhado: [75, 9.6, 34] };
 export const MUNDO_ALVO = { v: null };
@@ -145,5 +145,50 @@ export function construir(M) {
     // fundo: parede com janelão claro
     R.add(box(5.4, 4, 0.2, cor("#f3e6c4"), cx, 0, cz - 21)); const jan = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 2.2), new THREE.MeshBasicMaterial({ color: "#cfe9ff" })); jan.position.set(cx, 2, cz - 20.88); R.add(jan);
     R.add(box(5.4, 4, 0.2, cor("#f3e6c4"), cx, 0, cz + 5.2)); }
+  // ESCOLA-TEMPLO japonesa no meio da floresta: torii vermelho, salão de madeira com telhado curvo, lanternas de pedra, cerejeiras
+  { const [tx, , tz] = TEMPLO;
+    const cascalho = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), cor("#cfc6b0")); cascalho.rotation.x = -Math.PI / 2; cascalho.position.set(tx, 0.02, tz); cascalho.receiveShadow = true; R.add(cascalho);
+    for (let k = 0; k < 14; k++) { const p = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.08, 1.0), cor(k % 2 ? "#9a9488" : "#a8a296")); p.position.set(tx + Math.sin(k * 1.3) * 0.15, 0.06, tz + 9 - k * 1.25); p.receiveShadow = true; R.add(p); }
+    const telhado = (w, d, y, x, z, s = 1) => { const r = new THREE.Mesh(new THREE.ConeGeometry(Math.hypot(w, d) / 2 * 1.08, 2.4 * s, 4, 1), cor("#3d3f4a")); r.rotation.y = Math.PI / 4; r.scale.set(w / d > 1 ? 1 : d / w, 1, w / d > 1 ? w / d * 0.5 + 0.5 : 1); r.position.set(x, y + 1.2 * s, z); r.castShadow = true; R.add(r); const beiral = box(w + 1.8, 0.25, d + 1.8, cor("#2b2d36"), x, y - 0.05, z); R.add(beiral); return r; };
+    // salão principal
+    const shoji = ctex("shoji", 512, 256, (g) => { g.fillStyle = "#f4ecd8"; g.fillRect(0, 0, 512, 256); g.strokeStyle = "#7a4a2a"; g.lineWidth = 8; for (let x = 0; x <= 512; x += 64) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 256); g.stroke(); } for (let y = 0; y <= 256; y += 64) { g.beginPath(); g.moveTo(0, y); g.lineTo(512, y); g.stroke(); } g.lineWidth = 16; g.strokeRect(0, 0, 512, 256); });
+    const ms2 = new THREE.MeshLambertMaterial({ map: shoji }), mw = cor("#8a5a3c");
+    const salao = new THREE.Mesh(new THREE.BoxGeometry(16, 4.6, 8), [mw, mw, mw, mw, ms2, mw]); salao.position.set(tx, 1.3 + 2.3, tz - 12); salao.castShadow = salao.receiveShadow = true; R.add(salao);
+    R.add(box(18, 1.3, 10, cor("#6b4a32"), tx, 0, tz - 12)); for (let k = 0; k < 4; k++) R.add(box(4, 0.33, 0.5, cor("#7a5a40"), tx, k * 0.33, tz - 6.8 + (3 - k) * 0.5));
+    for (let k = -3; k <= 3; k++) R.add(box(0.35, 4.6, 0.35, cor("#a3271f"), tx + k * 2.6, 1.3, tz - 7.9));
+    telhado(17, 9, 5.9, tx, tz - 12, 1.4); telhado(10, 6, 8.6, tx, tz - 12, 1.0);
+    // prédios laterais (dormitórios)
+    for (const sx of [-1, 1]) { const d = new THREE.Mesh(new THREE.BoxGeometry(7, 3.4, 12), [ms2, ms2, mw, mw, mw, mw]); d.position.set(tx + sx * 13, 1.7, tz - 3); d.castShadow = true; R.add(d); telhado(8, 13, 3.4, tx + sx * 13, tz - 3, 1.0); }
+    // torii na entrada
+    const ver = cor("#c1121f"); for (const sx of [-1, 1]) { const c2 = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.32, 5.4, 12), ver); c2.position.set(tx + sx * 2.4, 2.7, tz + 9); c2.castShadow = true; R.add(c2); }
+    R.add(box(6.2, 0.35, 0.5, ver, tx, 4.4, tz + 9)); R.add(box(7.4, 0.45, 0.7, cor("#1f1b24"), tx, 5.3, tz + 9)); R.add(box(0.5, 0.9, 0.3, cor("#1f1b24"), tx, 4.5, tz + 9));
+    // lanternas de pedra
+    const lanterna = (x, z) => { R.add(box(0.5, 0.9, 0.5, cor("#9a9a92"), x, 0, z)); R.add(box(0.8, 0.5, 0.8, cor("#8c8c84"), x, 0.9, z)); const lz = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.3, 0.82), new THREE.MeshBasicMaterial({ color: "#ffd27a" })); lz.position.set(x, 1.15, z); R.add(lz); const tp = new THREE.Mesh(new THREE.ConeGeometry(0.75, 0.5, 4), cor("#7d7d76")); tp.rotation.y = Math.PI / 4; tp.position.set(x, 1.65, z); R.add(tp); };
+    for (const z of [-1, -5]) { lanterna(tx - 4.2, tz + z); lanterna(tx + 4.2, tz + z); }
+    // cerejeiras e pinheiros + floresta em volta
+    const sak = (x, z, r = 2) => { R.add(box(0.4, 2.6, 0.4, cor("#5a3a2a"), x, 0, z)); const c3 = new THREE.Mesh(new THREE.SphereGeometry(r, 12, 10), cor("#f4a7c0")); c3.position.set(x, 3.6, z); c3.castShadow = true; R.add(c3); const c4 = new THREE.Mesh(new THREE.SphereGeometry(r * 0.7, 10, 8), cor("#f9c7d6")); c4.position.set(x + r * 0.5, 4.2, z + 0.3); R.add(c4); };
+    sak(tx - 7, tz + 4); sak(tx + 7.5, tz + 5, 2.3); sak(tx - 8, tz - 6, 1.8); sak(tx + 8, tz - 7, 1.9);
+    for (let k = 0; k < 40; k++) { const a = k / 40 * Math.PI * 2, rr = 26 + (k % 3) * 5, h = 9 + (k * 7) % 6; const pn = new THREE.Mesh(new THREE.ConeGeometry(2.6, h, 8), cor(k % 2 ? "#2f5d43" : "#3b6e4f")); pn.position.set(tx + Math.cos(a) * rr, h / 2, tz + Math.sin(a) * rr); R.add(pn); }
+    for (let k = 0; k < 7; k++) { const m = new THREE.Mesh(new THREE.ConeGeometry(30 + k * 4, 40 + (k * 13) % 25, 7), cor(["#5f7f6a", "#6e8e78", "#567563"][k % 3])); m.position.set(tx - 90 + k * 30, 14, tz - 75 - (k % 2) * 15); R.add(m); } }
+  // CRUZAMENTO DE TÓQUIO à noite: faixas em X, prédios com letreiros de neon, máquinas de bebida
+  { const [cx2, , cz2] = TOQUIO;
+    const asf = ctex("asfaltoTk", 1024, 1024, (g) => { g.fillStyle = "#2b2d36"; g.fillRect(0, 0, 1024, 1024); g.fillStyle = "#e8e8e8"; const faixa = (x0, y0, dx, dy, n, vert) => { for (let k = 0; k < n; k++) vert ? g.fillRect(x0 + k * 40, y0, 22, dy) : g.fillRect(x0, y0 + k * 40, dx, 22); }; faixa(300, 120, 0, 110, 11, true); faixa(300, 794, 0, 110, 11, true); faixa(120, 300, 110, 0, 11, false); faixa(794, 300, 110, 0, 11, false); g.save(); g.translate(512, 512); g.rotate(Math.PI / 4); for (let k = -6; k <= 6; k++) g.fillRect(-300, k * 40, 600, 0); g.restore(); g.strokeStyle = "#e8e8e8"; g.lineWidth = 14; g.setLineDash([]); g.save(); g.translate(512, 512); for (const r of [Math.PI / 4, -Math.PI / 4]) { g.save(); g.rotate(r); for (let k = -7; k <= 7; k++) g.fillRect(k * 40 - 11, -60, 22, 120); g.restore(); } g.restore(); });
+    const rua = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshLambertMaterial({ map: asf })); rua.rotation.x = -Math.PI / 2; rua.position.set(cx2, 0.02, cz2); rua.receiveShadow = true; R.add(rua);
+    const calc = cor("#8c8f99"); for (const [x, z] of [[-15, -15], [15, -15], [-15, 15], [15, 15]]) R.add(box(10, 0.18, 10, calc, cx2 + x, 0, cz2 + z));
+    const janelas = (nome, base) => ctex(nome, 256, 1024, (g) => { g.fillStyle = base; g.fillRect(0, 0, 256, 1024); for (let y = 20; y < 1000; y += 46) for (let x = 16; x < 240; x += 46) { g.fillStyle = (x * 7 + y * 3) % 5 < 3 ? "#ffd98a" : "#1c2033"; g.fillRect(x, y, 30, 30); } });
+    const neon = (txt, c1, w, h) => ctex("neon" + txt, 512, 160, (g) => { g.fillStyle = "#14121c"; g.fillRect(0, 0, 512, 160); g.strokeStyle = c1; g.lineWidth = 10; g.strokeRect(8, 8, 496, 144); g.fillStyle = c1; g.shadowColor = c1; g.shadowBlur = 25; g.font = "900 96px Arial Black, Arial"; g.textAlign = "center"; g.fillText(txt, 256, 112); });
+    [[-15, -15, 34, "#3a3f5c", "RAMEN", "#ff3b7f"], [15, -15, 40, "#2f3550", "GAMES", "#3ad6ff"], [-15, 15, 26, "#41394f", "KARAOKÊ", "#ffd23f"], [15, 15, 30, "#353a52", "ANIME", "#7cff6b"], [-3, -32, 46, "#2c3148", "TÓQUIO", "#ff6b3a"], [9, -32, 38, "#383d58", "SUSHI", "#ff3b7f"]].forEach(([x, z, h, base, txt, c1], i) => {
+      const m = new THREE.MeshLambertMaterial({ map: janelas("jan" + i, base) }); const b = new THREE.Mesh(new THREE.BoxGeometry(9, h, 9), [m, m, cor("#22252f"), cor("#22252f"), m, m]); b.position.set(cx2 + x, h / 2, cz2 + z); R.add(b);
+      const pl = new THREE.Mesh(new THREE.PlaneGeometry(6, 1.9), new THREE.MeshBasicMaterial({ map: neon(txt, c1) })); pl.position.set(cx2 + x, Math.min(h - 3, 10), cz2 + z + 4.56 * (z < 0 ? 1 : -1)); if (z > 0) pl.rotation.y = Math.PI; R.add(pl);
+      const vt = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 7), new THREE.MeshBasicMaterial({ map: ctex("vneon" + i, 96, 512, (g) => { g.fillStyle = "#14121c"; g.fillRect(0, 0, 96, 512); g.fillStyle = c1; g.shadowColor = c1; g.shadowBlur = 20; for (let k = 0; k < 5; k++) g.fillRect(24, 30 + k * 96, 48, 60); }) })); vt.position.set(cx2 + x + (x < 0 ? 4.56 : -4.56), 6, cz2 + z + (z < 0 ? 3 : -3)); vt.rotation.y = x < 0 ? Math.PI / 2 : -Math.PI / 2; R.add(vt); });
+    // máquinas de bebida na calçada do fundo
+    const maq = ctex("maquinaBeb", 256, 512, (g) => { g.fillStyle = "#f4f6fb"; g.fillRect(0, 0, 256, 512); g.fillStyle = "#bfe6ff"; g.fillRect(20, 30, 216, 250); const cs = ["#e63946", "#2E86F0", "#52b788", "#FFD21F", "#ff8c3a", "#9b5de5"]; for (let r = 0; r < 4; r++) for (let k = 0; k < 6; k++) { g.fillStyle = cs[(k + r) % 6]; g.fillRect(30 + k * 34, 44 + r * 60, 22, 44); } g.fillStyle = "#14121c"; g.fillRect(60, 380, 136, 60); });
+    for (let k = 0; k < 5; k++) { const mm = new THREE.MeshLambertMaterial({ map: maq, emissive: new THREE.Color("#334"), color: ["#ffffff", "#ffdede", "#dee9ff", "#ffffff", "#e3ffe0"][k] }); const v = new THREE.Mesh(new THREE.BoxGeometry(1.1, 2.0, 0.8), [cor("#c9ccd2"), cor("#c9ccd2"), cor("#c9ccd2"), cor("#c9ccd2"), mm, cor("#c9ccd2")]); v.position.set(cx2 - 4 + k * 1.2, 1.18, cz2 - 10.4); R.add(v); }
+    // postes e semáforos
+    for (const [x, z] of [[-10.5, -10.5], [10.5, -10.5], [-10.5, 10.5], [10.5, 10.5]]) { R.add(box(0.15, 5, 0.15, cor("#3a3d48"), cx2 + x, 0.18, cz2 + z)); const lp = new THREE.Mesh(new THREE.SphereGeometry(0.3, 10, 8), new THREE.MeshBasicMaterial({ color: "#fff3c4" })); lp.position.set(cx2 + x, 5.2, cz2 + z); R.add(lp); R.add(box(0.35, 0.9, 0.3, cor("#14121c"), cx2 + x * 0.95, 3.4, cz2 + z)); } }
+  // detalhes japoneses no mirante: pagode e torii pequeno
+  { const [mx2, , mz2] = MIRANTE;
+    for (let k = 0; k < 4; k++) { const w = 3.2 - k * 0.6; R.add(box(w * 0.7, 1.1, w * 0.7, cor("#a3271f"), mx2 + 9, k * 1.5, mz2 - 1.5)); const t = new THREE.Mesh(new THREE.ConeGeometry(w * 0.95, 0.6, 4), cor("#2b2d36")); t.rotation.y = Math.PI / 4; t.position.set(mx2 + 9, k * 1.5 + 1.35, mz2 - 1.5); R.add(t); }
+    const vr = cor("#c1121f"); for (const sx of [-1, 1]) { const c5 = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.16, 2.6, 10), vr); c5.position.set(mx2 - 4 + sx * 1.1, 1.3, mz2 - 2); R.add(c5); } R.add(box(3, 0.18, 0.3, vr, mx2 - 4, 2.1, mz2 - 2)); R.add(box(3.6, 0.22, 0.4, cor("#1f1b24"), mx2 - 4, 2.6, mz2 - 2)); }
   return { ...W, montanha };
 }
