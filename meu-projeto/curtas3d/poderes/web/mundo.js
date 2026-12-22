@@ -6,7 +6,7 @@ import { facadeHD, roofHD, planksHD, ctex } from "../../kit/paint.js";
 import { construir as cidade } from "../../coracao/web/world.js";
 const box = (w, h, d, m, x, y, z, ry = 0) => { const g = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); g.position.set(x, y + h / 2, z); g.rotation.y = ry; g.castShadow = g.receiveShadow = true; return g; };
 const cor = (c) => lam("c" + c, () => ({ color: c }));
-export const CASA = [75, 0, 32], PORTA = [75, 0, 36.9], QUINTAL = [75, 0, 40], ESCOLA = [250, 0, 200], CAMPO = [40, 0, 80], AUDITORIO = [300, 0, 200], SHOPPING = [360, 0, 200], LAB = [440, 0, 200], PARQUE = [-60, 0, 60], QUADRA = [820, 0, 200], FERRO = [620, 0, 200], MIRANTE = [720, 0, 200], CORREDOR = [720, 0, 320], TEMPLO = [920, 0, 200], TOQUIO = [920, 0, 320];
+export const CASA = [75, 0, 32], PORTA = [75, 0, 36.9], QUINTAL = [75, 0, 40], ESCOLA = [250, 0, 200], CAMPO = [40, 0, 80], AUDITORIO = [300, 0, 200], SHOPPING = [360, 0, 200], LAB = [440, 0, 200], PARQUE = [-60, 0, 60], QUADRA = [820, 0, 200], FERRO = [620, 0, 200], MIRANTE = [720, 0, 200], CORREDOR = [720, 0, 320], TEMPLO = [920, 0, 200], TOQUIO = [920, 0, 320], TERRACO = [1100, 0, 200];
 /** pontos de ancoragem das cenas declarativas (y = altura do chão do lugar) */
 export const LUGAR = { quintal: [75, 0, 40], porta: [75, 0, 37.2], rua: [0, 0, 2], praca: [40, 0, 22], campo: [40, 0, 84], escola: [250, 0, 202.4], palco: [300, 0.7, 197.6], plateia: [300, 0, 203], shopping: [360, 0, 199], quarto: [200, 0, 201], cozinha: [215, 0, 201], banheiro: [230, 0, 200], hospital: [0, 0, 300], ceu: [75, 16, 42], telhado: [75, 9.6, 34] };
 export const MUNDO_ALVO = { v: null };
@@ -190,5 +190,30 @@ export function construir(M) {
   { const [mx2, , mz2] = MIRANTE;
     for (let k = 0; k < 4; k++) { const w = 3.2 - k * 0.6; R.add(box(w * 0.7, 1.1, w * 0.7, cor("#a3271f"), mx2 + 9, k * 1.5, mz2 - 1.5)); const t = new THREE.Mesh(new THREE.ConeGeometry(w * 0.95, 0.6, 4), cor("#2b2d36")); t.rotation.y = Math.PI / 4; t.position.set(mx2 + 9, k * 1.5 + 1.35, mz2 - 1.5); R.add(t); }
     const vr = cor("#c1121f"); for (const sx of [-1, 1]) { const c5 = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.16, 2.6, 10), vr); c5.position.set(mx2 - 4 + sx * 1.1, 1.3, mz2 - 2); R.add(c5); } R.add(box(3, 0.18, 0.3, vr, mx2 - 4, 2.1, mz2 - 2)); R.add(box(3.6, 0.22, 0.4, cor("#1f1b24"), mx2 - 4, 2.6, mz2 - 2)); }
+  // terraço de arranha-céu: heliponto, mureta, caixa d'água, ar-condicionado, antena e prédios vizinhos
+  { const [tx3, , tz3] = TERRACO;
+    const laje = ctex("lajeTr", 1024, 1024, (g) => { g.fillStyle = "#8f9099"; g.fillRect(0, 0, 1024, 1024); for (let i = 0; i < 1024; i += 128) { g.fillStyle = "rgba(0,0,0,.08)"; g.fillRect(i, 0, 3, 1024); g.fillRect(0, i, 1024, 3); } for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(${i % 2 ? "255,255,255" : "0,0,0"},.05)`; g.fillRect((i * 97) % 1024, (i * 61) % 1024, 6, 6); } });
+    const ch = new THREE.Mesh(new THREE.PlaneGeometry(26, 26), new THREE.MeshLambertMaterial({ map: laje })); ch.rotation.x = -Math.PI / 2; ch.position.set(tx3, 0.02, tz3); ch.receiveShadow = true; R.add(ch);
+    const heli = ctex("heliTr", 512, 512, (g) => { g.clearRect(0, 0, 512, 512); g.strokeStyle = "#ffd21f"; g.lineWidth = 26; g.beginPath(); g.arc(256, 256, 220, 0, 7); g.stroke(); g.fillStyle = "#f4f4f4"; g.fillRect(170, 130, 50, 252); g.fillRect(292, 130, 50, 252); g.fillRect(170, 232, 172, 48); });
+    const hm = new THREE.Mesh(new THREE.PlaneGeometry(9, 9), new THREE.MeshLambertMaterial({ map: heli, transparent: true })); hm.rotation.x = -Math.PI / 2; hm.position.set(tx3, 0.04, tz3 - 1); R.add(hm);
+    const mur = cor("#b9bac2"); for (const s of [-1, 1]) { R.add(box(26, 1.0, 0.4, mur, tx3, 0, tz3 + s * 13)); R.add(box(0.4, 1.0, 26, mur, tx3 + s * 13, 0, tz3)); }
+    const tubo = cor("#e0472f"); for (const s of [-1, 1]) R.add(box(26, 0.08, 0.08, tubo, tx3, 1.25, tz3 + s * 13)); for (let k = -12; k <= 12; k += 3) R.add(box(0.08, 0.3, 0.08, tubo, tx3 + k, 1.0, tz3 - 13));
+    // caixa d'água sobre pernas
+    for (const [dx, dz] of [[-0.9, -0.9], [0.9, -0.9], [-0.9, 0.9], [0.9, 0.9]]) R.add(box(0.18, 2.4, 0.18, cor("#4a4d57"), tx3 - 8 + dx, 0, tz3 - 8 + dz));
+    const cx4 = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.6, 2.6, 16), cor("#5f7c99")); cx4.position.set(tx3 - 8, 3.7, tz3 - 8); cx4.castShadow = true; R.add(cx4);
+    const tp = new THREE.Mesh(new THREE.ConeGeometry(1.7, 0.8, 16), cor("#465d75")); tp.position.set(tx3 - 8, 5.4, tz3 - 8); R.add(tp);
+    // aparelhos de ar-condicionado e casinha da escada
+    for (const [dx, dz] of [[7, -9], [9, -9], [7, -6.8], [-10, 4], [-10, 6.2]]) { R.add(box(1.6, 1.1, 1.4, cor("#d7d9de"), tx3 + dx, 0, tz3 + dz)); R.add(box(1.0, 0.05, 1.0, cor("#4a4d57"), tx3 + dx, 1.12, tz3 + dz)); }
+    R.add(box(4, 3, 3.2, cor("#a3a4ad"), tx3 + 8, 0, tz3 + 7)); R.add(box(1.2, 2.2, 0.1, cor("#5a5d68"), tx3 + 8, 0, tz3 + 5.35));
+    // antena com luz vermelha
+    R.add(box(0.2, 9, 0.2, cor("#6a6d78"), tx3 + 10, 0, tz3 - 10)); const lz = new THREE.Mesh(new THREE.SphereGeometry(0.25, 10, 8), new THREE.MeshBasicMaterial({ color: "#ff3030" })); lz.position.set(tx3 + 10, 9.1, tz3 - 10); R.add(lz);
+    // cidade lá embaixo e prédios vizinhos
+    const baixo = ctex("cidadeBaixo", 1024, 1024, (g) => { g.fillStyle = "#4a4e5c"; g.fillRect(0, 0, 1024, 1024); for (let i = 0; i < 700; i++) { const x = (i * 131) % 1024, y = (i * 211) % 1024, w = 20 + (i % 5) * 12; g.fillStyle = ["#6b7080", "#5a5f70", "#7b8090", "#3c404c"][i % 4]; g.fillRect(x, y, w, w * 0.8); } });
+    const bx = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshLambertMaterial({ map: baixo })); bx.rotation.x = -Math.PI / 2; bx.position.set(tx3, 0.005, tz3); R.add(bx);
+    const jan = (nome, base, luz) => ctex(nome, 256, 1024, (g) => { g.fillStyle = base; g.fillRect(0, 0, 256, 1024); for (let y = 16; y < 1010; y += 38) for (let x = 14; x < 244; x += 38) { g.fillStyle = ((x * 13 + y * 7) % 9) < 3 ? luz : "rgba(170,200,230,.55)"; g.fillRect(x, y, 24, 26); } });
+    const viz = [[-30, -34, 30, 14], [-6, -42, 44, 16], [22, -36, 26, 12], [40, -16, 34, 12], [-42, -10, 22, 14], [-40, 20, 18, 12], [42, 22, 16, 12], [10, -60, 60, 18], [-24, -64, 52, 16], [36, -58, 40, 14], [-58, -40, 36, 16], [60, -40, 30, 14]];
+    const cores = ["#5b6f8c", "#7a8396", "#4d5a73", "#8a8f9e", "#6a7a90", "#3f4a60"];
+    viz.forEach(([dx, dz, h, w], i) => { const m = new THREE.MeshLambertMaterial({ map: jan("janTr" + (i % 6), cores[i % 6], "#ffe7a3") }); const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, w), [m, m, cor("#2f333f"), cor("#2f333f"), m, m]); b.position.set(tx3 + dx, h / 2, tz3 + dz); b.castShadow = b.receiveShadow = true; R.add(b); if (i % 3 === 0) { R.add(box(0.25, 6, 0.25, cor("#6a6d78"), tx3 + dx, h, tz3 + dz)); } });
+  }
   return { ...W, montanha };
 }

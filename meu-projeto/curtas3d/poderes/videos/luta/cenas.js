@@ -1,9 +1,9 @@
-// "E se o Gojo e o Sukuna lutassem de verdade?" — luta no meio do cruzamento de Tóquio, domínios e Roxo
-import { ator, pis, desliza, quadro, sm, pr, eo, ei, lerp, kick, shake, explosao, POVO, TOQUIO } from "../../web/livre.js";
+// "E se o Gojo e o Sukuna lutassem de verdade?" — luta no terraço de um arranha-céu, domínios e Roxo
+import { ator, pis, desliza, quadro, sm, pr, eo, ei, lerp, kick, shake, explosao, POVO, TERRACO } from "../../web/livre.js";
 import { glow, tinta, preto, junta, R, particulas, corteRisco, pedra, PEDACOS, DOMINIO, CIRCULO, anelEnergia, chamaBola, SUKU } from "../sukuna/cenas.js";
 const GOJO = { jacket: "#14151b", pants: "#14151b", boots: "#0b0b10", skin: "#efc3a0", hat: "messy", hair: "#f1f4fa", limbs: "normal", golaAlta: "#0e0f14", iris: "#47c6ff", irisGlow: 1 };
 const SS = 0.97, EY = 1.41 * SS;
-const [CX, , CZ] = TOQUIO, X = CX, Z = CZ - 3;
+const [CX, , CZ] = TERRACO, X = CX, Z = CZ + 2;
 const suku = (x, opts = {}, ex = {}) => ator(SUKU, x, ex.z ?? Z, { expr: "evil", blink: 0, look: 1, ...opts }, { scale: SS, seed: 31, ...ex });
 const gojo = (x, opts = {}, ex = {}) => { const { venda = 1, ...o } = opts; return ator(venda < 1 ? { ...GOJO, venda } : GOJO, x, ex.z ?? Z, { expr: "smirk", blink: 0, look: -1, ...o }, { scale: SS, seed: 22, ...ex }); };
 const AZUL = "70,170,255", VERM = "255,60,60", ROXO = "190,90,255";
