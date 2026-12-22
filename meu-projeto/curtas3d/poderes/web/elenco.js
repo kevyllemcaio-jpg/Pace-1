@@ -8,4 +8,6 @@ export const PAI = { jacket: "#52796f", pants: "#3b3f52", boots: "#3a2a20", hat:
 export const VO = { jacket: "#b5838d", pants: "#6d597a", boots: "#4a3426", dress: "#b5838d", hat: "hair", hair: "#dcdcdc", skin: "#ecd0b6" };
 const robes = ["#fff7e0", "#e9f2ff", "#fff0f0"], barbas = ["#f4f4f4", "#ffd166", "#c9c9c9"], peles = ["#ecd0b6", "#c99067", "#ffe2c2"];
 export const DEUS = (i) => ({ jacket: robes[i % 3], pants: robes[i % 3], boots: "#d4a017", dress: robes[i % 3], hat: "hair", hair: barbas[i % 3], moustache: barbas[i % 3], skin: peles[i % 3], build: i % 2 ? "stout" : "adult" });
-export const ELENCO = { tyk: TYK, kairo: KAIRO, mae: MAE, pai: PAI, vo: VO };
+export const PROF = { jacket: "#8d6e63", pants: "#4e342e", boots: "#3a2a20", hat: "hair", hair: "#9a9aa6", moustache: "#5a5a66", skin: "#ecd0b6", build: "stout" };
+export const VILAO = { ...PROF, jacket: "#241726", pants: "#241726", cape: "#6a0dad", boots: "#6a0dad" };
+export const ELENCO = { tyk: TYK, kairo: KAIRO, mae: MAE, pai: PAI, vo: VO, prof: PROF, vilao: VILAO, tykcapa: { ...TYK, cape: "#e63946" }, kairocapa: { ...KAIRO, cape: "#2E86F0" } };
