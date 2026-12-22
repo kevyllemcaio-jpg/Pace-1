@@ -1,5 +1,5 @@
 // "E se você encontrasse alguém com os poderes do Gojo?" — personagem ORIGINAL (Ravi): pele normal, braços e pernas de verdade, olhos azuis
-import { ator, pis, desliza, quadro, camadas, sm, pr, eo, ei, lerp, kick, shake, explosao, fumaca, estrelas, chuva, placa, rabisco, POVO, ESCOLA, QUADRA, FERRO, MIRANTE, MUNDO_ALVO } from "../../web/livre.js";
+import { ator, pis, desliza, quadro, camadas, sm, pr, eo, ei, lerp, kick, shake, explosao, fumaca, estrelas, chuva, placa, rabisco, POVO, ESCOLA, QUADRA, FERRO, MIRANTE, MUNDO_ALVO, CORREDOR } from "../../web/livre.js";
 const RAVI = { iris: "#2b8cff", irisGlow: 1, jacket: "#1d2747", pants: "#161c33", boots: "#0e0e16", skin: "#e2a97e", hat: "spiky", hair: "#17161f", limbs: "normal" };
 const VALENTAO = { ...POVO(9), jacket: "#b23a48", pants: "#3b3f52", build: "stout", limbs: "normal", skin: "#c98b62", hat: "hair", hair: "#2a1b12" };
 const [EX, , EZ] = ESCOLA, TZ = EZ + 1.9; // sala de aula
@@ -32,14 +32,14 @@ export function abre(c) {
   return quadro({ dim: 0.25, cam: kick(cam, f, ac, 0.6), foco: [x, 1.4, z], gente, fx, pts, flash: f >= ac && f < ac + 3 ? [0.4, 0.22, 0.08][f - ac] : 0 });
 }
 export function chega(c) {
-  const { f } = c, az = c.em("azul", c.a + 40), k = eo(pr(f, az, az + 10)), fx = [], pts = [], x = lerp(EX - 3.5, EX, sm(pr(f, c.a, az - 6))), z = EZ - 0.7;
-  olhos(fx, x, z, SR, k);
-  const sala = [0, 1, 2, 3].map((i) => ator(POVO(i * 6 + 4), EX - 2.8 + (i % 2) * 5.6, EZ + 0.6 + Math.floor(i / 2) * 1.6, { mode: "sit", expr: k > 0 ? "shock" : "neutral", blink: pis(f, i + 2), look: i % 2 ? -1 : 1 }, { scale: 0.74, seed: i + 8, y: 0.3 }));
-  const gente = [ravi(x, z, { mode: f < az - 6 ? "stroll" : "stand", phase: f * 0.2, olhoAzul: f >= az ? 1 : 0, expr: f >= az ? "smile" : "neutral" }), ator(c.H, EX + 1.3, TZ, { mode: "sit", expr: k > 0 ? "shock" : "neutral", blink: pis(f, 1), look: -1 }, { scale: 0.8, seed: 3, y: 0.3 }), ...sala];
-  const cam = f < az ? desliza(c, { pos: [EX, 1.6, EZ + 5], look: [EX - 1, 1.3, z], fov: 52 }, { pos: [EX, 1.6, EZ + 4.6], look: [EX - 0.5, 1.4, z], fov: 50 }, pr(f, c.a, az))
-    : desliza(c, { pos: [x, 1.45, z + 2.4], look: [x, 1.4, z], fov: 34 }, { pos: [x, 1.45, z + 1.9], look: [x, 1.42, z], fov: 32 }, pr(f, az, c.b));
+  const [CX, , CZ] = CORREDOR;
+  const { f } = c, az = c.em("azul", c.a + 40), k = eo(pr(f, az, az + 10)), fx = [], pts = [], x = CX + 0.1, z = lerp(CZ - 9, CZ - 1.8, sm(pr(f, c.a, az - 4)));
+  const alunos = [0, 1, 2, 3, 4, 5].map((i) => { const s = i % 2 ? 1 : -1, zz = CZ - 1 - Math.floor(i / 2) * 2.6; return ator(POVO(i * 7 + 3), CX + s * 1.6, zz, { expr: f >= az ? "shock" : "neutral", pose: f >= az && i % 3 === 0 ? "cheeks" : undefined, blink: pis(f, i + 2), look: -s }, { scale: 0.8, seed: i + 40 }); });
+  const gente = [ravi(x, z, { mode: f < az - 4 ? "stroll" : "stand", phase: f * 0.22, olhoAzul: f >= az ? 1 : 0, expr: f >= az ? "smile" : "neutral" }), ator(c.H, CX - 1.5, CZ + 0.6, { expr: f >= az ? "shock" : "neutral", blink: pis(f, 1), look: 1 }, { scale: 0.82, seed: 3 }), ...alunos];
   if (f >= az && f < az + 14) fx.push({ key: "acende" + Math.floor((f - az) / 2), kind: "glow", cw: 256, ch: 256, x, y: 1.41 * SR, z: z + 0.3, w: 0.2 + (f - az) * 0.06, h: 0.12 + (f - az) * 0.02, draw: (p) => { const g = p.g, gr = g.createRadialGradient(128, 128, 2, 128, 128, 124); gr.addColorStop(0, `rgba(220,240,255,${1 - (f - az) / 14})`); gr.addColorStop(0.3, `rgba(80,160,255,${0.7 * (1 - (f - az) / 14)})`); gr.addColorStop(1, "rgba(40,120,255,0)"); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); } });
-  return quadro({ interior: true, flash: f >= az && f < az + 3 ? [0.35, 0.2, 0.08][f - az] : 0, cam: kick(cam, f, az, 0.8), foco: [x, 1.6, z], gente, fx, pts });
+  const cam = f < az ? desliza(c, { pos: [CX + 0.2, 1.5, CZ + 4], look: [CX, 1.3, CZ - 8], fov: 50 }, { pos: [CX + 0.2, 1.5, CZ + 3.4], look: [CX, 1.35, CZ - 4], fov: 48 }, pr(f, c.a, az))
+    : desliza(c, { pos: [x, 1.45, z + 2.2], look: [x, 1.4, z], fov: 34 }, { pos: [x, 1.45, z + 1.6], look: [x, 1.42, z], fov: 30 }, pr(f, az, c.b));
+  return quadro({ interior: true, flash: f >= az && f < az + 3 ? [0.35, 0.2, 0.08][f - az] : 0, cam: kick(cam, f, az, 0.8), foco: [x, 1.4, z], gente, fx, pts });
 }
 export function bola(c) {
   const { f } = c, ch = c.em("chutou", c.a + 25), pa = c.em("parou", ch + 14), fx = [], pts = [], x = QX, z = (QZ - 2) + 2, tx = QX + 5.5, tz = (QZ - 2) + 4.5;
