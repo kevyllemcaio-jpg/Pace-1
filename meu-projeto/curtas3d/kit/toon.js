@@ -991,9 +991,10 @@ const hatOn = (p, o, hp, H, cx, hc, light, seed, facing, side)=>{
                 hc + (y - hc) * 1.03
             ]);
         if (arc.length < 3) return;
-        if (o.hat === "messy") { // franja bagunçada em zigue-zague
+        if (o.hat === "messy") { // linha do cabelo alta, com pontinhas pra cima (testa à mostra)
             const [x0, y0] = arc[arc.length - 1], [x1, y1] = arc[0];
-            for (let i = 1; i < 12; i++) arc.push([x0 + (x1 - x0) * i / 12, y0 + (y1 - y0) * i / 12 + (i % 2 ? 11 * u : -2 * u)]);
+            for (let i = 1; i < 10; i++) { const t = i / 10; arc.push([x0 + (x1 - x0) * t, y0 + (y1 - y0) * t - Math.sin(t * Math.PI) * 9 * u + (i % 2 ? -7 * u : 0)]); }
+            for (let i = 0; i < arc.length; i++) arc[i] = [cx + (arc[i][0] - cx) * 1.07, hc + (arc[i][1] - hc) * 1.07];
         }
         if (o.hat === "hair" || o.hat === "spiky") {
             const [x0, y0] = arc[arc.length - 1], [x1, y1] = arc[0];
@@ -1015,11 +1016,11 @@ const hatOn = (p, o, hp, H, cx, hc, light, seed, facing, side)=>{
         if (o.hat === "messy") { // contorno único: várias pontas curtas e bagunçadas ligadas ao cabelo
             const lean = side ? -1 : 1, seg = [];
             for (let i = 1; i < arc.length; i++) seg.push(Math.hypot(arc[i][0] - arc[i - 1][0], arc[i][1] - arc[i - 1][1]));
-            const tot = seg.reduce((a, b) => a + b, 0), N = 72, rs = [];
+            const tot = seg.reduce((a, b) => a + b, 0), N = 96, rs = [];
             for (let j = 0; j <= N; j++) { let d = tot * j / N, i = 0; while (i < seg.length - 1 && d > seg[i]) { d -= seg[i]; i++; } const t = seg[i] ? d / seg[i] : 0; rs.push([arc[i][0] + (arc[i + 1][0] - arc[i][0]) * t, arc[i][1] + (arc[i + 1][1] - arc[i][1]) * t]); }
             const novo = [];
-            rs.forEach(([x, y], j) => { if (j % 4 === 2 && y < cut - 10 * u) { const dx = x - cx, dy = y - hc, n = Math.hypot(dx, dy) || 1, h = (13 + ((j * 7) % 5) * 3) * u, tw = ((j * 13) % 3 - 1) * 0.25;
-                novo.push([x + (dx / n) * h + (lean * 0.5 + tw) * h, y + (dy / n) * h - h * 0.5]); } else if (j % 4 === 0 || y >= cut - 10 * u) novo.push([x, y]); });
+            rs.forEach(([x, y], j) => { if (j % 6 === 3 && y < cut - 4 * u) { const dx = x - cx, dy = y - hc, n = Math.hypot(dx, dy) || 1, h = (9 + ((j * 7) % 5) * 2.2) * u, tw = ((j * 13) % 3 - 1) * 0.25;
+                novo.push([x + (dx / n) * h + (lean * 0.35 + tw) * h, y + (dy / n) * h - h * 0.35]); } else if (j % 6 === 0 || y >= cut - 10 * u) novo.push([x, y]); });
             arc.length = 0; novo.forEach((q) => arc.push(q));
         }
         p.shadedFill(arc, col, mul(col, SH_FELT), light, H.a, 0.35);
@@ -1176,7 +1177,7 @@ export const bodyFront = (p, o, opts)=>{
     const thick = thickAngle(light), ow = 5 * u;
     const NR = o.limbs === "normal";
     const legCol = NR ? o.pants : mix(o.pants, INK, 0.55), armCol = NR ? o.jacket : mix(o.jacket, INK, 0.5), footCol = o.boots;
-    const legW = (NR ? 15 : 5.8) * u, footW = (NR ? 13 : 7.5) * u;
+    const legW = (NR ? (o.kimono ? 21 : 15) : 5.8) * u, footW = (NR ? 13 : 7.5) * u;
     const _st = p.stroke.bind(p); if (NR) p.stroke = (pts, w, col)=> (col === legCol && w === legW) ? membro({ stroke: _st }, pts, w, col) : _st(pts, w, col);
     p.rot = null;
     if (mode === "sit") {
@@ -1486,6 +1487,16 @@ export const bodyFront = (p, o, opts)=>{
     }
     if (NR) p.stroke = _st;
     const drawArm = (a)=>{
+        if (NR && o.kimono) { // manga larga com punho vermelho, antebraço de fora com duas faixas pretas
+            const cv = curve(a.pts[0], a.pts[1], a.pts[2]), n = cv.length, k = Math.max(2, Math.round(n * 0.58)), L = [], R = [];
+            for (let i = 0; i <= k; i++) { const q = cv[Math.min(i, n - 1)], q2 = cv[Math.min(i + 1, n - 1)], q1 = cv[Math.max(i - 1, 0)], dx = q2[0] - q1[0], dy = q2[1] - q1[1], m = Math.hypot(dx, dy) || 1, w = (10 + 15 * Math.pow(i / k, 1.2)) * u; L.push([q[0] - dy / m * w, q[1] + dx / m * w]); R.push([q[0] + dy / m * w, q[1] - dx / m * w]); }
+            const fore = cv.slice(k - 1); membro(p, fore, 9.5 * u, skin);
+            const e = cv[k], e2 = cv[Math.min(k + 1, n - 1)], fdx = cv[n - 1][0] - e[0], fdy = cv[n - 1][1] - e[1], fm = Math.hypot(fdx, fdy) || 1;
+            for (const t of [0.42, 0.62]) { const bx = e[0] + fdx * t, by = e[1] + fdy * t; p.stroke([[bx - fdy / fm * 5.4 * u, by + fdx / fm * 5.4 * u], [bx + fdy / fm * 5.4 * u, by - fdx / fm * 5.4 * u]], 2.8 * u, INK); }
+            p.poly([...L, ...R.reverse()], armCol, 4.2 * u);
+            const Le = L[L.length - 1], Re = R[0], Li = L[L.length - 2], Ri = R[1];
+            p.poly([Li, Le, Re, Ri].map(([x, y], j) => j === 0 || j === 3 ? [x + (j === 0 ? Le[0] - x : Re[0] - x) * 0.55, y + (j === 0 ? Le[1] - y : Re[1] - y) * 0.55] : [x, y]), o.kimono.red || "#a51c2a", 2.4 * u);
+            mao(p, a.pts[2][0], a.pts[2][1], 7.5 * u, skin); return; }
         if (NR) { membro(p, curve(a.pts[0], a.pts[1], a.pts[2]), 12 * u, armCol); mao(p, a.pts[2][0], a.pts[2][1], 7.5 * u, skin); return; }
         p.stroke(curve(a.pts[0], a.pts[1], a.pts[2]), 5.2 * u, armCol);
         p.dot(a.pts[2][0], a.pts[2][1], 5.5 * u);
@@ -1589,8 +1600,14 @@ export const bodyFront = (p, o, opts)=>{
                     tcx + 1.3 * T.a,
                     torsoBot - 0.32 * HH
                 ]
-            ], o.sash, 0.13 * HH, 1.8 * u);
-            for(let i = 0; i < 4; i++){
+            ], o.sash, (o.kimono ? 0.2 : 0.13) * HH, 1.8 * u);
+            if (o.kimono) { // lapela vermelha em V cruzada e gola alta drapeada
+                const kr = o.kimono.red || "#a51c2a", sy = torsoBot - 0.5 * HH;
+                p.stroke([[tcx - 0.42 * T.a, chin + 0.06 * HH], [tcx + 0.12 * T.a, sy]], 7 * u, INK); p.stroke([[tcx - 0.42 * T.a, chin + 0.06 * HH], [tcx + 0.12 * T.a, sy]], 4.5 * u, kr);
+                p.stroke([[tcx + 0.42 * T.a, chin + 0.06 * HH], [tcx + 0.02 * T.a, sy - 0.12 * HH]], 6 * u, INK); p.stroke([[tcx + 0.42 * T.a, chin + 0.06 * HH], [tcx + 0.02 * T.a, sy - 0.12 * HH]], 3.6 * u, kr);
+                const cw = 0.62 * T.a, cy = chin - 0.03 * HH; p.poly([[tcx - cw, cy + 0.02 * HH], [tcx - cw * 0.8, cy - 0.06 * HH], [tcx, cy - 0.02 * HH], [tcx + cw * 0.8, cy - 0.06 * HH], [tcx + cw, cy + 0.02 * HH], [tcx + cw * 0.7, cy + 0.12 * HH], [tcx, cy + 0.16 * HH], [tcx - cw * 0.7, cy + 0.12 * HH]], o.kimono.gola || o.jacket, 4 * u);
+                p.stroke([[tcx - cw * 0.6, cy + 0.05 * HH], [tcx, cy + 0.09 * HH], [tcx + cw * 0.6, cy + 0.05 * HH]], 1.6 * u, mul(o.jacket, 0.5)); }
+            for(let i = 0; i < (o.kimono ? 0 : 4); i++){
                 const y = chin + 0.12 * HH + i * 0.2 * HH;
                 if (o.sash && Math.abs(y - (torsoBot - 0.32 * HH)) < 0.08 * HH) continue;
                 p.dot(tcx + 2 * u * facing, y, 2.2 * u + 0.8 * u, INK);
@@ -1716,7 +1733,8 @@ export const bodyFront = (p, o, opts)=>{
     faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout");
     if (o.marcas) { const u3 = W / 100, mc = o.marcas === true ? "#14101a" : o.marcas, fxx = 300 + 7 * u3 * facing;
         for (const s of [-1, 1]) { const x0 = fxx + s * 17 * u3; for (const k of [0, 1]) p.stroke([[x0 - s * 4 * u3, hc + (14 + k * 5) * u3], [x0 + s * 6 * u3, hc + (12 + k * 5) * u3]], 2.2 * u3, mc); }
-        p.stroke([[fxx - 9 * u3, hc - 27 * u3], [fxx, hc - 23 * u3], [fxx + 9 * u3, hc - 27 * u3]], 2.4 * u3, mc); }
+        p.stroke([[fxx - 9 * u3, hc - 27 * u3], [fxx, hc - 23 * u3], [fxx + 9 * u3, hc - 27 * u3]], 2.4 * u3, mc); p.stroke([[fxx, hc - 31 * u3], [fxx, hc - 23 * u3]], 2.4 * u3, mc);
+        for (const s of [-1, 1]) p.stroke([[fxx + s * 8 * u3, hc + 37 * u3], [fxx + s * 10 * u3, hc + 44 * u3]], 2.2 * u3, mc); }
     if (o.venda != null && o.venda < 1) { const u2 = W / 100, vy = hc + o.venda * 52 * u2, hw = 49 * u2 * Math.sqrt(Math.max(0.2, 1 - (o.venda * 0.9) ** 2));
         p.stroke([[300 - hw, vy - 2 * u2], [300, vy + 1.5 * u2], [300 + hw, vy - 2 * u2]], 19 * u2, INK); p.stroke([[300 - hw + 3 * u2, vy - 5 * u2], [300 + hw - 3 * u2, vy - 5 * u2]], 2.5 * u2, "#2a2a33"); }
     p.rot = null;

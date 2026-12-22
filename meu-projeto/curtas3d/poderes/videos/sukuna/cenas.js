@@ -1,12 +1,9 @@
-// personagem recortado da folha enviada pelo usuário (corpo.png e rosto.png), espelhado para a mão erguida ficar à direita
-const carrega = (n) => new Promise((ok) => { const i = new Image(); i.onload = () => { const cv = document.createElement("canvas"); cv.width = i.width; cv.height = i.height; const g = cv.getContext("2d"); g.translate(i.width, 0); g.scale(-1, 1); g.drawImage(i, 0, 0); ok(cv); }; i.src = new URL("./" + n + ".png", import.meta.url).href; });
-globalThis.SPRITES = { ...(globalThis.SPRITES || {}), corpo: await carrega("corpo"), rosto: await carrega("rosto") };
 // "E se eu acordasse com os poderes do Sukuna?" — 1ª pessoa, cidade japonesa (cruzamento de Tóquio) e domínio próprio
-import { quadro as quadro0, ator, pis, desliza, sm, pr, eo, ei, lerp, kick, shake, explosao, fumaca, POVO, TOQUIO } from "../../web/livre.js";
-const SUKU_OLD = { jacket: "#17141c", pants: "#201c28", boots: "#0d0c12", skin: "#e9b48c", hat: "messy", hair: "#f6a9c4", limbs: "normal", sash: "#b3202a", buttons: "#17141c", marcas: true, iris: "#d0101e", irisGlow: 0.5 };
-const SS = 1, ALT = 1.9;
-const suku = (x, z, opts = {}, ex = {}) => ator({ sprite: "corpo", alt: ALT, dy: Math.sin((opts.f || 0) * 0.08) * 0.004 }, x, z, {}, { scale: SS, seed: 31, ...ex });
-const [CX, , CZ] = TOQUIO, X = CX, Z = CZ + 2, EY = 1.77, HX = X + 0.17, HY = 1.49; // ele no meio do cruzamento; olhos; mão erguida
+import { ator, pis, desliza, quadro, sm, pr, eo, ei, lerp, kick, shake, explosao, fumaca, POVO, TOQUIO } from "../../web/livre.js";
+const SUKU = { jacket: "#1d1922", pants: "#1d1922", boots: "#111015", skin: "#ecb995", hat: "messy", hair: "#f39bb6", limbs: "normal", sash: "#a51c2a", kimono: { red: "#a51c2a", gola: "#16131a" }, marcas: true, iris: "#d0101e", irisGlow: 0.5 };
+const SS = 0.97;
+const suku = (x, z, opts = {}, ex = {}) => ator(SUKU, x, z, { expr: "smirk", blink: 0, ...opts }, { scale: SS, seed: 31, ...ex });
+const [CX, , CZ] = TOQUIO, X = CX, Z = CZ + 2, EY = 1.41 * SS, HX = X + 0.36, HY = EY - 0.1; // ele no meio do cruzamento; olhos; mão erguida
 const glow = (rgb, a = 1) => (p) => { const g = p.g, gr = g.createRadialGradient(128, 128, 4, 128, 128, 124); gr.addColorStop(0, `rgba(255,255,255,${a})`); gr.addColorStop(0.25, `rgba(${rgb},${a})`); gr.addColorStop(1, `rgba(${rgb},0)`); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); };
 const tela = (fn) => (g) => fn(g);
 const preto = (a) => (g) => { if (a > 0) { g.fillStyle = `rgba(0,0,0,${a})`; g.fillRect(0, 0, 1080, 1920); } };
@@ -14,10 +11,6 @@ const tinta = (rgba) => (g) => { g.fillStyle = rgba; g.fillRect(0, 0, 1080, 1920
 const junta = (...fs) => (g, f) => fs.forEach((x) => x && x(g, f));
 const R = (i, k = 1) => ((Math.sin(i * 12.9898 + k * 78.233) * 43758.5453) % 1 + 1) % 1;
 
-// rosto em alta nos closes (sobre a cabeça do corpo)
-function quadro(o) { const [px, py, pz] = o.cam.pos, d = Math.hypot(px - X, py - EY, pz - Z);
-  if (d < 2.6) (o.fx = o.fx || []).push({ key: "spr|rosto", cw: 411, ch: 475, x: X - 0.023, y: 1.736, z: Z + 0.03, w: 0.266, h: 0.308, draw: (p) => p.g.drawImage(globalThis.SPRITES.rosto, 0, 0) });
-  return quadro0(o); }
 // multidão andando pela faixa (ou fugindo)
 function multidao(f, n = 14, foge = 0, perto = 0) {
   return Array.from({ length: n }, (_, i) => { const dir = i % 2 ? 1 : -1, zz = Z - 3 + (i % 7) * 1.1 - perto, v = foge ? 0.09 : 0.03, x0 = X - 9 + R(i) * 18;
@@ -84,8 +77,8 @@ export function corte(c) {
   else PEDACOS.forEach((cl, i) => { const t = (f - to) / 30, dx = (i % 2 ? 1 : -1) * t * 0.25, dy = -t * t * 1.4 + (i < 2 ? 0.05 : -0.05); pedra(fx, px + 0.1 + dx, Math.max(0.08, py + dy), pz + (i % 2) * 0.02, 0.2, f * 0.02 + t * (i - 1.5) * 2, "p" + i, cl); });
   for (let k = 0; k < 3; k++) corteRisco(fx, px + 0.1, py, pz + 0.05, 0.8, -0.6 + k * 0.6, pr(f, to - 2 + k * 2, to + 8 + k * 2), "p" + k);
   particulas(fx, f, X, Z + 0.2, 16, 0.8);
-  const cam = f < to + 4 ? desliza(c, { pos: [X + 0.3, 1.6, Z + 2.6], look: [X + 0.1, 1.55, Z], fov: 42 }, { pos: [X + 0.45, 1.55, Z + 2.0], look: [px - 0.1, 1.6, pz], fov: 40 }, pr(f, c.a, to + 4))
-    : desliza(c, { pos: [X + 0.6, 1.5, Z + 2.0], look: [px, py - 0.2, pz], fov: 42 }, { pos: [X + 0.8, 0.7, Z + 1.6], look: [px, 0.2, pz], fov: 44 }, sm(pr(f, to + 4, c.b)));
+  const cam = f < to + 4 ? desliza(c, { pos: [X + 0.3, EY - 0.1, Z + 2.4], look: [X + 0.15, EY - 0.15, Z], fov: 42 }, { pos: [X + 0.45, EY - 0.1, Z + 1.9], look: [px - 0.1, py, pz], fov: 40 }, pr(f, c.a, to + 4))
+    : desliza(c, { pos: [X + 0.6, EY - 0.15, Z + 2.0], look: [px, py - 0.2, pz], fov: 42 }, { pos: [X + 0.8, 0.7, Z + 1.6], look: [px, 0.2, pz], fov: 44 }, sm(pr(f, to + 4, c.b)));
   return quadro({ cam: kick(cam, f, to, 0.8), foco: [px, py, pz], gente, fx, pts, flash: f >= to && f < to + 3 ? [0.5, 0.25, 0.1][f - to] : 0 });
 }
 export function corteFala(c) {
