@@ -79,7 +79,7 @@ function tiraMascara(c) {
   const gente = [ator(VILAO, vx, vz, { expr: f >= ma ? "shock" : f >= de ? "nervous" : "grin", pose: f >= ma ? "cheeks" : undefined, blink: 0 }, { seed: 6 }),
     ator(c.H, vx - 0.75, vz + 0.6, { expr: f >= ma ? "stern" : "stern", pose: f >= ma ? "up" : "point", blink: pis(f, 1), look: 1 }, { scale: 0.8, seed: 3 }),
     ator(c.K, LX - 1.6, LZ - 1.2, { expr: f >= de ? "grin" : "stern", pose: f >= de ? "up" : "point", blink: pis(f, 7) }, { scale: 0.8, seed: 7 })];
-  const cam = desliza(c, { pos: [LX - 0.4, 1.7, LZ + 5.4], look: [LX - 0.3, 1.5, LZ - 1.2], fov: 46 }, { pos: [vx - 0.2, 1.7, vz + 2.6], look: [vx - 0.2, 1.6, vz], fov: 38 }, pr(f, ma - 20, ma + 6));
+  const cam = desliza(c, { pos: [LX - 0.4, 1.7, LZ + 5.4], look: [LX - 0.3, 1.5, LZ - 1.2], fov: 46 }, { pos: [vx - 0.2, 1.7, vz + 2.6], look: [vx - 0.2, 1.6, vz], fov: 38 }, 0.2 * pr(f, c.a, ma - 20) + 0.8 * pr(f, ma - 20, ma + 6));
   return quadro({ interior: true, dim: f >= de ? 0.75 : 0.55, cam: shake(kick(cam, f, ma, 1.4), f, f >= de && f < de + 12 ? 0.8 : 0), foco: [vx, 1.5, vz], gente, fx, pts, flash: f >= de && f < de + 3 ? [0.5, 0.3, 0.1][f - de] : 0 });
 }
 export function fim(c) {
