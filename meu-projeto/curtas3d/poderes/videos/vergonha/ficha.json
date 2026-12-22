@@ -2,7 +2,7 @@
  "titulo": "E se o seu superpoder só funcionasse quando você passa vergonha?",
  "proprio": true,
  "protagonista": "tyk",
- "capa": { "quadro": 0, "esq": [8, 0.35], "dir": [8, 0.92], "offs": [-300, -270], "l1": "CHAMEI A PROF", "l2": "DE MÃE!" },
+ "capa": { "quadro": 0, "esq": [8, 0.8], "dir": [8, 0.97], "offs": [-270, -270], "l1": "CHAMEI A PROF", "l2": "DE MÃE!" },
  "linhas": [
   { "texto": "E se o seu superpoder só funcionasse quando você passa vergonha?", "cena": "abre", "musica": "leve", "sfx": [[0, "whoosh", 0.4], ["vergonha", "boing", 0.4]] },
   { "texto": "Na feira de ciências, meu vulcão não explodiu. E o auditório inteiro riu de mim.", "cena": "feira", "musica": "leve", "sfx": [["explodiu", "pop", 0.4], ["riu", "risada", 0.5]] },
