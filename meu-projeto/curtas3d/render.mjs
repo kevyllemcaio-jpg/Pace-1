@@ -16,7 +16,7 @@ await Promise.all(Array.from({ length: N }, async (_, w) => {
   const pg = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
   pg.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') console.log('[pg]', m.text().slice(0, 300)); });
   pg.on('pageerror', (e) => console.log('[pgerr]', e.message));
-  await pg.goto(`http://localhost:${porta}/curtas3d/${proj}/web/index.html`);
+  const [pj, qs] = proj.split('?'); await pg.goto(`http://localhost:${porta}/curtas3d/${pj}/web/index.html${qs ? '?' + qs : ''}`);
   await pg.waitForFunction('window.pronto === true', null, { timeout: 120000 });
   for (let i = w; i < frames.length; i += N) {
     const f = frames[i];
