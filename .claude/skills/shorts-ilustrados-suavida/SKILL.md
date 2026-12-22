@@ -6,6 +6,9 @@ description: Shorts verticais no estilo do canal do usuário (ilustração chibi
 # Shorts ilustrados — estilo do canal do usuário
 Responder sempre em português. Referência analisada: Short de 41 s, 720×1280 a 60 fps, −14 LUFS.
 
+## Duração obrigatória
+Todo vídeo precisa ter **mais de 1 minuto** (65–80 s) para entrar no programa de recompensas do TikTok: roteiro de ~260 palavras em 12 falas.
+
 ## 1. O que define o estilo (medido no vídeo de referência)
 - **Imagem:** ilustração chibi-anime "3D" — cabeça grande, olhos enormes e brilhantes, cabelo espetado com mechas, contorno escuro grosso, cel shading com brilho, cores MUITO saturadas (roxo/azul de fundo, amarelo/vermelho/verde nos personagens e efeitos). Pele lisa, bochechas rosadas.
 - **Expressões exageradas:** boca escancarada, dentes cerrados, olhos arregalados ou em espiral, gotas de suor voando, veia de raiva (✚ vermelho), rosto vermelho de dor.

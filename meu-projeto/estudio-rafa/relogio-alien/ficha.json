@@ -2,7 +2,7 @@
  "titulo": "e se você tivesse um relógio que te transforma em alien!? 👽",
  "linhas": [
   {
-   "texto": "Você acordou atrasado, e o ônibus da escola já tá virando a esquina.",
+   "texto": "Você acordou atrasado. O despertador nem tocou, e o ônibus da escola já tá virando a esquina. Se perder esse ônibus, a sua mãe te mata.",
    "img": 0,
    "fx": [
     "flash",
@@ -29,7 +29,7 @@
    ]
   },
   {
-   "texto": "Mas no seu pulso tem um relógio alienígena.",
+   "texto": "Mas aí você olha pro pulso, e tem um relógio alienígena que você nunca viu na vida, piscando uma estrela azul.",
    "img": 1,
    "fx": [
     [
@@ -55,7 +55,7 @@
    ]
   },
   {
-   "texto": "Você gira, aperta, e o seu corpo inteiro começa a brilhar.",
+   "texto": "Você gira, aperta, e o seu corpo inteiro começa a brilhar. O cabelo sobe, os olhos acendem, e você sente tudo mudando.",
    "img": 2,
    "fx": [
     [
@@ -81,7 +81,7 @@
    ]
   },
   {
-   "texto": "Primeiro alien: Faísca. Você corre tão rápido que chega na escola em dois segundos.",
+   "texto": "Primeiro alien: Faísca. Você vira pura eletricidade e corre tão rápido que passa o ônibus, passa os carros, e chega na escola em dois segundos.",
    "img": 3,
    "fx": [
     "speed",
@@ -104,7 +104,7 @@
    ]
   },
   {
-   "texto": "Só que de pijama. E sem a mochila.",
+   "texto": "Só que de pijama. Descalço. E sem a mochila. A escola inteira para pra olhar, e alguém já tá filmando.",
    "img": 4,
    "fx": [
     [
@@ -131,7 +131,7 @@
    ]
   },
   {
-   "texto": "Gira de novo: alien Chiclete. Você estica o braço por cima do bairro inteiro e puxa a mochila lá de casa.",
+   "texto": "Você se esconde e gira de novo: alien Chiclete. Você estica o braço por cima do bairro inteiro, passa por cima das casas, e puxa a mochila lá do seu quarto.",
    "img": 5,
    "fx": [
     [
@@ -157,7 +157,7 @@
    ]
   },
   {
-   "texto": "Só que ela vem grudada no cabelo da diretora.",
+   "texto": "Só que ela vem grudada no cabelo da diretora. Com chiclete. Muito chiclete. E ela tá olhando direto pra você.",
    "img": 6,
    "fx": [
     [
@@ -183,7 +183,7 @@
    ]
   },
   {
-   "texto": "Gira de novo: alien Geleia. E aí dá ruim, porque você não cabe mais na sala.",
+   "texto": "Desesperado, você gira de novo: alien Geleia. E aí dá ruim de verdade, porque você cresce, cresce, e não cabe mais na sala.",
    "img": 7,
    "fx": [
     [
@@ -209,7 +209,7 @@
    ]
   },
   {
-   "texto": "O teto racha, e o relógio começa a apitar vermelho: bateria fraca.",
+   "texto": "O teto racha, as carteiras voam, e o relógio começa a apitar vermelho: bateria fraca. Dez, nove, oito...",
    "img": 8,
    "fx": [
     "flash",
@@ -236,7 +236,7 @@
    ]
   },
   {
-   "texto": "Você volta ao normal bem no meio do entulho,",
+   "texto": "Você volta ao normal bem no meio do entulho, de pijama, coberto de geleia verde, com um buraco enorme no teto.",
    "img": 9,
    "fx": [
     [
@@ -258,7 +258,7 @@
    ]
   },
   {
-   "texto": "na hora que a sua mãe aparece na porta: quem fez esse buraco aqui?",
+   "texto": "E é exatamente nessa hora que a sua mãe aparece na porta, segurando a sua mochila: quem fez esse buraco aqui?",
    "img": 10,
    "fx": [
     [
@@ -284,7 +284,7 @@
    ]
   },
   {
-   "texto": "E você sabe exatamente o que responder: foi o vento, mãe.",
+   "texto": "Você esconde o relógio nas costas, respira fundo, e sabe exatamente o que responder: foi o vento, mãe.",
    "img": 11,
    "fx": [
     [
@@ -328,6 +328,10 @@
   "entulho": "amarelo",
   "mãe": "vermelho",
   "buraco": "vermelho",
-  "vento": "azul"
+  "vento": "azul",
+  "eletricidade": "amarelo",
+  "filmando": "vermelho",
+  "teto": "vermelho",
+  "dez": "vermelho"
  }
 }

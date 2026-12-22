@@ -180,7 +180,7 @@ if __name__ == '__main__':
     L_ = subprocess.run(['ffmpeg', '-i', f'{D}/work/mix.wav', '-af', 'ebur128', '-f', 'null', '-'], capture_output=True).stderr.decode()
     lu = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', L_)[-1]); gain = -14 - lu
     ff = subprocess.Popen(['ffmpeg', '-y', '-v', 'warning', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', f'{D}/work/mix.wav',
-                           '-filter:a', f'volume={gain}dB,alimiter=limit=0.89:level=false,apad', '-c:v', 'libx264', '-crf', '17', '-preset', 'medium', '-pix_fmt', 'yuv420p',
+                           '-filter:a', f'volume={gain}dB,alimiter=limit=0.89:level=false,apad', '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-c:v', 'libx264', '-profile:v', 'high', '-level', '4.1', '-crf', '16', '-maxrate', '8M', '-bufsize', '16M', '-preset', 'slow', '-tune', 'animation', '-g', '60', '-pix_fmt', 'yuv420p',
                            '-c:a', 'aac', '-b:a', '192k', '-ar', '44100', '-ac', '2', '-t', f'{nf / FPS:.3f}', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
     for fi in range(nf):
         ff.stdin.write(quadro(fi).tobytes())
