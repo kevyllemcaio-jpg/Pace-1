@@ -164,3 +164,4 @@ export function final(c) {
     for (const s of [-1, 1]) { const x = 540 + s * 150, y = 940; const gr = g.createRadialGradient(x, y, 4, x, y, 120); gr.addColorStop(0, `rgba(255,40,60,${esc})`); gr.addColorStop(1, "rgba(255,0,30,0)"); g.fillStyle = gr; g.fillRect(x - 130, y - 130, 260, 260); g.fillStyle = `rgba(255,220,225,${esc})`; g.beginPath(); g.ellipse(x, y, 70, 9, s * -0.12, 0, 7); g.fill(); } };
   return quadro({ cam, foco: [X, EY, Z], gente, fx, pts, over: olhos });
 }
+export { glow, tinta, preto, junta, R, particulas, corteRisco, pedra, PEDACOS, DOMINIO, CIRCULO, anelEnergia, chamaBola, SUKU };

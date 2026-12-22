@@ -1477,8 +1477,13 @@ export const bodyFront = (p, o, opts)=>{
             point: [arms[0].pts, [S1, [X(1, 22), Y(0.1)], [X(1, 46), Y(0.0)]]],
             abre: [[S0, [X(-1, 30), Y(0.05)], [X(-1, 62), Y(-0.3)]], [S1, [X(1, 30), Y(0.05)], [X(1, 62), Y(-0.3)]]],
             fork: [[S0, [X(-1, 10), Y(0.45)], [300 - 20 * u, Y(0.4)]], [S1, [X(1, 12), Y(0.4)], [X(1, 2), Y(0.15)]]],
+            guarda: [[S0, [X(-1, 12), Y(0.4)], [300 - 16 * u, Y(-0.02)]], [S1, [X(1, 12), Y(0.4)], [300 + 16 * u, Y(-0.02)]]],
+            soco: [[S0, [X(-1, 12), Y(0.4)], [300 - 14 * u, Y(0.0)]], [S1, [X(1, 30), Y(0.06)], [X(1, 64), Y(0.04)]]],
+            socoE: [[S0, [X(-1, 30), Y(0.06)], [X(-1, 64), Y(0.04)]], [S1, [X(1, 12), Y(0.4)], [300 + 14 * u, Y(0.0)]]],
+            bloqueio: [[S0, [X(-1, 8), Y(0.35)], [300 + 18 * u, Y(-0.05)]], [S1, [X(1, 8), Y(0.35)], [300 - 18 * u, Y(-0.05)]]],
+            dor: [[S0, [X(-1, 22), Y(0.0)], [X(-1, 40), Y(-0.35)]], [S1, [X(1, 22), Y(0.0)], [X(1, 40), Y(-0.35)]]],
         }[opts.pose];
-        if (P) { arms.length = 0; P.forEach((pts, i)=>arms.push({ pts, front: opts.pose === "carry" || opts.pose === "fork" })); }
+        if (P) { arms.length = 0; P.forEach((pts, i)=>arms.push({ pts, front: ["carry", "fork", "guarda", "bloqueio"].includes(opts.pose) || (opts.pose === "soco" && i === 0) || (opts.pose === "socoE" && i === 1) })); }
     }
     // cape behind the body (curtas3d)
     if (o.cape && mode !== "sit") {
@@ -1609,7 +1614,8 @@ export const bodyFront = (p, o, opts)=>{
                 p.stroke([[tcx + 0.42 * T.a, chin + 0.06 * HH], [tcx + 0.02 * T.a, sy - 0.12 * HH]], 6 * u, INK); p.stroke([[tcx + 0.42 * T.a, chin + 0.06 * HH], [tcx + 0.02 * T.a, sy - 0.12 * HH]], 3.6 * u, kr);
                 const cw = 0.62 * T.a, cy = chin - 0.03 * HH; p.poly([[tcx - cw, cy + 0.02 * HH], [tcx - cw * 0.8, cy - 0.06 * HH], [tcx, cy - 0.02 * HH], [tcx + cw * 0.8, cy - 0.06 * HH], [tcx + cw, cy + 0.02 * HH], [tcx + cw * 0.7, cy + 0.12 * HH], [tcx, cy + 0.16 * HH], [tcx - cw * 0.7, cy + 0.12 * HH]], o.kimono.gola || o.jacket, 4 * u);
                 p.stroke([[tcx - cw * 0.6, cy + 0.05 * HH], [tcx, cy + 0.09 * HH], [tcx + cw * 0.6, cy + 0.05 * HH]], 1.6 * u, mul(o.jacket, 0.5)); }
-            for(let i = 0; i < (o.kimono ? 0 : 4); i++){
+            if (o.golaAlta) { const cw = 0.5 * T.a, cy = chin - 0.04 * HH; p.poly([[tcx - cw, cy + 0.13 * HH], [tcx - cw * 0.95, cy - 0.05 * HH], [tcx, cy - 0.02 * HH], [tcx + cw * 0.95, cy - 0.05 * HH], [tcx + cw, cy + 0.13 * HH], [tcx, cy + 0.17 * HH]], o.golaAlta, 4 * u); p.stroke([[tcx, cy + 0.17 * HH], [tcx, torsoBot - 0.05 * HH]], 1.8 * u, INK); }
+            for(let i = 0; i < (o.kimono || o.golaAlta ? 0 : 4); i++){
                 const y = chin + 0.12 * HH + i * 0.2 * HH;
                 if (o.sash && Math.abs(y - (torsoBot - 0.32 * HH)) < 0.08 * HH) continue;
                 p.dot(tcx + 2 * u * facing, y, 2.2 * u + 0.8 * u, INK);
