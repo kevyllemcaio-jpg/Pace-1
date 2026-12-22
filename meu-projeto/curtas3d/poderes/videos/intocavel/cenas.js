@@ -1,6 +1,6 @@
 // "E se você encontrasse alguém com os poderes do Gojo?" — personagem ORIGINAL (Ravi): pele normal, braços e pernas de verdade, olhos azuis
 import { ator, pis, desliza, quadro, camadas, sm, pr, eo, ei, lerp, kick, shake, explosao, fumaca, estrelas, chuva, placa, rabisco, POVO, ESCOLA, QUADRA, FERRO, MIRANTE, MUNDO_ALVO } from "../../web/livre.js";
-const RAVI = { jacket: "#1d2747", pants: "#161c33", boots: "#0e0e16", skin: "#e2a97e", hat: "spiky", hair: "#17161f", limbs: "normal" };
+const RAVI = { iris: "#2b8cff", irisGlow: 1, jacket: "#1d2747", pants: "#161c33", boots: "#0e0e16", skin: "#e2a97e", hat: "spiky", hair: "#17161f", limbs: "normal" };
 const VALENTAO = { ...POVO(9), jacket: "#b23a48", pants: "#3b3f52", build: "stout", limbs: "normal", skin: "#c98b62", hat: "hair", hair: "#2a1b12" };
 const [EX, , EZ] = ESCOLA, TZ = EZ + 1.9; // sala de aula
 const [QX, , QZ] = QUADRA, [FX, , FZ] = FERRO, [MX, , MZ] = MIRANTE; // quadra da escola, ferro-velho, mirante
@@ -8,7 +8,8 @@ const SR = 0.95; // escala do Ravi
 const glow = (key, rgb, a = 1) => (p) => { const g = p.g, gr = g.createRadialGradient(128, 128, 4, 128, 128, 124); gr.addColorStop(0, `rgba(255,255,255,${a})`); gr.addColorStop(0.25, `rgba(${rgb},${a})`); gr.addColorStop(1, `rgba(${rgb},0)`); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); };
 const AZ = "90,170,255", VM = "255,60,70", RX = "175,90,255";
 // olhos azuis brilhando
-const olhos = (fx, x, z, s = SR, k = 1) => k > 0.02 && [-1, 1].forEach((d) => fx.push({ key: "olho", kind: "glow", cw: 256, ch: 256, x: x + d * 0.085 * s, y: 1.41 * s, z: z + 0.25, w: 0.17 * s * k, h: 0.17 * s * k, draw: glow("o", AZ) }));
+const olhos = () => {};
+const olhosVelho = (fx, x, z, s = SR, k = 1) => k > 0.02 && [-1, 1].forEach((d) => fx.push({ key: "olho", kind: "glow", cw: 256, ch: 256, x: x + d * 0.085 * s, y: 1.41 * s, z: z + 0.25, w: 0.17 * s * k, h: 0.17 * s * k, draw: glow("o", AZ) }));
 // esfera de energia
 const orbe = (fx, x, y, z, rgb, w, f, nome) => { fx.push({ key: "orbe" + nome, kind: "glow", cw: 256, ch: 256, x, y, z, w: w * (1 + Math.sin(f * 0.6) * 0.08), h: w * (1 + Math.sin(f * 0.6) * 0.08), draw: glow(nome, rgb) }); fx.push({ key: "anel" + nome, kind: "glow", cw: 256, ch: 256, x, y, z, w: w * 1.6, h: w * 1.6, rot: f * 0.15, draw: (p) => { const g = p.g; g.strokeStyle = `rgba(${rgb},.85)`; g.lineWidth = 6; for (let i = 0; i < 3; i++) { g.beginPath(); g.ellipse(128, 128, 110 - i * 18, 40 + i * 14, i, 0, 6.3); g.stroke(); } } }); };
 // barreira invisível: ondas onde algo para
@@ -19,23 +20,26 @@ const lata = (fx, x, y, z, i, r = 0) => fx.push({ key: "lata" + (i % 3), cw: 64,
 const caminhao = (fx, x, y, z, r = 0, w = 4.2) => fx.push({ key: "caminhao", cw: 512, ch: 288, x, y, z, w, h: w * 0.5625, rot: r, draw: (p) => { p.poly([[20, 60], [330, 60], [330, 230], [20, 230]], "#52796f", 10); p.poly([[330, 110], [430, 110], [490, 170], [490, 230], [330, 230]], "#FFD21F", 10); p.poly([[350, 125], [420, 125], [465, 170], [350, 170]], "#bfe6ff", 7); for (const cx of [100, 250, 420]) { p.ell(cx, 236, 38, 38, "#241726", 0); p.ell(cx, 236, 15, 15, "#c0c7d1", 5); } } });
 const tela = (rgba) => (g) => { g.fillStyle = rgba; g.fillRect(0, 0, 1080, 1920); };
 const turma = (f, cx, cz, expr, pose, n = 5) => Array.from({ length: n }, (_, i) => ator(POVO(i * 3 + 2), cx - 2.4 + i * 1.2, cz - 1.4 - (i % 2) * 0.8, { expr: typeof expr === "function" ? expr(i) : expr, pose: typeof pose === "function" ? pose(i) : pose, blink: pis(f, i + 3), look: i < n / 2 ? 0.6 : -0.6 }, { scale: 0.8, seed: i + 2 }));
-const ravi = (x, z, opts = {}, ex = {}) => ator(RAVI, x, z, { expr: "smile_closed", blink: 0, ...opts }, { scale: SR, seed: 21, ...ex });
+const ravi = (x, z, opts = {}, ex = {}) => { const { olhoAzul = 1, ...o } = opts; const e = o.expr === "smile_closed" ? "neutral" : o.expr === "grin" ? "stern" : o.expr; return ator(olhoAzul ? RAVI : { ...RAVI, iris: null }, x, z, { expr: "neutral", blink: 0, ...o, ...(e ? { expr: e } : {}) }, { scale: SR, seed: 21, ...ex }); };
 
 export function abre(c) {
-  const { f } = c, fx = [], pts = [], x = QX, z = (QZ - 2) + 4;
-  olhos(fx, x, z, SR, 1); pelota(fx, x + 0.3, 1.45 * SR, z + 0.6, 0); barreira(fx, x, 1.8 * SR, z + 0.5, ((f - c.a) % 30) / 30, 0.8);
-  const gente = [ravi(x, z, { expr: "smile" }), ator(c.H, x + 1.3, z + 0.6, { expr: "shock", blink: 0, look: -1 }, { scale: 0.85, seed: 3 })];
-  const cam = desliza(c, { pos: [x + 0.4, 1.5, z + 4.2], look: [x + 0.4, 1.3, z], fov: 42 }, { pos: [x + 0.3, 1.5, z + 3.4], look: [x + 0.3, 1.35, z], fov: 40 });
-  return quadro({ dim: 0.25, cam, foco: [x, 1.6, z], gente, fx, pts });
+  const { f } = c, fx = [], pts = [], x = QX, z = (QZ - 2) + 4, ac = c.a + 12, k = sm(pr(f, ac + 8, ac + 34));
+  pelota(fx, x + 0.3, 1.45 * SR, z + 0.6, 0); if (f >= ac + 20) barreira(fx, x + 0.3, 1.45 * SR, z + 0.55, ((f - ac - 20) % 30) / 30, 0.8);
+  if (f >= ac && f < ac + 14) fx.push({ key: "acende" + Math.floor((f - ac) / 2), kind: "glow", cw: 256, ch: 256, x, y: 1.41 * SR, z: z + 0.3, w: 0.2 + (f - ac) * 0.05, h: 0.12 + (f - ac) * 0.015, draw: (p) => { const g = p.g, gr = g.createRadialGradient(128, 128, 2, 128, 128, 124); gr.addColorStop(0, `rgba(220,240,255,${1 - (f - ac) / 14})`); gr.addColorStop(0.3, `rgba(80,160,255,${0.7 * (1 - (f - ac) / 14)})`); gr.addColorStop(1, "rgba(40,120,255,0)"); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); } });
+  const gente = [ravi(x, z, { expr: f >= ac ? "smile" : "neutral", olhoAzul: f >= ac ? 1 : 0, look: 0 }), ator(c.H, x + 1.3, z + 0.6, { expr: "shock", blink: 0, look: -1 }, { scale: 0.85, seed: 3 })];
+  const perto = { pos: [x + 0.02, 1.41 * SR, z + 1.05], look: [x, 1.41 * SR, z], fov: 30 }, longe = { pos: [x + 0.4, 1.5, z + 3.6], look: [x + 0.35, 1.32, z], fov: 42 };
+  const cam = desliza(c, perto, longe, k);
+  return quadro({ dim: 0.25, cam: kick(cam, f, ac, 0.6), foco: [x, 1.4, z], gente, fx, pts, flash: f >= ac && f < ac + 3 ? [0.4, 0.22, 0.08][f - ac] : 0 });
 }
 export function chega(c) {
   const { f } = c, az = c.em("azul", c.a + 40), k = eo(pr(f, az, az + 10)), fx = [], pts = [], x = lerp(EX - 3.5, EX, sm(pr(f, c.a, az - 6))), z = EZ - 0.7;
   olhos(fx, x, z, SR, k);
   const sala = [0, 1, 2, 3].map((i) => ator(POVO(i * 6 + 4), EX - 2.8 + (i % 2) * 5.6, EZ + 0.6 + Math.floor(i / 2) * 1.6, { mode: "sit", expr: k > 0 ? "shock" : "neutral", blink: pis(f, i + 2), look: i % 2 ? -1 : 1 }, { scale: 0.74, seed: i + 8, y: 0.3 }));
-  const gente = [ravi(x, z, { mode: f < az - 6 ? "stroll" : "stand", phase: f * 0.2 }), ator(c.H, EX + 1.3, TZ, { mode: "sit", expr: k > 0 ? "shock" : "neutral", blink: pis(f, 1), look: -1 }, { scale: 0.8, seed: 3, y: 0.3 }), ...sala];
+  const gente = [ravi(x, z, { mode: f < az - 6 ? "stroll" : "stand", phase: f * 0.2, olhoAzul: f >= az ? 1 : 0, expr: f >= az ? "smile" : "neutral" }), ator(c.H, EX + 1.3, TZ, { mode: "sit", expr: k > 0 ? "shock" : "neutral", blink: pis(f, 1), look: -1 }, { scale: 0.8, seed: 3, y: 0.3 }), ...sala];
   const cam = f < az ? desliza(c, { pos: [EX, 1.6, EZ + 5], look: [EX - 1, 1.3, z], fov: 52 }, { pos: [EX, 1.6, EZ + 4.6], look: [EX - 0.5, 1.4, z], fov: 50 }, pr(f, c.a, az))
     : desliza(c, { pos: [x, 1.45, z + 2.4], look: [x, 1.4, z], fov: 34 }, { pos: [x, 1.45, z + 1.9], look: [x, 1.42, z], fov: 32 }, pr(f, az, c.b));
-  return quadro({ interior: true, cam: kick(cam, f, az, 0.8), foco: [x, 1.6, z], gente, fx, pts });
+  if (f >= az && f < az + 14) fx.push({ key: "acende" + Math.floor((f - az) / 2), kind: "glow", cw: 256, ch: 256, x, y: 1.41 * SR, z: z + 0.3, w: 0.2 + (f - az) * 0.06, h: 0.12 + (f - az) * 0.02, draw: (p) => { const g = p.g, gr = g.createRadialGradient(128, 128, 2, 128, 128, 124); gr.addColorStop(0, `rgba(220,240,255,${1 - (f - az) / 14})`); gr.addColorStop(0.3, `rgba(80,160,255,${0.7 * (1 - (f - az) / 14)})`); gr.addColorStop(1, "rgba(40,120,255,0)"); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); } });
+  return quadro({ interior: true, flash: f >= az && f < az + 3 ? [0.35, 0.2, 0.08][f - az] : 0, cam: kick(cam, f, az, 0.8), foco: [x, 1.6, z], gente, fx, pts });
 }
 export function bola(c) {
   const { f } = c, ch = c.em("chutou", c.a + 25), pa = c.em("parou", ch + 14), fx = [], pts = [], x = QX, z = (QZ - 2) + 2, tx = QX + 5.5, tz = (QZ - 2) + 4.5;
@@ -48,17 +52,35 @@ export function bola(c) {
     : desliza(c, { pos: [x + 1.1, 1.5, z + 2.6], look: [x + 0.2, 1.4, z + 0.3], fov: 36 }, { pos: [x + 0.9, 1.5, z + 2.2], look: [x + 0.15, 1.42, z + 0.3], fov: 34 }, pr(f, pa, c.b));
   return quadro({ cam: kick(cam, f, pa, 1.2), foco: parada ? [x, 1.7, z + 0.5] : [QX + 3, 1, (QZ - 2) + 3], gente, fx, pts, flash: f >= pa && f < pa + 3 ? [0.35, 0.2, 0.08][f - pa] : 0 });
 }
+// chuva realista: riscos finos e transparentes caindo rápido, respingos e ondinhas no chão molhado; em volta do Ravi as gotas param na barreira
+const risco = (p) => { const g = p.g, gr = g.createLinearGradient(0, 0, 0, 128); gr.addColorStop(0, "rgba(220,235,255,0)"); gr.addColorStop(0.5, "rgba(225,238,255,.75)"); gr.addColorStop(1, "rgba(250,252,255,1)"); g.fillStyle = gr; g.fillRect(5, 0, 6, 128); };
+const respingo = (t) => (p) => { const g = p.g; g.clearRect(0, 0, 128, 128); g.strokeStyle = `rgba(230,240,255,${0.95 * (1 - t)})`; g.lineWidth = 8; g.beginPath(); g.ellipse(64, 64, 10 + t * 50, 10 + t * 50, 0, 0, 7); g.stroke(); if (t < 0.5) { g.fillStyle = `rgba(235,245,255,${0.9 * (1 - 2 * t)})`; for (let k = 0; k < 6; k++) { const a = k * 1.047, r = 8 + t * 40; g.beginPath(); g.arc(64 + Math.cos(a) * r, 64 + Math.sin(a) * r * 0.6 - t * 30, 6, 0, 7); g.fill(); } } };
+const coroa = (t) => (p) => { const g = p.g; g.clearRect(0, 0, 64, 64); g.fillStyle = `rgba(235,245,255,${0.85 * (1 - t)})`; for (let k = 0; k < 5; k++) { const a = Math.PI * (0.15 + k * 0.175), r = 6 + t * 22; g.beginPath(); g.arc(32 + Math.cos(a) * r, 56 - Math.sin(a) * r * (1.2 - t), 2.4, 0, 7); g.fill(); } };
+function chuvaReal(fx, x0, z0, f, rv, N = 260) {
+  const H = 5, V = 0.34; // altura e queda por quadro (≈10 m/s)
+  for (let i = 0; i < N; i++) {
+    const r1 = (i * 0.6180339) % 1, r2 = (i * 0.4142135) % 1, r3 = (i * 0.7320508) % 1, gx = x0 + (r1 - 0.5) * 6.5, gz = z0 + (r2 - 0.6) * 5.5;
+    const s = (f * V * (0.9 + r3 * 0.2) + r3 * H) % H, y = H - s, dx = gx - rv[0], dz = gz - rv[1], dentro = dx * dx + dz * dz < 0.62;
+    const yd = dentro ? 2.15 - (dx * dx + dz * dz) * 0.9 : 0.02; // superfície da barreira (cúpula) ou chão
+    if (y > yd) fx.push({ key: "risco", kind: "soft", cw: 16, ch: 128, x: gx + (H - y) * 0.03, y: y + 0.22, z: gz, w: 0.035, h: 0.6, rot: 0.06, draw: risco });
+    const tb = (s - (H - yd)) / V; // quadros desde o impacto
+    if (tb >= 0 && tb < 8) { const t = tb / 8;
+      if (dentro) fx.push({ key: "bat" + Math.floor(t * 6), kind: "glow", cw: 128, ch: 128, x: gx, y: yd, z: gz, w: 0.35, h: 0.35, draw: (p) => { const g = p.g; g.clearRect(0, 0, 128, 128); g.strokeStyle = `rgba(150,210,255,${0.9 * (1 - t)})`; g.lineWidth = 5; g.beginPath(); for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3, R = 14 + t * 46; g.lineTo(64 + Math.cos(a) * R, 64 + Math.sin(a) * R); } g.closePath(); g.stroke(); } });
+      else { fx.push({ key: "resp" + Math.floor(t * 6), kind: "soft", cw: 128, ch: 128, x: gx, y: 0.06, z: gz, w: 0.55, h: 0.2, draw: respingo(Math.floor(t * 6) / 6) }); if (t < 0.6) fx.push({ key: "coroa" + Math.floor(t * 5), kind: "soft", cw: 64, ch: 64, x: gx, y: 0.06, z: gz + 0.01, w: 0.2, h: 0.2, draw: coroa(Math.floor(t * 5) / 5) }); } }
+  }
+}
+// riscos de chuva ao longe (camada de tela, bem suave)
+const chuvaTela = (f) => (g) => { g.save(); g.strokeStyle = "rgba(215,228,248,.28)"; g.lineWidth = 2.5; for (let i = 0; i < 220; i++) { const x = ((i * 137.5 + f * 9) % 1180) - 50, y = ((i * 263.1 + f * 70) % 2100) - 100; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 6, y + 60); g.stroke(); } const ce = g.createLinearGradient(0, 0, 0, 900); ce.addColorStop(0, "rgba(95,105,120,.92)"); ce.addColorStop(1, "rgba(95,105,120,0)"); g.fillStyle = ce; g.fillRect(0, 0, 1080, 900); g.fillStyle = "rgba(55,70,95,.22)"; g.fillRect(0, 0, 1080, 1920); g.restore(); };
 export function nada(c) {
   const { f } = c, jo = c.em("mochila", c.a + 50), pa = jo + 14, fx = [], pts = [], x = QX + 1, z = (QZ - 1) + 3;
-  // chuva caindo em volta, mas não em cima dele
-  for (let i = 0; i < 40; i++) { const r = (i * 0.618) % 1, gx = x - 3 + r * 6; if (Math.abs(gx - x) < 0.55) continue; const sp = 0.5 + (i % 5) * 0.08, y = 4 - ((f * sp * 0.1 + r * 4) % 4); fx.push({ key: "gota", cw: 64, ch: 64, x: gx, y, z: z + ((i * 0.37) % 1 - 0.5) * 2, w: 0.16, h: 0.26, draw: (p) => p.ell(32, 34, 12, 22, "#7cc4ff", 4) }); }
-  for (let i = 0; i < 6; i++) { const t = ((f * 0.05 + i / 6) % 1); barreira(fx, x + (i - 2.5) * 0.18, 2.1 * SR + 0.15, z, t, 0.35); }
+  chuvaReal(fx, x + 0.5, z, f, [x, z]);
+  // poças: manchas escuras e brilhantes no piso molhado
+  for (let i = 0; i < 6; i++) fx.push({ key: "poca" + i, kind: "soft", cw: 128, ch: 64, x: x - 2.5 + i * 1.1, y: 0.05, z: z + 0.8 - (i % 3) * 1.1, w: 1.1, h: 0.5, flat: true, draw: (p) => { const g = p.g, gr = g.createRadialGradient(64, 32, 4, 64, 32, 60); gr.addColorStop(0, "rgba(40,50,70,.45)"); gr.addColorStop(1, "rgba(40,50,70,0)"); g.fillStyle = gr; g.fillRect(0, 0, 128, 64); } });
   const k = pr(f, jo, pa);
-  if (f >= jo) { mochila(fx, f < pa ? lerp(x + 3, x + 0.6, k) : x + 0.6, f < pa ? 1.3 + Math.sin(k * 3.14) * 0.5 : 1.3, z + 0.2, f < pa ? k * 6 : 0.4); if (f >= pa) barreira(fx, x + 0.45, 1.3, z + 0.2, pr(f, pa, pa + 14), 0.9); }
-  olhos(fx, x, z, SR, 1);
-  const gente = [ravi(x, z, { expr: "smile_closed" }), ator(c.K, x + 3.2, z + 0.4, { expr: f >= pa ? "shock" : "grin", pose: f >= jo && f < pa ? "point" : f >= pa ? "cheeks" : undefined, blink: pis(f, 7), look: -1 }, { scale: 0.85, seed: 7 }), ator(c.H, x - 2, z + 0.6, { expr: "shock", blink: pis(f, 1), look: 1 }, { scale: 0.85, seed: 3 })];
-  const cam = desliza(c, { pos: [x + 0.6, 1.6, z + 6.5], look: [x + 0.6, 1.3, z], fov: 48 }, { pos: [x + 0.6, 1.5, z + 5.6], look: [x + 0.6, 1.3, z], fov: 48 });
-  return quadro({ dim: 0.45, cam: kick(cam, f, pa, 0.8), foco: [x, 1.4, z], gente, fx, pts });
+  if (f >= jo) { mochila(fx, f < pa ? lerp(x + 1.0, x + 0.6, k) : x + 0.6, f < pa ? 1.3 + Math.sin(k * 3.14) * 0.5 : 1.3, z + 0.2, f < pa ? k * 6 : 0.4); if (f >= pa) barreira(fx, x + 0.45, 1.3, z + 0.2, pr(f, pa, pa + 14), 0.9); }
+  const gente = [ravi(x, z, { expr: "smile" }), ator(c.K, x + 0.95, z + 1.3, { expr: f >= pa ? "shock" : "grin", pose: f >= jo && f < pa ? "point" : f >= pa ? "cheeks" : undefined, blink: pis(f, 7), look: -1 }, { scale: 0.85, seed: 7 }), ator(c.H, x - 0.95, z + 1.3, { expr: "shock", pose: "cheeks", blink: pis(f, 1), look: 1 }, { scale: 0.85, seed: 3 })];
+  const cam = desliza(c, { pos: [x + 0.1, 1.3, z + 6.4], look: [x, 1.15, z], fov: 50 }, { pos: [x, 1.3, z + 5.8], look: [x, 1.2, z], fov: 50 });
+  return quadro({ dim: 0.5, cam: kick(cam, f, pa, 0.8), foco: [x, 1.4, z], gente, fx, pts, over: chuvaTela(f) });
 }
 export function azul(c) {
   const { f } = c, az = c.em("azul", c.a + 20), pu = c.em("puxou", az + 30), so = c.em("só", pu + 40), fx = [], pts = [], x = FX, z = (FZ - 1) + 3, o = [x + 1.4, 1.5, z - 0.4];

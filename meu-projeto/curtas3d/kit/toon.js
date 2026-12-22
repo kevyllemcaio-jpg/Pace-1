@@ -583,8 +583,23 @@ const FACE = {
 const halfLid = (k)=>k === "dot" || k === "small" ? "lid" : k === "lid" ? "slit" : k === "shock" ? "shockHalf" : k;
 const eyeKind = (k, lid)=>lid >= 1 && k !== "happy" && k !== "squeeze" && k !== "spiral" ? "dash" : lid > 0 ? halfLid(k) : k;
 const lidOf = (b)=>b === true ? 1 : Number(b) || 0;
+let IRIS = null, IRIS_GLOW = 0;
+// olho com íris colorida (pupila, brilho e halo) — usado quando o personagem tem o.iris
+const irisEye = (p, kind, x, ey, u, look, skin)=>{
+    const lx = x + look * 2.2 * u, lw = 3.4 * u;
+    if (IRIS_GLOW > 0) { p.ell(x, ey, 19 * u, 16 * u, `rgba(120,200,255,${0.22 * IRIS_GLOW})`, 0); p.ell(x, ey, 13.5 * u, 12 * u, `rgba(150,215,255,${0.3 * IRIS_GLOW})`, 0); }
+    p.ell(x, ey, 9.6 * u, 10.6 * u, WHITE, 2.4 * u);
+    p.ell(lx, ey + 0.6 * u, 6.6 * u, 7.2 * u, IRIS, 0);
+    p.ell(lx, ey + 2.6 * u, 4.6 * u, 3.6 * u, mix(IRIS, "#ffffff", 0.35), 0);
+    p.ell(lx, ey - 2.4 * u, 6.0 * u, 2.6 * u, mix(IRIS, INK, 0.45), 0, 180, 360);
+    p.ell(lx, ey + 0.6 * u, 2.7 * u, 3.1 * u, "#0a0f1e", 0);
+    p.ell(lx + 2.3 * u, ey - 2.6 * u, 1.8 * u, 1.8 * u, "#ffffff", 0);
+    p.ell(lx - 2.2 * u, ey + 3.2 * u, 0.9 * u, 0.9 * u, "rgba(255,255,255,.8)", 0);
+    if (kind === "lid" || kind === "slit") { p.ell(x, ey, 10.4 * u, 11.4 * u, skin, 0, 180, 360); p.stroke([[x - 10.4 * u, ey], [x + 10.4 * u, ey]], lw); }
+};
 const eye = (p, kind, x, ey, u, side, look, skin)=>{
     const lx = x + look * 3 * u, lw = 3.8 * u;
+    if (IRIS && ["dot", "small", "lid", "slit", "shock", "shockHalf"].includes(kind)) return irisEye(p, kind, x, ey, u, look, skin);
     switch(kind){
         case "dot":
             p.ell(lx, ey, 3.8 * u, 5.5 * u, INK, 0);
@@ -1134,6 +1149,7 @@ const footStroke = (p, a, b, w, col)=>{
 const membro = (p, pts, w, col)=>{ p.stroke(pts, w + 5, INK); p.stroke(pts, w, col); };
 const mao = (p, x, y, r, skin)=>{ p.dot(x, y, r + 2.5); p.dot(x, y, r, skin); };
 export const bodyFront = (p, o, opts)=>{
+    IRIS = o.iris || null; IRIS_GLOW = o.irisGlow ?? 0;
     const { phase = 0, expr = "neutral", mode = "march", look = 0, blink = false, lift = 60, prop = null, tilt = 0, headTilt = 0, wave, light = DEF_LIGHT, facing = 0, seed = 1 } = opts;
     const Bd = BUILD[o.build ?? "adult"], skin = o.skin ?? SKIN, two = Math.PI * 2, lid = lidOf(blink);
     const H = headBlob(seed, Bd.a, facing), W = 2 * H.a, HH = 2 * H.b, u = W / 100;
@@ -1693,6 +1709,7 @@ const ik = (hip, ank, l1, l2)=>{
 };
 const SWING_HIP = 733;
 export const bodySide = (p, o, opts)=>{
+    IRIS = o.iris || null; IRIS_GLOW = o.irisGlow ?? 0;
     const { phase = 0, expr = "neutral", mode = "march", blink = false, stomp = 1, pose = 0, stride = 1, light = DEF_LIGHT, seed = 1 } = opts;
     const Bd = BUILD[o.build ?? "adult"], skin = o.skin ?? SKIN, two = Math.PI * 2, lid = lidOf(blink);
     const H = {
