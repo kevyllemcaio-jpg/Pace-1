@@ -2,6 +2,8 @@
 # usage: finish.sh <projeto> <slug> <quadro capa> "<linha1>" "<linha2>"   -> out/<slug>.mp4 + out/capa-<slug>.jpg (sem legenda)
 set -e
 cd "$(dirname "$0")/$1"; SLUG=$2; CF=$(printf %04d $3); L1=$4; L2=$5
+# kit de poderes: refaz som/mix se faltar
+if [ ! -f work/mix.wav ] && [ -f ../../audio.py ]; then (cd ../.. && python3 audio.py videos/$SLUG && python3 mix.py videos/$SLUG/voz.mp3 videos/$SLUG/music.wav videos/$SLUG/sfx.wav); fi
 L=$(ffmpeg -i work/mix.wav -af ebur128 -f null - 2>&1 | grep -E '^\s+I:' | tail -1 | awk '{print $2}')
 G=$(python3 -c "print(-14-($L))")
 mkdir -p out
@@ -31,3 +33,5 @@ PY
 echo "loudness: $(ffmpeg -i out/$SLUG.mp4 -af ebur128 -f null - 2>&1 | grep -E '^\s+I:' | tail -1)"
 echo "qa: $(ffmpeg -i out/$SLUG.mp4 -vf 'freezedetect=n=0.001:d=0.4,blackdetect=d=0.1' -map 0:v -f null - 2>&1 | grep -cE 'freeze_start|black_start') problemas"
 echo "duração: $(ffprobe -v error -show_entries format=duration -of csv=p=0 out/$SLUG.mp4)"
+# kit de poderes: capa dividida (quem manda x herói)
+if [ -f ../../capa.py ]; then (cd ../.. && python3 capa.py videos/$SLUG); fi

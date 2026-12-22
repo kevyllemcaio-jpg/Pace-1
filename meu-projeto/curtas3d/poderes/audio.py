@@ -1,5 +1,5 @@
 # python3 audio.py videos/<slug>  -> music.wav + sfx.wav com deixas tiradas das cenas da ficha
-import numpy as np, sys, subprocess, os
+import numpy as np, sys, subprocess, os, wave
 from linhas import linhas
 d = sys.argv[1]; SR = 44100
 dur = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f'{d}/voz.mp3']))
