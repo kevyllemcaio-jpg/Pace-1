@@ -14,4 +14,5 @@ Faísca, Chiclete ou Geleia: qual alien VOCÊ escolheria? 👇
 
 ---
 Estilo: ilustração chibi-anime com cortes de ~0,5–0,9 s, push-in e punch-in, impactos de quadrinho, legenda de 1 palavra colorida e narração em 2ª pessoa.
+Sem marca d'água (o editor só coloca marca se a ficha tiver o campo "marca").
 Personagens, relógio e aliens são originais (nada de personagens de terceiros).
