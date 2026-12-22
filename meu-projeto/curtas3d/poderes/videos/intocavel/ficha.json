@@ -3,17 +3,193 @@
  "proprio": true,
  "protagonista": "tyk",
  "parceiro": "kairo",
- "capa": { "quadro": 0, "esq": [2, 0.75], "dir": [8, 0.8], "offs": [-270, -270], "l1": "NADA ENCOSTA", "l2": "NELE!" },
+ "capa": {
+  "quadro": 0,
+  "esq": [
+   2,
+   0.97
+  ],
+  "dir": [
+   8,
+   0.92
+  ],
+  "offs": [
+   -80,
+   -300
+  ],
+  "l1": "NADA ENCOSTA",
+  "l2": "NELE!"
+ },
  "linhas": [
-  { "texto": "E se você encontrasse alguém com os poderes do Gojo?", "cena": "abre", "musica": "tenso", "sfx": [[0, "lowhit", 0.6], ["Gojo", "tingalto", 0.4]] },
-  { "texto": "Um aluno novo chegou na escola... e os olhos dele brilhavam azul.", "cena": "chega", "musica": "tenso", "sfx": [["azul", "tingalto", 0.45]] },
-  { "texto": "No futebol, o Tyk chutou com toda a força... e a bola parou no ar, a um dedo do rosto dele.", "cena": "bola", "musica": "leve", "sfx": [["chutou", "thud", 0.5], ["parou", "lowhit", 0.6]] },
-  { "texto": "Nada encostava nele. Nem a chuva... nem a mochila que o Kairo jogou.", "cena": "nada", "musica": "leve", "sfx": [["mochila", "whoosh", 0.4], ["jogou", "boing", 0.4]] },
-  { "texto": "Aí ele fez uma bolinha azul... e puxou todas as latas do pátio pra um ponto só.", "cena": "azul", "musica": "tenso", "sfx": [["azul", "tingalto", 0.4], ["puxou", "whoosh", 0.5], ["só", "crash", 0.4]] },
-  { "texto": "Com uma vermelha, ele empurrou um caminhão pro outro lado da rua.", "cena": "vermelha", "musica": "tenso", "sfx": [["vermelha", "lowhit", 0.5], ["empurrou", "crash", 0.6]] },
-  { "texto": "O valentão da escola tentou dar um soco nele... e o soco nunca chegou.", "cena": "valentao", "musica": "leve", "sfx": [["soco", "whoosh", 0.4], ["chegou", "boing", 0.45]] },
-  { "texto": "Mas quando ele juntou as duas cores... o céu inteiro ficou roxo.", "cena": "roxo", "musica": "tenso", "sfx": [["juntou", "lowhit", 0.6], ["roxo", "trovao", 0.5]] },
-  { "texto": "E um pedaço da montanha atrás da cidade simplesmente sumiu.", "cena": "montanha", "musica": "tenso", "sfx": [["montanha", "crash", 0.7], ["sumiu", "lowhit", 0.5]] },
-  { "texto": "No fim, ele abriu a mão... e todo mundo ficou preso num espaço infinito, cheio de estrelas. Até o Tyk.", "cena": "dominio", "musica": "suave", "sfx": [["mão", "tingalto", 0.45], ["infinito", "lowhit", 0.6]] }
+  {
+   "texto": "E se você encontrasse alguém com os poderes do Gojo?",
+   "cena": "abre",
+   "musica": "tenso",
+   "sfx": [
+    [
+     0,
+     "lowhit",
+     0.6
+    ],
+    [
+     "Gojo",
+     "tingalto",
+     0.4
+    ]
+   ]
+  },
+  {
+   "texto": "Um aluno novo chegou na escola... e os olhos dele brilhavam azul.",
+   "cena": "chega",
+   "musica": "tenso",
+   "sfx": [
+    [
+     "azul",
+     "tingalto",
+     0.45
+    ]
+   ]
+  },
+  {
+   "texto": "No futebol, o Tyk chutou com toda a força... e a bola parou no ar, a um dedo do rosto dele.",
+   "cena": "bola",
+   "musica": "leve",
+   "sfx": [
+    [
+     "chutou",
+     "thud",
+     0.5
+    ],
+    [
+     "parou",
+     "lowhit",
+     0.6
+    ]
+   ]
+  },
+  {
+   "texto": "Nada encostava nele. Nem a chuva... nem a mochila que o Kairo jogou.",
+   "cena": "nada",
+   "musica": "leve",
+   "sfx": [
+    [
+     "mochila",
+     "whoosh",
+     0.4
+    ],
+    [
+     "jogou",
+     "boing",
+     0.4
+    ]
+   ]
+  },
+  {
+   "texto": "Aí ele fez uma bolinha azul... e puxou todas as latas do pátio pra um ponto só.",
+   "cena": "azul",
+   "musica": "tenso",
+   "sfx": [
+    [
+     "azul",
+     "tingalto",
+     0.4
+    ],
+    [
+     "puxou",
+     "whoosh",
+     0.5
+    ],
+    [
+     "só",
+     "crash",
+     0.4
+    ]
+   ]
+  },
+  {
+   "texto": "Com uma vermelha, ele empurrou um caminhão pro outro lado da rua.",
+   "cena": "vermelha",
+   "musica": "tenso",
+   "sfx": [
+    [
+     "vermelha",
+     "lowhit",
+     0.5
+    ],
+    [
+     "empurrou",
+     "crash",
+     0.6
+    ]
+   ]
+  },
+  {
+   "texto": "O valentão da escola tentou dar um soco nele... e o soco nunca chegou.",
+   "cena": "valentao",
+   "musica": "leve",
+   "sfx": [
+    [
+     "soco",
+     "whoosh",
+     0.4
+    ],
+    [
+     "chegou",
+     "boing",
+     0.45
+    ]
+   ]
+  },
+  {
+   "texto": "Mas quando ele juntou as duas cores... o céu inteiro ficou roxo.",
+   "cena": "roxo",
+   "musica": "tenso",
+   "sfx": [
+    [
+     "juntou",
+     "lowhit",
+     0.6
+    ],
+    [
+     "roxo",
+     "trovao",
+     0.5
+    ]
+   ]
+  },
+  {
+   "texto": "E um pedaço da montanha atrás da cidade simplesmente sumiu.",
+   "cena": "montanha",
+   "musica": "tenso",
+   "sfx": [
+    [
+     "montanha",
+     "crash",
+     0.7
+    ],
+    [
+     "sumiu",
+     "lowhit",
+     0.5
+    ]
+   ]
+  },
+  {
+   "texto": "No fim, ele abriu a mão... e todo mundo ficou preso num espaço infinito, cheio de estrelas. Até o Tyk.",
+   "cena": "dominio",
+   "musica": "suave",
+   "sfx": [
+    [
+     "mão",
+     "tingalto",
+     0.45
+    ],
+    [
+     "infinito",
+     "lowhit",
+     0.6
+    ]
+   ]
+  }
  ]
 }

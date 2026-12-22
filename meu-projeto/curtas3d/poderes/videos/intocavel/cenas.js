@@ -43,8 +43,8 @@ export function bola(c) {
   const bx = lerp(tx - 0.3, x + 0.02, ei(k) * 0 + k), by = parada ? 1.5 * SR : lerp(0.25, 1.5 * SR, k), bz = lerp(tz, z + 0.55, k);
   pelota(fx, f < ch ? tx - 0.35 : bx, f < ch ? 0.17 : by, f < ch ? tz + 0.1 : bz, f < ch ? 0 : f);
   olhos(fx, x, z, SR, parada ? 1 : 0.5); if (parada) barreira(fx, x + 0.02, 1.5 * SR, z + 0.5, pr(f, pa, pa + 16), 1);
-  const gente = [ravi(x, z, { expr: parada ? "smile" : "smile_closed", look: 1 }), ator(c.H, tx, tz, { expr: parada ? "shock" : "grin", pose: f >= ch && !parada ? "point" : parada ? "cheeks" : undefined, blink: pis(f, 1), look: -1 }, { scale: 0.85, seed: 3 })];
-  const cam = !parada ? desliza(c, { pos: [QX + 2.8, 1.5, (QZ - 2) + 10], look: [QX + 2.8, 1.0, (QZ - 2) + 2.5], fov: 50 }, { pos: [QX + 2.8, 1.5, (QZ - 2) + 9.5], look: [QX + 2.8, 1.0, (QZ - 2) + 2.5], fov: 50 }, pr(f, c.a, pa))
+  const gente = [ravi(x, z, { expr: parada ? "smile" : "smile_closed", look: 1 }), ator(c.H, f < ch ? lerp(tx + 1.2, tx, pr(f, c.a, ch)) : tx, tz, { mode: f < ch - 2 ? "stroll" : "stand", phase: f * 0.3, expr: parada ? "shock" : "grin", pose: f >= ch && !parada ? "point" : parada ? "cheeks" : undefined, blink: pis(f, 1), look: -1 }, { scale: 0.85, seed: 3 })];
+  const cam = !parada ? desliza(c, { pos: [QX + 3.4, 1.6, (QZ - 2) + 10.5], look: [QX + 3.0, 1.0, (QZ - 2) + 2.5], fov: 50 }, { pos: [QX + 2.4, 1.4, (QZ - 2) + 9.0], look: [QX + 2.6, 1.0, (QZ - 2) + 2.5], fov: 50 }, pr(f, c.a, pa))
     : desliza(c, { pos: [x + 1.1, 1.5, z + 2.6], look: [x + 0.2, 1.4, z + 0.3], fov: 36 }, { pos: [x + 0.9, 1.5, z + 2.2], look: [x + 0.15, 1.42, z + 0.3], fov: 34 }, pr(f, pa, c.b));
   return quadro({ cam: kick(cam, f, pa, 1.2), foco: parada ? [x, 1.7, z + 0.5] : [QX + 3, 1, (QZ - 2) + 3], gente, fx, pts, flash: f >= pa && f < pa + 3 ? [0.35, 0.2, 0.08][f - pa] : 0 });
 }
@@ -134,7 +134,7 @@ export function dominio(c) {
   const presos = f >= inf;
   const gente = [ravi(x, z, { pose: f >= ma ? "lift" : undefined, expr: "smile" }), ...[0, 1, 2].map((i) => ator(POVO(i * 4 + 6), x - 2.4 + i * 2.4 + (i === 1 ? 0.6 : 0), z + 1.6, { expr: presos ? "dazed" : "shock", blink: 0, look: 0 }, { scale: 0.8, seed: i + 30 })), ator(c.H, x + 1.3, z + 2.2, { expr: f >= ty ? "dazed" : presos ? "shock" : "shock", blink: 0, look: -1 }, { scale: 0.85, seed: 3 })];
   if (f >= ty) estrelas(fx, x + 1.3, 1.95, z + 2.25, 0.6);
-  const cam = desliza(c, { pos: [x + 0.2, 1.7, z + 7], look: [x + 0.2, 1.4, z + 1], fov: 50 }, { pos: [x + 0.5, 1.6, z + 5.6], look: [x + 0.6, 1.5, z + 1.5], fov: 48 });
+  const cam = desliza(c, { pos: [x - 0.4, 1.9, z + 8], look: [x + 0.1, 1.3, z + 1], fov: 52 }, { pos: [x + 0.5, 1.6, z + 5.6], look: [x + 0.6, 1.5, z + 1.5], fov: 48 });
   // o espaço tapa o cenário mas os personagens ficam por cima: desenhamos um cartão enorme atrás deles
   if (k > 0) fx.push({ key: "vazio" + Math.floor(f / 2) % 40, cw: 540, ch: 960, x: x + 0.3, y: 3, z: z - 3, w: 13 * Math.max(0.05, k), h: 23 * Math.max(0.05, k), draw: (p) => { p.g.scale(0.5, 0.5); espaco(1, f)(p.g); } });
   return quadro({ cam, foco: [x + 0.6, 1.4, z + 1.5], gente, fx, pts, dim: 0.3 * k, flash: f >= ma + 4 && f < ma + 7 ? 0.5 : 0 });
