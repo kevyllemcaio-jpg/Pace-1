@@ -1,0 +1,334 @@
+{
+ "titulo": "e se você tivesse um relógio que te transforma em alien!? 👽",
+ "linhas": [
+  {
+   "texto": "Você acordou atrasado, e o ônibus da escola já tá virando a esquina.",
+   "img": 0,
+   "fx": [
+    "flash",
+    [
+     "atrasado",
+     "shake"
+    ],
+    [
+     "esquina",
+     "speed"
+    ]
+   ],
+   "cor": "vermelho",
+   "sfx": [
+    [
+     "atrasado",
+     "lowhit",
+     0.5
+    ]
+   ],
+   "foco": [
+    0.61,
+    0.39
+   ]
+  },
+  {
+   "texto": "Mas no seu pulso tem um relógio alienígena.",
+   "img": 1,
+   "fx": [
+    [
+     "relógio",
+     "ring"
+    ],
+    [
+     "alienígena",
+     "sparks"
+    ]
+   ],
+   "cor": "azul",
+   "sfx": [
+    [
+     "alienígena",
+     "tingalto",
+     0.45
+    ]
+   ],
+   "foco": [
+    0.45,
+    0.45
+   ]
+  },
+  {
+   "texto": "Você gira, aperta, e o seu corpo inteiro começa a brilhar.",
+   "img": 2,
+   "fx": [
+    [
+     "gira",
+     "ring"
+    ],
+    [
+     "brilhar",
+     "burst"
+    ]
+   ],
+   "cor": "azul",
+   "sfx": [
+    [
+     "aperta",
+     "pop",
+     0.4
+    ]
+   ],
+   "foco": [
+    0.5,
+    0.33
+   ]
+  },
+  {
+   "texto": "Primeiro alien: Faísca. Você corre tão rápido que chega na escola em dois segundos.",
+   "img": 3,
+   "fx": [
+    "speed",
+    [
+     "faísca",
+     "burst"
+    ]
+   ],
+   "cor": "amarelo",
+   "sfx": [
+    [
+     "segundos",
+     "ting",
+     0.4
+    ]
+   ],
+   "foco": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "texto": "Só que de pijama. E sem a mochila.",
+   "img": 4,
+   "fx": [
+    [
+     "pijama",
+     "shake"
+    ]
+   ],
+   "cor": "rosa",
+   "sfx": [
+    [
+     "pijama",
+     "boing",
+     0.45
+    ],
+    [
+     "mochila",
+     "risada",
+     0.35
+    ]
+   ],
+   "foco": [
+    0.5,
+    0.35
+   ]
+  },
+  {
+   "texto": "Gira de novo: alien Chiclete. Você estica o braço por cima do bairro inteiro e puxa a mochila lá de casa.",
+   "img": 5,
+   "fx": [
+    [
+     "chiclete",
+     "burst"
+    ],
+    [
+     "estica",
+     "speed"
+    ]
+   ],
+   "cor": "rosa",
+   "sfx": [
+    [
+     "puxa",
+     "pop",
+     0.45
+    ]
+   ],
+   "foco": [
+    0.22,
+    0.3
+   ]
+  },
+  {
+   "texto": "Só que ela vem grudada no cabelo da diretora.",
+   "img": 6,
+   "fx": [
+    [
+     "grudada",
+     "shake"
+    ],
+    [
+     "diretora",
+     "ring"
+    ]
+   ],
+   "cor": "vermelho",
+   "sfx": [
+    [
+     "diretora",
+     "lowhit",
+     0.5
+    ]
+   ],
+   "foco": [
+    0.5,
+    0.47
+   ]
+  },
+  {
+   "texto": "Gira de novo: alien Geleia. E aí dá ruim, porque você não cabe mais na sala.",
+   "img": 7,
+   "fx": [
+    [
+     "geleia",
+     "burst"
+    ],
+    [
+     "ruim",
+     "shake"
+    ]
+   ],
+   "cor": "verde",
+   "sfx": [
+    [
+     "cabe",
+     "boing",
+     0.4
+    ]
+   ],
+   "foco": [
+    0.45,
+    0.44
+   ]
+  },
+  {
+   "texto": "O teto racha, e o relógio começa a apitar vermelho: bateria fraca.",
+   "img": 8,
+   "fx": [
+    "flash",
+    [
+     "racha",
+     "shake"
+    ],
+    [
+     "fraca",
+     "ring"
+    ]
+   ],
+   "cor": "vermelho",
+   "sfx": [
+    [
+     "apitar",
+     "tingalto",
+     0.45
+    ]
+   ],
+   "foco": [
+    0.5,
+    0.45
+   ]
+  },
+  {
+   "texto": "Você volta ao normal bem no meio do entulho,",
+   "img": 9,
+   "fx": [
+    [
+     "normal",
+     "ring"
+    ]
+   ],
+   "cor": "amarelo",
+   "sfx": [
+    [
+     "entulho",
+     "thud",
+     0.5
+    ]
+   ],
+   "foco": [
+    0.5,
+    0.42
+   ]
+  },
+  {
+   "texto": "na hora que a sua mãe aparece na porta: quem fez esse buraco aqui?",
+   "img": 10,
+   "fx": [
+    [
+     "mãe",
+     "burst"
+    ],
+    [
+     "buraco",
+     "shake"
+    ]
+   ],
+   "cor": "vermelho",
+   "sfx": [
+    [
+     "buraco",
+     "lowhit",
+     0.5
+    ]
+   ],
+   "foco": [
+    0.5,
+    0.4
+   ]
+  },
+  {
+   "texto": "E você sabe exatamente o que responder: foi o vento, mãe.",
+   "img": 11,
+   "fx": [
+    [
+     "vento",
+     "ring"
+    ]
+   ],
+   "cor": "azul",
+   "sfx": [
+    [
+     "vento",
+     "ting",
+     0.4
+    ]
+   ],
+   "foco": [
+    0.5,
+    0.4
+   ]
+  }
+ ],
+ "marca": "@SuaVida_em3D",
+ "chave": {
+  "atrasado": "vermelho",
+  "ônibus": "amarelo",
+  "relógio": "azul",
+  "alienígena": "verde",
+  "brilhar": "azul",
+  "faísca": "amarelo",
+  "segundos": "amarelo",
+  "pijama": "rosa",
+  "mochila": "laranja",
+  "chiclete": "rosa",
+  "bairro": "rosa",
+  "diretora": "vermelho",
+  "geleia": "verde",
+  "ruim": "vermelho",
+  "racha": "vermelho",
+  "vermelho": "vermelho",
+  "fraca": "vermelho",
+  "normal": "verde",
+  "entulho": "amarelo",
+  "mãe": "vermelho",
+  "buraco": "vermelho",
+  "vento": "azul"
+ }
+}
