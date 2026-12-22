@@ -14,6 +14,8 @@ Responder sempre em **português**.
 3. **Não copiar personagens existentes** (anime, jogos etc.). Pode usar a mecânica/genre de poderes ("poderes do Gojo" = barreira, azul puxa, vermelho empurra, roxo apaga, espaço infinito), mas com **personagem original** (ex.: Ravi) e visual próprio.
 4. **Tyk**: sem boné/chapéu, cabelo castanho curto, pele amarela, moletom azul. **Kairo**: cabelo espetado ciano, faixa vermelha, roupa roxa.
 5. Personagens novos podem ter "pele normal, braços e pernas normais": usar `limbs: "normal"` e `skin` real.
+6a. **Cenas de luta (pedido do dono)**: todo vídeo de poderes precisa de pelo menos 1–2 cenas de luta de verdade para não ficar entediante — o personagem enfrenta um inimigo (vilão, monstro ou rival original), com troca de golpes, esquivas, impacto com `kick`/`shake`/flash, SFX de pancada (thud, lowhit, crash) e câmera acompanhando. Não basta só soltar o poder num alvo parado.
+6b. **Personagem inspirado em anime**: usar sempre o nosso boneco do canal e redesenhar nele a roupa e o cabelo do personagem citado (opções do `toon.js`: `hat: "messy"`, `kimono`, `marcas`, `iris`, `venda`). Não colar recortes de imagem do anime.
 6. Sem legendas nos Shorts (a menos que peçam). Etiquetas/plaquinhas no cenário ok. Nada de "bolinha" e nada de "Rafa".
 7. Desenhos/criaturas devem ter **forma de verdade e caprichada** (ex.: dragão preto e vermelho, olhos vermelhos, chifres, bocão feio — nada "mixuruca").
 8. Voz: **não tratar/"melhorar"** a voz. Mix: música −12 LU e efeitos −9 LU abaixo da voz; final −14 LUFS.
