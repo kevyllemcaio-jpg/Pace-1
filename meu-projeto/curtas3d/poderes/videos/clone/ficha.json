@@ -1,0 +1,18 @@
+{
+ "titulo": "E se você tivesse um clone... e sua mãe gostasse mais dele?",
+ "proprio": true,
+ "protagonista": "tyk",
+ "capa": { "quadro": 0, "esq": [4, 0.35], "dir": [4, 0.9], "offs": [-270, -270], "l1": "MEU CLONE", "l2": "ME SUBSTITUIU!" },
+ "linhas": [
+  { "texto": "E se você tivesse um clone que faz tudo que você odeia?", "cena": "abre", "musica": "leve", "sfx": [["clone", "pop", 0.5], ["odeia", "boing", 0.35]] },
+  { "texto": "Eu apertei o botão errado na máquina do meu vô. E saiu outro eu.", "cena": "maquina", "musica": "leve", "sfx": [["botão", "pop", 0.5], ["saiu", "lowhit", 0.6], ["saiu", "tingalto", 0.4]] },
+  { "texto": "Ele lavou a louça, arrumou o quarto e fez a lição. Tudo antes do almoço.", "cena": "tarefas", "musica": "leve", "sfx": [["louça", "ting", 0.35], ["quarto", "ting", 0.35], ["lição", "ting", 0.35]] },
+  { "texto": "Eu fui jogar bola no parque. E ninguém me chamou pra voltar.", "cena": "parque", "musica": "suave", "sfx": [["bola", "pop", 0.35]] },
+  { "texto": "Até que eu ouvi minha mãe chamando ele de filho favorito.", "cena": "favorito", "musica": "tenso", "sfx": [["favorito", "lowhit", 0.6]] },
+  { "texto": "Ele ganhou meu lugar na mesa. E a minha sobremesa.", "cena": "mesa", "musica": "tenso", "sfx": [["sobremesa", "boing", 0.4]] },
+  { "texto": "Então eu fiz a única coisa que ele não sabia fazer.", "cena": "ideia", "musica": "suave", "sfx": [["única", "ting", 0.35]] },
+  { "texto": "Pedi desculpa pra minha mãe. E dei um abraço de verdade.", "cena": "abraco", "musica": "suave", "sfx": [["abraço", "tingalto", 0.4]] },
+  { "texto": "O clone travou. Ele sabia lavar louça... mas não sabia abraçar.", "cena": "trava", "musica": "tenso", "sfx": [["travou", "lowhit", 0.6], ["abraçar", "pop", 0.5], ["abraçar", "whoosh", 0.5]] },
+  { "texto": "Agora eu mesmo lavo a louça. Mas minha mãe me abraça toda vez.", "cena": "fim", "musica": "fim", "sfx": [["abraça", "ting", 0.4]] }
+ ]
+}

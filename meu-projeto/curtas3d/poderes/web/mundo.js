@@ -55,7 +55,8 @@ export function construir(M) {
   // laboratório secreto do vilão (escuro, telas azuis, mapa da cidade com alvo)
   { const [lx, , lz] = LAB;
     const ch4 = new THREE.Mesh(new THREE.PlaneGeometry(12, 10), lam("pisoLab", () => ({ color: "#2b2d42" }))); ch4.rotation.x = -Math.PI / 2; ch4.position.set(lx, 0.03, lz); ch4.receiveShadow = true; R.add(ch4);
-    R.add(box(12, 4, 0.3, cor("#3a3f5c"), lx, 0, lz - 4)); for (const s2 of [-1, 1]) R.add(box(0.3, 4, 10, cor("#3a3f5c"), lx + s2 * 6, 0, lz));
+    R.add(box(12, 4, 0.3, cor("#3a3f5c"), lx, 0, lz - 4));
+    const teto = new THREE.Mesh(new THREE.PlaneGeometry(12, 14), cor("#23263a")); teto.rotation.x = Math.PI / 2; teto.position.set(lx, 4, lz + 2); R.add(teto); for (const s2 of [-1, 1]) R.add(box(0.3, 4, 10, cor("#3a3f5c"), lx + s2 * 6, 0, lz));
     const mapa = ctex("mapaLab", 1024, 512, (g) => { g.fillStyle = "#0b1d3a"; g.fillRect(0, 0, 1024, 512); g.strokeStyle = "#3ad6ff"; g.lineWidth = 6; for (let i = 0; i < 9; i++) { g.beginPath(); g.moveTo(0, 40 + i * 55); g.lineTo(1024, 60 + i * 50); g.stroke(); g.beginPath(); g.moveTo(60 + i * 115, 0); g.lineTo(40 + i * 120, 512); g.stroke(); } g.strokeStyle = "#ff3b5c"; g.lineWidth = 14; g.beginPath(); g.arc(620, 250, 70, 0, 7); g.stroke(); g.beginPath(); g.moveTo(530, 250); g.lineTo(710, 250); g.moveTo(620, 160); g.lineTo(620, 340); g.stroke(); g.fillStyle = "#3ad6ff"; g.font = "900 60px Arial Black, Arial"; g.fillText("PLANO: CANCELAR AS FÉRIAS", 60, 490); });
     const mp = new THREE.Mesh(new THREE.PlaneGeometry(6, 3), new THREE.MeshBasicMaterial({ map: mapa })); mp.position.set(lx, 2.2, lz - 3.82); R.add(mp);
     for (const s2 of [-1, 1]) { const tv = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 1), new THREE.MeshBasicMaterial({ color: "#3ad6ff" })); tv.position.set(lx + s2 * 4.3, 2.4, lz - 3.82); R.add(tv); }
