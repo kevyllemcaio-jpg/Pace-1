@@ -10,7 +10,7 @@ Responder sempre em **português**.
 
 ## Regras do canal (pedidos do dono — não quebrar)
 1. **Cada vídeo é único**: história, cenas, estrutura e cenário próprios. NUNCA reaproveitar o mesmo roteiro/cenas trocando só o tema (o dono ficou bravo com 6 vídeos iguais).
-2. **Varie o cenário**: não deixar tudo na praça/rua. Se a história pede, **construa um cenário novo** em `web/mundo.js` (já existem: quadra, ferro-velho, mirante, shopping, auditório, laboratório, sala de aula, quarto, cozinha, parque, bairro).
+2. **Cenário combinando com a história (regra fixa do dono)**: cada cena acontece num lugar que combina com o que está sendo contado (chuva → quadra aberta, sucata → ferro-velho, montanha → mirante, chegada na escola → corredor). Nunca repetir um cenário já usado em outro vídeo só por conveniência (a sala de aula já foi usada em 2 vídeos). Se não existir um lugar que combine, construa. **Varie o cenário**: não deixar tudo na praça/rua. Se a história pede, **construa um cenário novo** em `web/mundo.js` (já existem: quadra, ferro-velho, mirante, shopping, auditório, laboratório, sala de aula, quarto, cozinha, parque, bairro).
 3. **Não copiar personagens existentes** (anime, jogos etc.). Pode usar a mecânica/genre de poderes ("poderes do Gojo" = barreira, azul puxa, vermelho empurra, roxo apaga, espaço infinito), mas com **personagem original** (ex.: Ravi) e visual próprio.
 4. **Tyk**: sem boné/chapéu, cabelo castanho curto, pele amarela, moletom azul. **Kairo**: cabelo espetado ciano, faixa vermelha, roupa roxa.
 5. Personagens novos podem ter "pele normal, braços e pernas normais": usar `limbs: "normal"` e `skin` real.
@@ -53,6 +53,9 @@ export function abre(c) {          // c = { f, a, b, t, em(palavra, padrão), H:
 6. **Render final** (~50–55 min por Short): adicionar o slug em `fila.txt` (a fila `fila2.sh` roda em segundo plano) ou `./fazer.sh <slug>`. Saída: `videos/<slug>/out/<slug>.mp4` + `capa-<slug>.jpg`; o log mostra LUFS, "qa: 0 problemas" e duração.
 7. **Capa**: abrir a imagem; se o texto tapar rosto ou aparecer lixo (cronômetro, corte ruim), ajustar `capa.esq/dir/offs` e rodar `python3 capa.py videos/<slug>`.
 8. Entregar MP4 + capa, depois `git add/commit/push` na branch da sessão.
+
+## Antes de renderizar
+Mostre ao dono quadros parados das cenas novas/alteradas e só renderize depois. O render leva ~45–55 min (sem GPU, ~3 s por quadro); refazer porque o cenário não combinava desperdiça esse tempo.
 
 ## Armadilhas já vistas
 - Nome de cena igual a helper/import (`bola`, `montanha`, `maquina`) quebra a página ("cannot write empty image"). Use nomes diferentes.
