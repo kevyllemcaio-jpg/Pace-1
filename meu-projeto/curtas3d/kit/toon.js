@@ -1131,6 +1131,8 @@ const footStroke = (p, a, b, w, col)=>{
         b
     ], w, col);
 };
+const membro = (p, pts, w, col)=>{ p.stroke(pts, w + 5, INK); p.stroke(pts, w, col); };
+const mao = (p, x, y, r, skin)=>{ p.dot(x, y, r + 2.5); p.dot(x, y, r, skin); };
 export const bodyFront = (p, o, opts)=>{
     const { phase = 0, expr = "neutral", mode = "march", look = 0, blink = false, lift = 60, prop = null, tilt = 0, headTilt = 0, wave, light = DEF_LIGHT, facing = 0, seed = 1 } = opts;
     const Bd = BUILD[o.build ?? "adult"], skin = o.skin ?? SKIN, two = Math.PI * 2, lid = lidOf(blink);
@@ -1140,8 +1142,10 @@ export const bodyFront = (p, o, opts)=>{
     const torsoBot = mode === "sit" ? sole - 0.2 * HH : sole - Bd.legs * HH + bob;
     const chin = torsoBot - Bd.torso * HH, hc = chin - H.b, crown = hc - H.b, hipY = torsoBot - 0.12 * HH;
     const thick = thickAngle(light), ow = 5 * u;
-    const legCol = mix(o.pants, INK, 0.55), armCol = mix(o.jacket, INK, 0.5), footCol = o.boots;
-    const legW = 5.8 * u, footW = 7.5 * u;
+    const NR = o.limbs === "normal";
+    const legCol = NR ? o.pants : mix(o.pants, INK, 0.55), armCol = NR ? o.jacket : mix(o.jacket, INK, 0.5), footCol = o.boots;
+    const legW = (NR ? 15 : 5.8) * u, footW = (NR ? 13 : 7.5) * u;
+    const _st = p.stroke.bind(p); if (NR) p.stroke = (pts, w, col)=> (col === legCol && w === legW) ? membro({ stroke: _st }, pts, w, col) : _st(pts, w, col);
     p.rot = null;
     if (mode === "sit") {
         for (const side of [
@@ -1447,7 +1451,9 @@ export const bodyFront = (p, o, opts)=>{
         const bot = torsoBot + 0.12 * HH * (1 - fl) - 0.1 * HH * fl;
         p.poly([L0, [tcx - 1.25 * T.a - 10 * u * fl + wv, bot], [tcx - 0.4 * T.a + wv, bot + 5 * u], [tcx + 0.4 * T.a + wv, bot - 4 * u], [tcx + 1.25 * T.a + 10 * u * fl + wv, bot], R0], o.cape, 4 * u);
     }
+    if (NR) p.stroke = _st;
     const drawArm = (a)=>{
+        if (NR) { membro(p, curve(a.pts[0], a.pts[1], a.pts[2]), 12 * u, armCol); mao(p, a.pts[2][0], a.pts[2][1], 7.5 * u, skin); return; }
         p.stroke(curve(a.pts[0], a.pts[1], a.pts[2]), 5.2 * u, armCol);
         p.dot(a.pts[2][0], a.pts[2][1], 5.5 * u);
     };
@@ -1697,7 +1703,7 @@ export const bodySide = (p, o, opts)=>{
     const W = 2 * H.a, HH = 2 * H.b, u = W / 100, sole = 975, ankY = sole - 4 * u;
     const thick = thickAngle(light), ow = 5 * u;
     const legLen = (Bd.legs + 0.12) * HH - 4 * u, l1 = legLen / 2, l2 = legLen / 2;
-    const nearCol = mix(o.pants, INK, 0.55), farCol = mix(o.pants, INK, 0.75), footCol = o.boots;
+    const NR = o.limbs === "normal", nearCol = NR ? o.pants : mix(o.pants, INK, 0.55), farCol = NR ? shade(o.pants, 0.8) : mix(o.pants, INK, 0.75), footCol = o.boots;
     const legs = [];
     let hipY = ankY - legLen * 0.995, lean = 0, nearFwd = 0;
     if (mode === "march") {
@@ -1818,7 +1824,7 @@ export const bodySide = (p, o, opts)=>{
             300 + (L.near ? 0 : -5 * u),
             hipY
         ];
-        p.stroke([
+        if (NR) membro(p, [hp0, knee, L.ank], 15 * u, L.near ? nearCol : farCol); else p.stroke([
             hp0,
             knee,
             L.ank
@@ -1849,7 +1855,7 @@ export const bodySide = (p, o, opts)=>{
         seed: seed + 7
     };
     const tcx = 300 + 2 * u, tcy = torsoBot - T.b, tp = blobPts(tcx, tcy, T);
-    const armCol = mix(o.jacket, INK, 0.5), farArm = mix(o.jacket, INK, 0.68);
+    const armCol = NR ? o.jacket : mix(o.jacket, INK, 0.5), farArm = NR ? shade(o.jacket, 0.8) : mix(o.jacket, INK, 0.68);
     const S = [
         tcx + 0.05 * T.a,
         chin + 0.14 * HH
@@ -1951,8 +1957,9 @@ export const bodySide = (p, o, opts)=>{
         far = mode === "march" ? swingArm(rad(30) * nearFwd) : null;
     }
     if (far) {
+        if (NR) { membro(p, curve(far[0], far[1], far[2]), 12 * u, farArm); mao(p, far[2][0], far[2][1], 7.5 * u, shade(skin, 0.9)); } else {
         p.stroke(curve(far[0], far[1], far[2]), 5.2 * u, farArm);
-        p.dot(far[2][0], far[2][1], 5.5 * u);
+        p.dot(far[2][0], far[2][1], 5.5 * u); }
     }
     p.gradFill(tp, o.jacket, mul(o.jacket, SH_CLOTH), light);
     p.clip(tp, ()=>{
@@ -1993,8 +2000,9 @@ export const bodySide = (p, o, opts)=>{
             B1
         ], "#8d949c", 2.4 * u, 1.2 * u, "round");
     }
+    if (NR) { membro(p, curve(near[0], near[1], near[2]), 12 * u, armCol); mao(p, near[2][0], near[2][1], 7.5 * u, skin); } else {
     p.stroke(curve(near[0], near[1], near[2]), 5.2 * u, armCol);
-    p.dot(near[2][0], near[2][1], 5.5 * u);
+    p.dot(near[2][0], near[2][1], 5.5 * u); }
     const hx = 300 + 4 * u;
     hatBehind(p, o, H, hx, hc, light, thick, ow, true);
     const hp = blobPts(hx, hc, H);
