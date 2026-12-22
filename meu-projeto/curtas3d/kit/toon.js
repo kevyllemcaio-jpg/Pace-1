@@ -1162,11 +1162,13 @@ const footStroke = (p, a, b, w, col)=>{
         a,
         b
     ], w, col);
+    if (SANDAL) { const dy = w * 0.42; p.stroke([[a[0], a[1] + dy], [b[0], b[1] + dy]], w * 0.32, SANDAL); const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; p.stroke([[m[0] - w * 0.25, m[1] - w * 0.4], [m[0] + w * 0.15, m[1] + w * 0.35]], w * 0.26, SANDAL); }
 };
+let SANDAL = null;
 const membro = (p, pts, w, col)=>{ p.stroke(pts, w + 5, INK); p.stroke(pts, w, col); };
 const mao = (p, x, y, r, skin)=>{ p.dot(x, y, r + 2.5); p.dot(x, y, r, skin); };
 export const bodyFront = (p, o, opts)=>{
-    IRIS = o.iris || null; IRIS_GLOW = o.irisGlow ?? 0;
+    IRIS = o.iris || null; IRIS_GLOW = o.irisGlow ?? 0; SANDAL = o.kimono ? (o.kimono.red || "#a51c2a") : null;
     const { phase = 0, expr = "neutral", mode = "march", look = 0, blink = false, lift = 60, prop = null, tilt = 0, headTilt = 0, wave, light = DEF_LIGHT, facing = 0, seed = 1 } = opts;
     const Bd = BUILD[o.build ?? "adult"], skin = o.skin ?? SKIN, two = Math.PI * 2, lid = lidOf(blink);
     const H = headBlob(seed, Bd.a, facing), W = 2 * H.a, HH = 2 * H.b, u = W / 100;
@@ -1749,7 +1751,7 @@ const ik = (hip, ank, l1, l2)=>{
 };
 const SWING_HIP = 733;
 export const bodySide = (p, o, opts)=>{
-    IRIS = o.iris || null; IRIS_GLOW = o.irisGlow ?? 0;
+    IRIS = o.iris || null; IRIS_GLOW = o.irisGlow ?? 0; SANDAL = o.kimono ? (o.kimono.red || "#a51c2a") : null;
     const { phase = 0, expr = "neutral", mode = "march", blink = false, stomp = 1, pose = 0, stride = 1, light = DEF_LIGHT, seed = 1 } = opts;
     const Bd = BUILD[o.build ?? "adult"], skin = o.skin ?? SKIN, two = Math.PI * 2, lid = lidOf(blink);
     const H = {
