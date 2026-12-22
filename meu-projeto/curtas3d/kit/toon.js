@@ -979,9 +979,9 @@ const hatOn = (p, o, hp, H, cx, hc, light, seed, facing, side)=>{
             ])[0];
             p.ell(tx, ty, 7 * u, 7 * u, "#2b7a4b", 2.5 * u);
         }
-    } else if (o.hat === "cap" || o.hat === "hair" || o.hat === "spiky") {
-        const cut = crown + (o.hat === "cap" ? (o.capBadge ? 0.2 : 0.3) : o.hat === "spiky" ? 0.36 : 0.42) * HH;
-        const keep = (x, y)=>y < cut || side && (o.hat === "hair" || o.hat === "spiky") && x < cx - 6 * u && y < hc + 0.42 * H.b;
+    } else if (o.hat === "cap" || o.hat === "hair" || o.hat === "spiky" || o.hat === "messy") {
+        const cut = crown + (o.hat === "cap" ? (o.capBadge ? 0.2 : 0.3) : o.hat === "spiky" || o.hat === "messy" ? 0.36 : 0.42) * HH;
+        const keep = (x, y)=>y < cut || side && (o.hat === "hair" || o.hat === "spiky" || o.hat === "messy") && x < cx - 6 * u && y < hc + 0.42 * H.b;
         const n = hp.length, startIdx = Math.max(0, hp.findIndex(([x, y], i)=>keep(x, y) && !keep(hp[(i + n - 1) % n][0], hp[(i + n - 1) % n][1])));
         const arc = [
             ...hp.slice(startIdx),
@@ -991,6 +991,10 @@ const hatOn = (p, o, hp, H, cx, hc, light, seed, facing, side)=>{
                 hc + (y - hc) * 1.03
             ]);
         if (arc.length < 3) return;
+        if (o.hat === "messy") { // franja bagunçada em zigue-zague
+            const [x0, y0] = arc[arc.length - 1], [x1, y1] = arc[0];
+            for (let i = 1; i < 12; i++) arc.push([x0 + (x1 - x0) * i / 12, y0 + (y1 - y0) * i / 12 + (i % 2 ? 11 * u : -2 * u)]);
+        }
         if (o.hat === "hair" || o.hat === "spiky") {
             const [x0, y0] = arc[arc.length - 1], [x1, y1] = arc[0];
             for(let i = 1; i < 6; i++)arc.push([
@@ -1007,6 +1011,16 @@ const hatOn = (p, o, hp, H, cx, hc, light, seed, facing, side)=>{
                 const tuft = [[bx - w * u, top + 22 * u], [bx - w * 0.4 * u, top - h * 0.45 * HH], tip, [bx + w * 0.75 * u, top - h * 0.3 * HH], [bx + w * u, top + 22 * u]];
                 p.shadedFill(tuft, col, mul(col, SH_FELT), light, H.a, 0.35); p.poly(tuft, null, ow);
             }
+        }
+        if (o.hat === "messy") { // contorno único: várias pontas curtas e bagunçadas ligadas ao cabelo
+            const lean = side ? -1 : 1, seg = [];
+            for (let i = 1; i < arc.length; i++) seg.push(Math.hypot(arc[i][0] - arc[i - 1][0], arc[i][1] - arc[i - 1][1]));
+            const tot = seg.reduce((a, b) => a + b, 0), N = 72, rs = [];
+            for (let j = 0; j <= N; j++) { let d = tot * j / N, i = 0; while (i < seg.length - 1 && d > seg[i]) { d -= seg[i]; i++; } const t = seg[i] ? d / seg[i] : 0; rs.push([arc[i][0] + (arc[i + 1][0] - arc[i][0]) * t, arc[i][1] + (arc[i + 1][1] - arc[i][1]) * t]); }
+            const novo = [];
+            rs.forEach(([x, y], j) => { if (j % 4 === 2 && y < cut - 10 * u) { const dx = x - cx, dy = y - hc, n = Math.hypot(dx, dy) || 1, h = (13 + ((j * 7) % 5) * 3) * u, tw = ((j * 13) % 3 - 1) * 0.25;
+                novo.push([x + (dx / n) * h + (lean * 0.5 + tw) * h, y + (dy / n) * h - h * 0.5]); } else if (j % 4 === 0 || y >= cut - 10 * u) novo.push([x, y]); });
+            arc.length = 0; novo.forEach((q) => arc.push(q));
         }
         p.shadedFill(arc, col, mul(col, SH_FELT), light, H.a, 0.35);
         p.poly(arc, null, ow);
@@ -1698,7 +1712,7 @@ export const bodyFront = (p, o, opts)=>{
     p.shadedFill(hp, skin, mul(skin, SH_SKIN), light, H.a);
     p.inkRing(hp, ow, thick);
     hatOn(p, o, hp, H, 300, hc, light, seed, facing, false);
-    const brim = o.capBadge && o.hat === "cap" ? 2 : !!o.hat && o.hat !== "hair" && o.hat !== "spiky" && o.hat !== "bonnet" && o.hat !== "cap";
+    const brim = o.capBadge && o.hat === "cap" ? 2 : !!o.hat && o.hat !== "hair" && o.hat !== "spiky" && o.hat !== "messy" && o.hat !== "bonnet" && o.hat !== "cap";
     faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout");
     if (o.marcas) { const u3 = W / 100, mc = o.marcas === true ? "#14101a" : o.marcas, fxx = 300 + 7 * u3 * facing;
         for (const s of [-1, 1]) { const x0 = fxx + s * 17 * u3; for (const k of [0, 1]) p.stroke([[x0 - s * 4 * u3, hc + (14 + k * 5) * u3], [x0 + s * 6 * u3, hc + (12 + k * 5) * u3]], 2.2 * u3, mc); }
@@ -2034,7 +2048,7 @@ export const bodySide = (p, o, opts)=>{
     p.shadedFill(hp, skin, mul(skin, SH_SKIN), light, H.a);
     p.inkRing(hp, ow, thick);
     hatOn(p, o, hp, H, hx, hc, light, seed, 1, true);
-    const brim = o.capBadge && o.hat === "cap" ? 2 : !!o.hat && o.hat !== "hair" && o.hat !== "spiky" && o.hat !== "bonnet" && o.hat !== "cap";
+    const brim = o.capBadge && o.hat === "cap" ? 2 : !!o.hat && o.hat !== "hair" && o.hat !== "spiky" && o.hat !== "messy" && o.hat !== "bonnet" && o.hat !== "cap";
     faceSide(p, hx, hc, W, expr, lid, brim, skin, o.moustache, o.build === "stout");
     p.rot = null;
 };

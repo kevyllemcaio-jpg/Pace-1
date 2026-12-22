@@ -1,6 +1,6 @@
 // "E se eu acordasse com os poderes do Sukuna?" — 1ª pessoa, cidade japonesa (cruzamento de Tóquio) e domínio próprio
 import { ator, pis, desliza, quadro, sm, pr, eo, ei, lerp, kick, shake, explosao, fumaca, POVO, TOQUIO } from "../../web/livre.js";
-const SUKU = { jacket: "#17141c", pants: "#201c28", boots: "#0d0c12", skin: "#e9b48c", hat: "spiky", hair: "#f6a9c4", limbs: "normal", sash: "#b3202a", buttons: "#17141c", marcas: true, iris: "#d0101e", irisGlow: 0.5 };
+const SUKU = { jacket: "#17141c", pants: "#201c28", boots: "#0d0c12", skin: "#e9b48c", hat: "messy", hair: "#f6a9c4", limbs: "normal", sash: "#b3202a", buttons: "#17141c", marcas: true, iris: "#d0101e", irisGlow: 0.5 };
 const SS = 0.97;
 const suku = (x, z, opts = {}, ex = {}) => ator(SUKU, x, z, { expr: "smirk", blink: 0, ...opts }, { scale: SS, seed: 31, ...ex });
 const [CX, , CZ] = TOQUIO, X = CX, Z = CZ + 2, EY = 1.41 * SS; // ele no meio do cruzamento; altura dos olhos
