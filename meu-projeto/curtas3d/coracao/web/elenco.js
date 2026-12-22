@@ -1,5 +1,5 @@
 // Elenco (cores da marca Caiotyk: amarelo #FFD21F + azul #2E86F0)
-const base = { jacket: "#2E86F0", pants: "#2b2d42", boots: "#e63946", skin: "#FFD21F", hat: "hair", hair: "#3a2314" };
+const base = { jacket: "#2E86F0", pants: "#2b2d42", boots: "#e63946", skin: "#FFD21F", hat: "cap", cap: "#e63946", capBadge: "#FFD21F", hair: "#3a2314" };
 export const HEROI = { base, capa: { ...base, cape: "#e63946" }, toalha: { ...base, jacket: "#ffffff", pants: "#9ad0ff", hat: null } };
 export const ENF = { jacket: "#7fd1c7", pants: "#4fb3a7", boots: "#ffffff", dress: "#7fd1c7", hat: "hair", hair: "#3a2314", skin: "#f5c9a0" };
 export const MED = { jacket: "#f4f6fb", pants: "#3b6fb6", boots: "#3a2a20", hat: "hair", hair: "#9a9aa6", moustache: "#6a6a76", skin: "#ecd0b6", build: "stout" };

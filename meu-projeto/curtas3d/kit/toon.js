@@ -800,7 +800,7 @@ const faceFront = (p, cx, cy, W, expr, facing, look, lid, brim, skin, moustache,
         const x = fx + side * ex;
         const kind = eyeKind(F.eye[(facing ? side === facing : side > 0) ? 1 : 0], lid);
         eye(p, kind, x, ey, u, side, look, skin);
-        const [dI, dO] = F.brow, by = ey - (brim ? 17 : 20) * u;
+        const [dI, dO] = F.brow, by = ey - (brim === 2 ? 12 : brim ? 17 : 20) * u;
         if (kind === "shock" || kind === "shockHalf") p.arc(x, by - 6 * u, 9 * u, 3 * u, 200, 340, 4 * u);
         else taper(p, [
             x - side * 8.5 * u,
@@ -828,7 +828,7 @@ const faceSide = (p, hx, hy, W, expr, lid, brim, skin, moustache, stout = false)
     const u = W / 100, F = FACE[expr], ex = hx + 27 * u, ey = hy;
     const kind = eyeKind(F.eye[1], lid);
     eye(p, kind, ex, ey, u, 1, 0.6, skin);
-    const by = ey - (brim ? 17 : 20) * u, [dI, dO] = F.brow;
+    const by = ey - (brim === 2 ? 12 : brim ? 17 : 20) * u, [dI, dO] = F.brow;
     if (kind === "shock" || kind === "shockHalf") p.arc(ex, by - 6 * u, 9 * u, 3 * u, 200, 340, 4 * u);
     else taper(p, [
         ex + 8 * u,
@@ -963,7 +963,7 @@ const hatOn = (p, o, hp, H, cx, hc, light, seed, facing, side)=>{
             p.ell(tx, ty, 7 * u, 7 * u, "#2b7a4b", 2.5 * u);
         }
     } else if (o.hat === "cap" || o.hat === "hair" || o.hat === "spiky") {
-        const cut = crown + (o.hat === "cap" ? 0.3 : o.hat === "spiky" ? 0.36 : 0.42) * HH;
+        const cut = crown + (o.hat === "cap" ? (o.capBadge ? 0.2 : 0.3) : o.hat === "spiky" ? 0.36 : 0.42) * HH;
         const keep = (x, y)=>y < cut || side && (o.hat === "hair" || o.hat === "spiky") && x < cx - 6 * u && y < hc + 0.42 * H.b;
         const n = hp.length, startIdx = Math.max(0, hp.findIndex(([x, y], i)=>keep(x, y) && !keep(hp[(i + n - 1) % n][0], hp[(i + n - 1) % n][1])));
         const arc = [
@@ -1034,7 +1034,13 @@ const hatOn = (p, o, hp, H, cx, hc, light, seed, facing, side)=>{
                         cut + 1.5 * u
                     ]
                 ])[0];
-                p.ell(px, py, 32 * u, 0.06 * HH, shade(col, 0.8), ow, 0, 180, deg);
+                if (o.capBadge) { // curtas3d: aba frontal maior + emblema no painel da frente
+                    p.ell(px, py - 1 * u, 44 * u, 0.05 * HH, shade(col, 0.72), ow, 0, 180, deg);
+                    const [bx, by] = R([[cx, cut - 0.075 * HH]])[0];
+                    p.ell(bx, by, 9 * u, 9 * u, o.capBadge, 2 * u);
+                    p.arc(bx, by, 4.5 * u, 4.5 * u, 40, 320, 2.4 * u);
+                    const [tx, ty] = R([[cx, crown + 1 * u]])[0]; p.ell(tx, ty, 6 * u, 4 * u, shade(col, 0.85), 2 * u);
+                } else p.ell(px, py, 32 * u, 0.06 * HH, shade(col, 0.8), ow, 0, 180, deg);
             }
         }
     } else if (o.hat === "tophat") {
@@ -1667,7 +1673,7 @@ export const bodyFront = (p, o, opts)=>{
     p.shadedFill(hp, skin, mul(skin, SH_SKIN), light, H.a);
     p.inkRing(hp, ow, thick);
     hatOn(p, o, hp, H, 300, hc, light, seed, facing, false);
-    const brim = !!o.hat && o.hat !== "hair" && o.hat !== "spiky" && o.hat !== "bonnet" && o.hat !== "cap";
+    const brim = o.capBadge && o.hat === "cap" ? 2 : !!o.hat && o.hat !== "hair" && o.hat !== "spiky" && o.hat !== "bonnet" && o.hat !== "cap";
     faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout");
     p.rot = null;
 };
@@ -1995,7 +2001,7 @@ export const bodySide = (p, o, opts)=>{
     p.shadedFill(hp, skin, mul(skin, SH_SKIN), light, H.a);
     p.inkRing(hp, ow, thick);
     hatOn(p, o, hp, H, hx, hc, light, seed, 1, true);
-    const brim = !!o.hat && o.hat !== "hair" && o.hat !== "spiky" && o.hat !== "bonnet" && o.hat !== "cap";
+    const brim = o.capBadge && o.hat === "cap" ? 2 : !!o.hat && o.hat !== "hair" && o.hat !== "spiky" && o.hat !== "bonnet" && o.hat !== "cap";
     faceSide(p, hx, hc, W, expr, lid, brim, skin, o.moustache, o.build === "stout");
     p.rot = null;
 };
