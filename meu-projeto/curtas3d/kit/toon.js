@@ -962,9 +962,9 @@ const hatOn = (p, o, hp, H, cx, hc, light, seed, facing, side)=>{
             ])[0];
             p.ell(tx, ty, 7 * u, 7 * u, "#2b7a4b", 2.5 * u);
         }
-    } else if (o.hat === "cap" || o.hat === "hair") {
-        const cut = crown + (o.hat === "cap" ? 0.3 : 0.42) * HH;
-        const keep = (x, y)=>y < cut || side && o.hat === "hair" && x < cx - 6 * u && y < hc + 0.42 * H.b;
+    } else if (o.hat === "cap" || o.hat === "hair" || o.hat === "spiky") {
+        const cut = crown + (o.hat === "cap" ? 0.3 : o.hat === "spiky" ? 0.36 : 0.42) * HH;
+        const keep = (x, y)=>y < cut || side && (o.hat === "hair" || o.hat === "spiky") && x < cx - 6 * u && y < hc + 0.42 * H.b;
         const n = hp.length, startIdx = Math.max(0, hp.findIndex(([x, y], i)=>keep(x, y) && !keep(hp[(i + n - 1) % n][0], hp[(i + n - 1) % n][1])));
         const arc = [
             ...hp.slice(startIdx),
@@ -974,7 +974,7 @@ const hatOn = (p, o, hp, H, cx, hc, light, seed, facing, side)=>{
                 hc + (y - hc) * 1.03
             ]);
         if (arc.length < 3) return;
-        if (o.hat === "hair") {
+        if (o.hat === "hair" || o.hat === "spiky") {
             const [x0, y0] = arc[arc.length - 1], [x1, y1] = arc[0];
             for(let i = 1; i < 6; i++)arc.push([
                 x0 + (x1 - x0) * i / 6,
@@ -982,8 +982,22 @@ const hatOn = (p, o, hp, H, cx, hc, light, seed, facing, side)=>{
             ]);
         }
         const col = o.hat === "cap" ? o.cap : o.hair;
+        if (o.hat === "spiky") {
+            // curtas3d: three swept flame tufts leaning to one side (original design, not a copy of any character)
+            const lean = side ? -1 : 1, top = crown + 0.02 * HH;
+            for (const [dx, h, w] of [[-26, 0.34, 30], [6, 0.46, 34], [36, 0.3, 26]]) {
+                const bx = cx + dx * u, tip = [bx + lean * 30 * u, top - h * HH];
+                const tuft = [[bx - w * u, top + 22 * u], [bx - w * 0.4 * u, top - h * 0.45 * HH], tip, [bx + w * 0.75 * u, top - h * 0.3 * HH], [bx + w * u, top + 22 * u]];
+                p.shadedFill(tuft, col, mul(col, SH_FELT), light, H.a, 0.35); p.poly(tuft, null, ow);
+            }
+        }
         p.shadedFill(arc, col, mul(col, SH_FELT), light, H.a, 0.35);
         p.poly(arc, null, ow);
+        if (o.band2) { // headband across the forehead with two tails
+            const by = cut + 2 * u, bl = hp.filter(([x, y])=>Math.abs(y - by) < 10 * u).map(([x])=>x), x0 = Math.min(...bl), x1 = Math.max(...bl);
+            if (isFinite(x0)) { p.poly([[x0 - 2 * u, by - 7 * u], [x1 + 2 * u, by - 7 * u], [x1 + 2 * u, by + 7 * u], [x0 - 2 * u, by + 7 * u]], o.band2, 2.2 * u);
+                const s2 = side ? -1 : -(facing || 1), ex = s2 < 0 ? x0 : x1; p.poly([[ex, by - 4 * u], [ex + s2 * 34 * u, by + 10 * u], [ex + s2 * 30 * u, by + 22 * u], [ex, by + 6 * u]], o.band2, 2 * u); }
+        }
         if (o.hat === "hair") {
             const s = side ? -1 : facing || 1;
             p.stroke([
@@ -1653,7 +1667,7 @@ export const bodyFront = (p, o, opts)=>{
     p.shadedFill(hp, skin, mul(skin, SH_SKIN), light, H.a);
     p.inkRing(hp, ow, thick);
     hatOn(p, o, hp, H, 300, hc, light, seed, facing, false);
-    const brim = !!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap";
+    const brim = !!o.hat && o.hat !== "hair" && o.hat !== "spiky" && o.hat !== "bonnet" && o.hat !== "cap";
     faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout");
     p.rot = null;
 };
@@ -1981,7 +1995,7 @@ export const bodySide = (p, o, opts)=>{
     p.shadedFill(hp, skin, mul(skin, SH_SKIN), light, H.a);
     p.inkRing(hp, ow, thick);
     hatOn(p, o, hp, H, hx, hc, light, seed, 1, true);
-    const brim = !!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap";
+    const brim = !!o.hat && o.hat !== "hair" && o.hat !== "spiky" && o.hat !== "bonnet" && o.hat !== "cap";
     faceSide(p, hx, hc, W, expr, lid, brim, skin, o.moustache, o.build === "stout");
     p.rot = null;
 };

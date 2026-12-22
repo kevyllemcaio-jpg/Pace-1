@@ -1,0 +1,21 @@
+<!doctype html><html><body style="margin:0;background:#fff"><canvas id="c" width="2400" height="1500"></canvas>
+<script type="module">
+import { Pen, bodyFront, bodySide } from "../kit/toon.js";
+// KAIRO — lutador original do canal: cabelo em três chamas verde-água, faixa vermelha na testa, kimono roxo, faixa amarela
+export const KAIRO = { jacket: "#6a3fb5", pants: "#4a2a85", boots: "#241726", skin: "#ffe2c2", hat: "spiky", hair: "#2ec4b6", band2: "#e63946", sash: "#FFD21F" };
+const g = document.getElementById("c").getContext("2d");
+const bg = g.createLinearGradient(0, 0, 0, 1500); bg.addColorStop(0, "#eaf6ff"); bg.addColorStop(1, "#d6ecff"); g.fillStyle = bg; g.fillRect(0, 0, 2400, 1500);
+const L = -2.1;
+const quadro = (x, y, s, fn, rot = 0) => { g.save(); g.translate(x, y); g.scale(s, s); if (rot) { g.translate(300, 500); g.rotate(rot); g.translate(-300, -500); } fn(new Pen(g)); g.restore(); };
+// aura turquesa atrás da pose de poder
+const aura = (cx, cy, r) => { const gr = g.createRadialGradient(cx, cy, r * 0.2, cx, cy, r); gr.addColorStop(0, "rgba(64,224,208,.55)"); gr.addColorStop(0.6, "rgba(64,224,208,.22)"); gr.addColorStop(1, "rgba(64,224,208,0)"); g.fillStyle = gr; g.beginPath(); g.ellipse(cx, cy, r * 0.75, r, 0, 0, 7); g.fill(); };
+quadro(40, 160, 1.15, (p) => bodyFront(p, KAIRO, { mode: "stand", expr: "smile", seed: 4, light: L }));
+quadro(620, 160, 1.15, (p) => bodySide(p, KAIRO, { mode: "stand", expr: "stern", seed: 4, light: L }));
+aura(1520, 760, 620);
+quadro(1180, 160, 1.15, (p) => bodyFront(p, KAIRO, { mode: "stand", pose: "up", expr: "grin", seed: 4, light: L }));
+quadro(1760, 160, 1.15, (p) => bodyFront(p, KAIRO, { mode: "stand", pose: "point", expr: "stern", seed: 4, light: L, facing: 1 }));
+g.font = "900 64px Arial Black, Arial"; g.textAlign = "center"; g.fillStyle = "#241726";
+[["FRENTE", 385], ["LADO", 965], ["PODER", 1525], ["ATAQUE", 2105]].forEach(([t, x]) => g.fillText(t, x, 1440));
+g.font = "900 110px Arial Black, Arial"; g.fillStyle = "#6a3fb5"; g.fillText("KAIRO", 1200, 120);
+window.pronto = true;
+</script></body></html>
