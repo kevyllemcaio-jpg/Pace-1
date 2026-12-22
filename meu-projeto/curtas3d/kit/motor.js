@@ -12,6 +12,7 @@ import { Pen, bodyFront, bodySide, fxContact, fxShadow } from "./toon.js";
 import { twoTone, TONE, CHAR, untone } from "./shade.js";
 import { cardShade, blobMaterial, CARD_K } from "./cardshade.js";
 import { InkPass, NOINK, noInkFallback } from "./ink.js";
+import { Boneco3D } from "./boneco3d.js";
 import { LensBlur } from "./lensblur.js";
 import { GradeEffect, GRADES, GRADE_STRENGTH } from "./grade.js";
 import { LIGHTS, LOOK } from "./lights.js";
@@ -109,7 +110,7 @@ export class Motor {
     this.scene = new THREE.Scene();
     this.cam = new THREE.PerspectiveCamera(40, W / H, 0.2, 1500);
     this.root = new THREE.Group(); this.scene.add(this.root);
-    this.pool = new Pool(); this.actors = []; this.fxs = [];
+    this.pool = new Pool(); this.actors = []; this.fxs = []; this.bonecos = [];
     // céu
     this.skyMat = new THREE.ShaderMaterial({
       uniforms: { c0: { value: new THREE.Color() }, c1: { value: new THREE.Color() }, c2: { value: new THREE.Color() }, c3: { value: new THREE.Color() }, c4: { value: new THREE.Color() }, e: { value: new THREE.Vector4() } },
@@ -204,9 +205,17 @@ export class Motor {
     const right = V(0, 0, 0).setFromMatrixColumn(cam.matrixWorld, 0);
     const SUN = sunDir, LNAME = S.light;
     const fxList = (S.fx || []).slice();
-    let ai = 0; const used = [];
+    let ai = 0, bi = 0; const used = [];
     for (const p of S.people || []) {
       const sc2 = p.scale ?? 1;
+      if (p.o.tipo === "3d") {
+        while (this.bonecos.length <= bi) this.bonecos.push(new Boneco3D(this.root));
+        const b = this.bonecos[bi++]; b.build(p.o); b.pose(p.o, p.opts || {}); b.g.visible = true;
+        b.g.position.set(p.x, p.y + b.g.position.y, p.z); b.g.scale.setScalar(sc2);
+        b.g.rotation.set(0, p.yaw ?? Math.atan2(cam.position.x - p.x, cam.position.z - p.z), 0);
+        if (!p.noBlob) fxList.push({ key: "blob|contact3d", kind: "blob", cw: 128, ch: 128, draw: (pp) => fxContact(pp, hexOf([0.2, 0.21, 0.33], 1)), x: p.x, y: (p.ground ?? p.y) + 0.022, z: p.z, w: 0.6 * sc2, h: 0.45 * sc2, flat: true });
+        continue;
+      }
       const d = cam.position.distanceTo(V(p.x, p.y + 1.2 * sc2, p.z)) / sc2;
       const [w, h, k] = tier(d);
       const sx = SUN.dot(right) * (p.mirror ? -1 : 1), sy = -SUN.y;
@@ -228,6 +237,7 @@ export class Motor {
       }
     }
     for (let i = ai; i < this.actors.length; i++) this.actors[i].mesh.visible = false;
+    for (let i = bi; i < this.bonecos.length; i++) this.bonecos[i].g.visible = false;
     let fi = 0; const fused = [];
     for (const p of fxList) {
       const e2 = this.fxCard(fi++);

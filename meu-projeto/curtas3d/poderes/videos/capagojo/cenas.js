@@ -151,10 +151,10 @@ export function dominio(c) {
 }
 
 export function abre(c) {
-  const fx = [], pts = [], x = FX, z = FZ + 2, Y = 75, s = SR;
-  const RB = { ...RAVI, hair: "#f3f5fa", iris: null, venda: 0 };
-  fx.push({ key: "verde", kind: "hard", cw: 16, ch: 16, x, y: Y + 1, z: z - 3, w: 30, h: 30, draw: (p) => { p.g.fillStyle = "#00ff00"; p.g.fillRect(0, 0, 16, 16); } });
-  const gente = [ator(RB, x, z, { expr: "smile", blink: 0, pose: "point", facing: 0 }, { scale: s, seed: 21, y: Y })];
-  const cam = { pos: [x + 0.15, Y + 0.85, z + 1.7], look: [x + 0.1, Y + 1.2, z], fov: 50 };
-  return quadro({ cam, gente, fx, pts, dof: { cInf: 0 } });
+  const { f } = c, fx = [], pts = [], x = QX, z = QZ + 2;
+  const G3 = { tipo: "3d", skin: "#f6d2b0", hair: "#ffffff", jacket: "#1c1830", pants: "#17142a", boots: "#0b0b12", iris: "#2b8cff", venda: f < 5 ? 0 : null };
+  const SK = { tipo: "3d", skin: "#f6d2b0", hair: "#f58fb0", jacket: "#f1ece2", pants: "#e8e1d4", boots: "#2a2228", iris: "#e0192c", cabelo: "curto", marcas: 1, olhos4: 1, cachecol: "#1d1a22" };
+  const gente = [ator(G3, x - 0.55, z, { expr: "smile", pose: "abre" }, { scale: 1, seed: 1 }), ator(SK, x + 0.6, z, { expr: "grin", pose: "hold" }, { scale: 1, seed: 2 })];
+  const cam = f < 5 ? { pos: [x, 1.25, z + 3.6], look: [x, 1.05, z], fov: 48 } : { pos: [x + 0.6, 1.45, z + 1.0], look: [x + 0.6, 1.42, z], fov: 40 };
+  return quadro({ cam, foco: [x, 1.3, z], gente, fx, pts });
 }
