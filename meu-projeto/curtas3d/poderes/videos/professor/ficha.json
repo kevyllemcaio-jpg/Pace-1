@@ -3,17 +3,178 @@
  "proprio": true,
  "protagonista": "tyk",
  "parceiro": "kairo",
- "capa": { "quadro": 0, "esq": [7, 0.75], "dir": [3, 0.7], "offs": [-270, -330], "l1": "MEU PROFESSOR", "l2": "É O VILÃO!" },
+ "capa": {
+  "quadro": 0,
+  "esq": [
+   7,
+   0.75
+  ],
+  "dir": [
+   8,
+   0.95
+  ],
+  "offs": [
+   -270,
+   -200
+  ],
+  "l1": "MEU PROFESSOR",
+  "l2": "É O VILÃO!"
+ },
  "linhas": [
-  { "texto": "E se o seu professor fosse o vilão secreto da cidade?", "cena": "abre", "musica": "leve", "sfx": [["vilão", "lowhit", 0.6]] },
-  { "texto": "Toda sexta, o Doutor Prova aparecia no telão ameaçando cancelar as férias.", "cena": "telao", "musica": "tenso", "sfx": [["telão", "lowhit", 0.6], ["férias", "trovao", 0.45]] },
-  { "texto": "E ele tinha o mesmo bigode do professor Válter.", "cena": "bigode", "musica": "suave", "sfx": [["bigode", "ting", 0.4], ["Válter", "boing", 0.4]] },
-  { "texto": "Eu e o Kairo começamos a investigar.", "cena": "investiga", "musica": "leve", "sfx": [["investigar", "pop", 0.45]] },
-  { "texto": "Pista um: ele corrigia as provas com tinta roxa. Da cor da capa do vilão.", "cena": "pista1", "musica": "leve", "sfx": [["roxa", "ting", 0.4], ["capa", "lowhit", 0.5]] },
-  { "texto": "Pista dois: ele dava bom dia rindo igual vilão.", "cena": "pista2", "musica": "leve", "sfx": [["rindo", "risada", 0.45]] },
-  { "texto": "Então a gente seguiu ele até o porão da escola.", "cena": "porao", "musica": "tenso", "sfx": [["porão", "lowhit", 0.5]] },
-  { "texto": "E lá estava a máquina que ia transformar as férias em aula extra.", "cena": "maquina", "musica": "tenso", "sfx": [["máquina", "lowhit", 0.7], ["extra", "risada", 0.45]] },
-  { "texto": "O Kairo desligou a máquina. E eu arranquei a máscara dele.", "cena": "mascara", "musica": "tenso", "sfx": [["desligou", "crash", 0.6], ["máscara", "whoosh", 0.55], ["máscara", "tingalto", 0.4]] },
-  { "texto": "Ele confessou: só queria que alguém sentisse falta das aulas dele. Agora a gente sente. Um pouquinho.", "cena": "fim", "musica": "fim", "sfx": [["confessou", "pop", 0.35], ["pouquinho", "boing", 0.4]] }
+  {
+   "texto": "E se o seu professor fosse o vilão secreto da cidade?",
+   "cena": "abre",
+   "musica": "leve",
+   "sfx": [
+    [
+     "vilão",
+     "lowhit",
+     0.6
+    ]
+   ]
+  },
+  {
+   "texto": "Toda sexta, o Doutor Prova aparecia no telão ameaçando cancelar as férias.",
+   "cena": "telao",
+   "musica": "tenso",
+   "sfx": [
+    [
+     "telão",
+     "lowhit",
+     0.6
+    ],
+    [
+     "férias",
+     "trovao",
+     0.45
+    ]
+   ]
+  },
+  {
+   "texto": "E ele tinha o mesmo bigode do professor Válter.",
+   "cena": "bigode",
+   "musica": "suave",
+   "sfx": [
+    [
+     "bigode",
+     "ting",
+     0.4
+    ],
+    [
+     "Válter",
+     "boing",
+     0.4
+    ]
+   ]
+  },
+  {
+   "texto": "Eu e o Kairo começamos a investigar.",
+   "cena": "investiga",
+   "musica": "leve",
+   "sfx": [
+    [
+     "investigar",
+     "pop",
+     0.45
+    ]
+   ]
+  },
+  {
+   "texto": "Pista um: ele corrigia as provas com tinta roxa. Da cor da capa do vilão.",
+   "cena": "pista1",
+   "musica": "leve",
+   "sfx": [
+    [
+     "roxa",
+     "ting",
+     0.4
+    ],
+    [
+     "capa",
+     "lowhit",
+     0.5
+    ]
+   ]
+  },
+  {
+   "texto": "Pista dois: ele dava bom dia rindo igual vilão.",
+   "cena": "pista2",
+   "musica": "leve",
+   "sfx": [
+    [
+     "rindo",
+     "risada",
+     0.45
+    ]
+   ]
+  },
+  {
+   "texto": "Então a gente seguiu ele até o porão da escola.",
+   "cena": "porao",
+   "musica": "tenso",
+   "sfx": [
+    [
+     "porão",
+     "lowhit",
+     0.5
+    ]
+   ]
+  },
+  {
+   "texto": "E lá estava a máquina que ia transformar as férias em aula extra.",
+   "cena": "maquina",
+   "musica": "tenso",
+   "sfx": [
+    [
+     "máquina",
+     "lowhit",
+     0.7
+    ],
+    [
+     "extra",
+     "risada",
+     0.45
+    ]
+   ]
+  },
+  {
+   "texto": "O Kairo desligou a máquina. E eu arranquei a máscara dele.",
+   "cena": "mascara",
+   "musica": "tenso",
+   "sfx": [
+    [
+     "desligou",
+     "crash",
+     0.6
+    ],
+    [
+     "máscara",
+     "whoosh",
+     0.55
+    ],
+    [
+     "máscara",
+     "tingalto",
+     0.4
+    ]
+   ]
+  },
+  {
+   "texto": "Ele confessou: só queria que alguém sentisse falta das aulas dele. Agora a gente sente. Um pouquinho.",
+   "cena": "fim",
+   "musica": "fim",
+   "sfx": [
+    [
+     "confessou",
+     "pop",
+     0.35
+    ],
+    [
+     "pouquinho",
+     "boing",
+     0.4
+    ]
+   ]
+  }
  ]
 }
