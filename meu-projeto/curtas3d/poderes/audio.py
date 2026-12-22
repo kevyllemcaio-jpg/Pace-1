@@ -28,6 +28,16 @@ for k, a, b in blocos:
 fade = np.ones(N); k2 = int(0.8 * SR); fade[-k2:] = np.linspace(1, 0, k2); mus *= fade
 SONS = {'pop': lambda: pop(), 'ting': lambda: ting(1760), 'tingalto': lambda: ting(2637), 'whoosh': lambda: whoosh(0.6), 'thud': lambda: thud(), 'lowhit': lambda: lowhit(),
         'boing': lambda: boing(), 'cheer': lambda: cheer(1.4), 'dingdong': lambda: dingdong(), 'crash': lambda: crash(0.7), 'trovao': lambda: trovao(1.4), 'risada': lambda: cheer(1.8)}
+def _sweep(d, f0, f1, g=0.6):
+    t = t_(d); f = np.geomspace(f0, f1, len(t)); ph = 2 * np.pi * np.cumsum(f) / SR
+    return g * (np.sin(ph) + 0.35 * np.sin(2 * ph)) * env(len(t), 0.01, d * 0.6)
+def taco(): x = click(); y = thud() * 0.5; n = max(len(x), len(y)); o = np.zeros(n); o[:len(x)] += x; o[:len(y)] += y; return o
+def pausa(): return _sweep(0.7, 1400, 90) + noise_band(0.7, 200, 3000) * env(int(0.7 * SR), 0.005, 0.25) * 0.25
+def despausa(): return _sweep(0.45, 120, 1600, 0.5)
+def scratch():
+    d = 0.55; t = t_(d); lfo = np.sin(2 * np.pi * 7 * t); f = 600 + 900 * lfo; ph = 2 * np.pi * np.cumsum(np.abs(f)) / SR
+    return (0.5 * np.sign(np.sin(ph)) * 0.4 + noise_band(d, 800, 5000) * 0.6) * env(len(t), 0.005, 0.2)
+SONS.update({'taco': taco, 'pausa': pausa, 'despausa': despausa, 'scratch': scratch})
 for l in L:
     for g in l.get('sfx', []):
         w, som, ganho = (g + [0.45])[:3]
