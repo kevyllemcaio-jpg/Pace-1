@@ -2,7 +2,7 @@
  "titulo": "E se tudo que você desenhasse virasse real?",
  "proprio": true,
  "protagonista": "tyk",
- "capa": { "quadro": 0, "esq": [5, 0.6], "dir": [6, 0.5], "offs": [-270, -270], "l1": "DESENHOU,", "l2": "VIROU REAL!" },
+ "capa": { "quadro": 0, "esq": [0, 0.95], "dir": [6, 0.7], "offs": [-500, -200], "l1": "DESENHOU,", "l2": "VIROU REAL!" },
  "linhas": [
   { "texto": "E se tudo que você desenhasse no caderno virasse real?", "cena": "abre", "musica": "leve", "sfx": [["real", "pop", 0.5], ["real", "tingalto", 0.35]] },
   { "texto": "Primeiro eu desenhei uma pizza. Ela saiu da folha... e tinha gosto de giz de cera.", "cena": "pizza", "musica": "leve", "sfx": [["saiu", "pop", 0.5], ["gosto", "boing", 0.4]] },
