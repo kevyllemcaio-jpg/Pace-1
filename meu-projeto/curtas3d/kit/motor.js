@@ -208,6 +208,13 @@ export class Motor {
     let ai = 0, bi = 0; const used = [];
     for (const p of S.people || []) {
       const sc2 = p.scale ?? 1;
+      if (p.o.sprite) { // personagem recortado de uma imagem (PNG com fundo transparente)
+        const im = (globalThis.SPRITES || {})[p.o.sprite]; if (!im) continue;
+        const hh = (p.o.alt || 1.85) * sc2, ww = hh * im.width / im.height;
+        fxList.push({ key: "spr|" + p.o.sprite, kind: "hard", cw: im.width, ch: im.height, draw: (pp) => pp.g.drawImage(im, 0, 0), x: p.x, y: p.y + hh / 2 + (p.o.dy || 0), z: p.z, w: p.mirror ? -ww : ww, h: hh, rot: p.o.rot || 0 });
+        if (!p.noBlob && !p.o.semSombra) fxList.push({ key: "blob|contact3d", kind: "blob", cw: 128, ch: 128, draw: (pp) => fxContact(pp, hexOf([0.2, 0.21, 0.33], 1)), x: p.x, y: (p.ground ?? p.y) + 0.022, z: p.z, w: 0.7 * sc2, h: 0.5 * sc2, flat: true });
+        continue;
+      }
       if (p.o.tipo === "3d") {
         while (this.bonecos.length <= bi) this.bonecos.push(new Boneco3D(this.root));
         const b = this.bonecos[bi++]; b.build(p.o); b.pose(p.o, p.opts || {}); b.g.visible = true;

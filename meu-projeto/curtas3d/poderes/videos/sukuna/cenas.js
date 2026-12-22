@@ -1,9 +1,12 @@
+// personagem recortado da folha enviada pelo usuário (corpo.png e rosto.png), espelhado para a mão erguida ficar à direita
+const carrega = (n) => new Promise((ok) => { const i = new Image(); i.onload = () => { const cv = document.createElement("canvas"); cv.width = i.width; cv.height = i.height; const g = cv.getContext("2d"); g.translate(i.width, 0); g.scale(-1, 1); g.drawImage(i, 0, 0); ok(cv); }; i.src = new URL("./" + n + ".png", import.meta.url).href; });
+globalThis.SPRITES = { ...(globalThis.SPRITES || {}), corpo: await carrega("corpo"), rosto: await carrega("rosto") };
 // "E se eu acordasse com os poderes do Sukuna?" — 1ª pessoa, cidade japonesa (cruzamento de Tóquio) e domínio próprio
-import { ator, pis, desliza, quadro, sm, pr, eo, ei, lerp, kick, shake, explosao, fumaca, POVO, TOQUIO } from "../../web/livre.js";
-const SUKU = { jacket: "#17141c", pants: "#201c28", boots: "#0d0c12", skin: "#e9b48c", hat: "messy", hair: "#f6a9c4", limbs: "normal", sash: "#b3202a", buttons: "#17141c", marcas: true, iris: "#d0101e", irisGlow: 0.5 };
-const SS = 0.97;
-const suku = (x, z, opts = {}, ex = {}) => ator(SUKU, x, z, { expr: "smirk", blink: 0, ...opts }, { scale: SS, seed: 31, ...ex });
-const [CX, , CZ] = TOQUIO, X = CX, Z = CZ + 2, EY = 1.41 * SS; // ele no meio do cruzamento; altura dos olhos
+import { quadro as quadro0, ator, pis, desliza, sm, pr, eo, ei, lerp, kick, shake, explosao, fumaca, POVO, TOQUIO } from "../../web/livre.js";
+const SUKU_OLD = { jacket: "#17141c", pants: "#201c28", boots: "#0d0c12", skin: "#e9b48c", hat: "messy", hair: "#f6a9c4", limbs: "normal", sash: "#b3202a", buttons: "#17141c", marcas: true, iris: "#d0101e", irisGlow: 0.5 };
+const SS = 1, ALT = 1.9;
+const suku = (x, z, opts = {}, ex = {}) => ator({ sprite: "corpo", alt: ALT, dy: Math.sin((opts.f || 0) * 0.08) * 0.004 }, x, z, {}, { scale: SS, seed: 31, ...ex });
+const [CX, , CZ] = TOQUIO, X = CX, Z = CZ + 2, EY = 1.77, HX = X + 0.17, HY = 1.49; // ele no meio do cruzamento; olhos; mão erguida
 const glow = (rgb, a = 1) => (p) => { const g = p.g, gr = g.createRadialGradient(128, 128, 4, 128, 128, 124); gr.addColorStop(0, `rgba(255,255,255,${a})`); gr.addColorStop(0.25, `rgba(${rgb},${a})`); gr.addColorStop(1, `rgba(${rgb},0)`); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); };
 const tela = (fn) => (g) => fn(g);
 const preto = (a) => (g) => { if (a > 0) { g.fillStyle = `rgba(0,0,0,${a})`; g.fillRect(0, 0, 1080, 1920); } };
@@ -11,6 +14,10 @@ const tinta = (rgba) => (g) => { g.fillStyle = rgba; g.fillRect(0, 0, 1080, 1920
 const junta = (...fs) => (g, f) => fs.forEach((x) => x && x(g, f));
 const R = (i, k = 1) => ((Math.sin(i * 12.9898 + k * 78.233) * 43758.5453) % 1 + 1) % 1;
 
+// rosto em alta nos closes (sobre a cabeça do corpo)
+function quadro(o) { const [px, py, pz] = o.cam.pos, d = Math.hypot(px - X, py - EY, pz - Z);
+  if (d < 2.6) (o.fx = o.fx || []).push({ key: "spr|rosto", cw: 411, ch: 475, x: X - 0.023, y: 1.736, z: Z + 0.03, w: 0.266, h: 0.308, draw: (p) => p.g.drawImage(globalThis.SPRITES.rosto, 0, 0) });
+  return quadro0(o); }
 // multidão andando pela faixa (ou fugindo)
 function multidao(f, n = 14, foge = 0, perto = 0) {
   return Array.from({ length: n }, (_, i) => { const dir = i % 2 ? 1 : -1, zz = Z - 3 + (i % 7) * 1.1 - perto, v = foge ? 0.09 : 0.03, x0 = X - 9 + R(i) * 18;
@@ -71,14 +78,14 @@ export function desperta(c) {
   return quadro({ cam, foco: [X, 1.4, Z], gente, fx, pts, flash: r === 26 || r === 52 || r === 78 ? 0.25 : 0 });
 }
 export function corte(c) {
-  const { f } = c, ct = c.em("cortes", c.a + 40), to = c.em("tocar", ct + 50), fx = [], pts = [], px = X + 0.42, py = EY + 0.05, pz = Z + 0.3;
+  const { f } = c, ct = c.em("cortes", c.a + 40), to = c.em("tocar", ct + 50), fx = [], pts = [], px = HX + 0.12, py = HY + 0.12, pz = Z + 0.3;
   const gente = [suku(X, Z, { pose: f >= c.a + 10 ? "point" : undefined, expr: f >= to ? "evil" : "smirk", look: 1 }), ...multidao(f, 10)];
-  if (f < to) pedra(fx, px + 0.1, py + Math.sin(f * 0.15) * 0.03, pz, 0.32, f * 0.02, "inteira");
-  else PEDACOS.forEach((cl, i) => { const t = (f - to) / 30, dx = (i % 2 ? 1 : -1) * t * 0.25, dy = -t * t * 1.4 + (i < 2 ? 0.05 : -0.05); pedra(fx, px + 0.1 + dx, Math.max(0.08, py + dy), pz + (i % 2) * 0.02, 0.32, f * 0.02 + t * (i - 1.5) * 2, "p" + i, cl); });
+  if (f < to) pedra(fx, px + 0.1, py + Math.sin(f * 0.15) * 0.03, pz, 0.2, f * 0.02, "inteira");
+  else PEDACOS.forEach((cl, i) => { const t = (f - to) / 30, dx = (i % 2 ? 1 : -1) * t * 0.25, dy = -t * t * 1.4 + (i < 2 ? 0.05 : -0.05); pedra(fx, px + 0.1 + dx, Math.max(0.08, py + dy), pz + (i % 2) * 0.02, 0.2, f * 0.02 + t * (i - 1.5) * 2, "p" + i, cl); });
   for (let k = 0; k < 3; k++) corteRisco(fx, px + 0.1, py, pz + 0.05, 0.8, -0.6 + k * 0.6, pr(f, to - 2 + k * 2, to + 8 + k * 2), "p" + k);
   particulas(fx, f, X, Z + 0.2, 16, 0.8);
-  const cam = f < to + 4 ? desliza(c, { pos: [X + 0.5, py, Z + 1.9], look: [X + 0.25, py - 0.05, Z], fov: 40 }, { pos: [X + 0.6, py, Z + 1.4], look: [px, py, pz], fov: 38 }, pr(f, c.a, to + 4))
-    : desliza(c, { pos: [X + 0.7, py, Z + 1.5], look: [px, py - 0.2, pz], fov: 40 }, { pos: [X + 0.8, 0.7, Z + 1.6], look: [px, 0.2, pz], fov: 44 }, sm(pr(f, to + 4, c.b)));
+  const cam = f < to + 4 ? desliza(c, { pos: [X + 0.3, 1.6, Z + 2.6], look: [X + 0.1, 1.55, Z], fov: 42 }, { pos: [X + 0.45, 1.55, Z + 2.0], look: [px - 0.1, 1.6, pz], fov: 40 }, pr(f, c.a, to + 4))
+    : desliza(c, { pos: [X + 0.6, 1.5, Z + 2.0], look: [px, py - 0.2, pz], fov: 42 }, { pos: [X + 0.8, 0.7, Z + 1.6], look: [px, 0.2, pz], fov: 44 }, sm(pr(f, to + 4, c.b)));
   return quadro({ cam: kick(cam, f, to, 0.8), foco: [px, py, pz], gente, fx, pts, flash: f >= to && f < to + 3 ? [0.5, 0.25, 0.1][f - to] : 0 });
 }
 export function corteFala(c) {
@@ -90,33 +97,33 @@ export function corteFala(c) {
 }
 export function monstro(c) {
   const { f } = c, co = c.em("começo", c.a + 20), la = c.em("lançar", c.a + 90), gi = c.em("gigantescas", la + 40), fx = [], pts = [];
-  const MX = X + 9, MZ = Z - 4, vivo = f < gi + 4, k = pr(f, co - 10, co + 20);
+  const MX = X + 6.5, MZ = Z - 4, vivo = f < gi + 4, k = pr(f, co - 10, co + 20);
   if (vivo) fx.push({ key: "monstro" + Math.floor(f / 3) % 6, cw: 768, ch: 768, x: MX, y: 3.6 * sm(k) + 0.1, z: MZ, w: 7.5, h: 7.5 * sm(k) + 0.01, draw: (p) => MONSTRO(p, Math.floor(f / 3) % 6) });
   for (let k2 = 0; k2 < 6; k2++) { const t = pr(f, la + k2 * 5, la + k2 * 5 + 16); if (t > 0 && t < 1) { const xx = lerp(X + 0.8, MX, t); corteRisco(fx, xx, 1.4 + k2 * 0.25, lerp(Z, MZ, t), 2.4, -0.3 + (k2 % 3) * 0.3, 0.3, "m" + k2); } }
   if (f >= gi) { explosao(fx, MX, 3.6, MZ + 0.5, pr(f, gi, gi + 16), 8, "#e9d5ff"); for (let i = 0; i < 40; i++) { const t = (f - gi) / 40; if (t < 1) fx.push({ key: "faisca" + (i % 2), kind: "glow", cw: 64, ch: 64, x: MX + (R(i) - 0.5) * 7 * (0.3 + t), y: 3.6 + (R(i, 2) - 0.5) * 6 * (0.3 + t) + t * 1.5, z: MZ + 0.6, w: 0.25 * (1 - t), h: 0.25 * (1 - t), draw: glow("220,180,255") }); } }
   const gente = [suku(X, Z, { pose: f >= la ? "point" : undefined, expr: f >= gi ? "evil" : "smirk", look: 1 }), ...multidao(f, 12, f >= co ? 1 : 0, 0)];
-  const cam = desliza(c, { pos: [X + 3.2, 2.2, Z + 12], look: [X + 4.5, 2.4, Z - 2], fov: 54 }, { pos: [X + 4, 1.8, Z + 10], look: [X + 4.8, 2.6, Z - 2], fov: 54 });
-  return quadro({ luz: "golden", dim: 0.85, cam: shake(kick(cam, f, gi, 1.2), f, f >= gi && f < gi + 18 ? 1 : f >= co && f < co + 12 ? 0.5 : 0), foco: [X + 4, 2, Z - 1], gente, fx, pts, flash: f >= gi && f < gi + 4 ? [0.6, 0.4, 0.2, 0.1][f - gi] : 0 });
+  const cam = desliza(c, { pos: [X + 2.6, 2.0, Z + 13], look: [X + 2.9, 2.4, Z - 2], fov: 58 }, { pos: [X + 2.8, 1.7, Z + 11.5], look: [X + 3.1, 2.6, Z - 2], fov: 60 });
+  return quadro({ cam: shake(kick(cam, f, gi, 1.2), f, f >= gi && f < gi + 18 ? 1 : f >= co && f < co + 12 ? 0.5 : 0), foco: [X + 4, 2, Z - 1], gente, fx, pts, flash: f >= gi && f < gi + 4 ? [0.6, 0.4, 0.2, 0.1][f - gi] : 0 });
 }
 const chamaBola = (fx, x, y, z, w, f, nome = "ch") => { fx.push({ key: "chamaG", kind: "glow", cw: 256, ch: 256, x, y, z, w: w * 2.6, h: w * 2.6, draw: glow("255,120,30", 0.8) }); fx.push({ key: "chama" + nome + (f % 4), kind: "glow", cw: 256, ch: 256, x, y, z: z + 0.01, w, h: w * 1.25, draw: (p) => { const g = p.g; for (let i = 0; i < 7; i++) { const a = (f + i * 9) * 0.4; g.fillStyle = ["rgba(255,80,20,.8)", "rgba(255,170,40,.85)", "rgba(255,240,180,.95)"][i % 3]; g.beginPath(); g.moveTo(128 - 70 + i * 6, 220); g.quadraticCurveTo(128 + Math.sin(a) * 50, 20 + i * 12, 128 + 70 - i * 6, 220); g.fill(); } g.fillStyle = "#fff6d8"; g.beginPath(); g.arc(128, 175, 38, 0, 7); g.fill(); } }); };
 export function chamaFala(c) {
-  const { f } = c, t = pr(f, c.a + 8, c.b), fx = [], pts = [], hx = X + 0.36, hy = EY - 0.25, w = 0.08 + sm(t) * 0.3;
+  const { f } = c, t = pr(f, c.a + 8, c.b), fx = [], pts = [], hx = HX - 0.08, hy = HY - 0.05, w = 0.08 + sm(t) * 0.3;
   chamaBola(fx, hx + 0.08, hy + w * 0.5, Z + 0.25, w, f); pts.push({ pos: [hx, hy + 0.2, Z + 0.6], col: "#ff8a2a", i: 2 + t * 6, d: 5 });
   const gente = [suku(X, Z, { pose: "point", expr: "evil", look: 1 })];
   const ang = lerp(-0.5, 0.5, sm(pr(f, c.a, c.b))), d = 2.0;
   const cam = { pos: [X + Math.sin(ang) * d + 0.15, EY - 0.05, Z + Math.cos(ang) * d], look: [X + 0.15, EY - 0.08, Z], fov: 38 };
-  return quadro({ luz: "golden", dim: 0.8, cam, foco: [X, EY, Z], gente, fx, pts, over: tinta(`rgba(255,110,30,${0.05 + t * 0.12})`) });
+  return quadro({ cam, foco: [X, EY, Z], gente, fx, pts });
 }
 export function chama(c) {
-  const { f } = c, ch = c.em("chamas", c.a + 30), ce = c.em("céu", ch + 30), fx = [], pts = [], hx = X + 0.36;
+  const { f } = c, ch = c.em("chamas", c.a + 30), ce = c.em("céu", ch + 30), fx = [], pts = [], hx = HX;
   const sobe = pr(f, ch, ce), y = lerp(EY + 0.6, 26, ei(sobe)), voou = f >= ch;
-  if (f < ce) { chamaBola(fx, voou ? lerp(hx, X + 1, sobe) : hx, voou ? y : EY + 0.1, Z + 0.25, voou ? 0.38 + sobe * 2 : 0.38, f); pts.push({ pos: [hx, Math.min(y, 6), Z + 0.6], col: "#ff8a2a", i: 7, d: 8 }); }
+  if (f < ce) { chamaBola(fx, voou ? lerp(hx, X + 1, sobe) : hx, voou ? y : HY + 0.2, Z + 0.25, voou ? 0.38 + sobe * 2 : 0.38, f); pts.push({ pos: [hx, Math.min(y, 6), Z + 0.6], col: "#ff8a2a", i: 7, d: 8 }); }
   if (f >= ce) { explosao(fx, X + 1, 26, Z - 4, pr(f, ce, ce + 24), 40, "#ffb347"); explosao(fx, X - 6, 30, Z - 8, pr(f, ce + 6, ce + 30), 28, "#ff6b3a"); explosao(fx, X + 8, 24, Z - 6, pr(f, ce + 10, ce + 34), 24, "#ffd23f"); }
   const gente = [suku(X, Z, { pose: voou ? "up" : "point", expr: "evil", look: 0 }), ...multidao(f, 10, 0, 0).map((p) => ({ ...p, opts: { ...p.opts, mode: f >= ce ? "stand" : p.opts.mode, expr: f >= ce ? "shock" : "neutral", look: 0 } }))];
   const cam = !voou ? desliza(c, { pos: [X + 0.6, 1.0, Z + 3.2], look: [X + 0.2, 1.5, Z], fov: 46 }, { pos: [X + 0.5, 0.9, Z + 2.8], look: [X + 0.3, 1.8, Z], fov: 46 }, pr(f, c.a, ch))
     : desliza(c, { pos: [X + 0.5, 0.6, Z + 5], look: [X + 0.6, 6, Z - 2], fov: 58 }, { pos: [X + 0.5, 0.5, Z + 7], look: [X + 0.8, 14, Z - 4], fov: 62 }, sm(pr(f, ch, c.b)));
   const k = pr(f, ce, ce + 10) * (1 - pr(f, ce + 50, c.b + 20) * 0.6);
-  return quadro({ luz: "golden", dim: 0.75 + k * 0.5, cam: shake(cam, f, f >= ce && f < ce + 20 ? 1 : 0), foco: [X, 1.4, Z], gente, fx, pts, flash: f >= ce && f < ce + 4 ? [0.7, 0.45, 0.25, 0.1][f - ce] : 0, over: tinta(`rgba(255,120,30,${k * 0.28})`) });
+  return quadro({ cam: shake(cam, f, f >= ce && f < ce + 20 ? 1 : 0), foco: [X, 1.4, Z], gente, fx, pts, flash: f >= ce && f < ce + 4 ? [0.7, 0.45, 0.25, 0.1][f - ce] : 0, over: tinta(`rgba(255,150,60,${k * 0.1})`) });
 }
 export function regen(c) {
   const { f } = c, rg = c.em("regeneração", c.a + 60), fx = [], pts = [], t = pr(f, rg - 10, rg + 40);
@@ -124,14 +131,14 @@ export function regen(c) {
   if (f >= rg) for (let i = 0; i < 12; i++) { const tt = ((f - rg) * 0.03 + R(i)) % 1; fx.push({ key: "brilhoR", kind: "glow", cw: 64, ch: 64, x: X + (R(i, 2) - 0.5) * 0.7, y: 0.3 + tt * 1.8, z: Z + 0.25, w: 0.08, h: 0.08, draw: glow("255,90,110") }); }
   const gente = [suku(X, Z, { pose: "hold", expr: f >= rg ? "smirk" : "neutral", look: 0 })];
   const cam = desliza(c, { pos: [X + 0.4, 1.3, Z + 2.6], look: [X, 1.15, Z], fov: 44 }, { pos: [X + 0.2, 1.3, Z + 2.0], look: [X, 1.2, Z], fov: 42 });
-  return quadro({ luz: "golden", dim: 0.8, cam, foco: [X, 1.3, Z], gente, fx, pts });
+  return quadro({ cam, foco: [X, 1.3, Z], gente, fx, pts });
 }
 export function regenFala(c) {
   const { f } = c, fx = [], pts = [];
   particulas(fx, f, X, Z + 0.3, 14, 0.7, "120,10,30");
   const gente = [suku(X, Z, { expr: "smirk", look: 0 })];
   const cam = desliza(c, { pos: [X, EY - 0.05, Z + 1.8], look: [X, EY - 0.1, Z], fov: 36 }, { pos: [X, EY - 0.05, Z + 1.45], look: [X, EY - 0.08, Z], fov: 34 });
-  return quadro({ luz: "golden", dim: 0.8, cam: kick(cam, f, c.em("parar", c.b - 15), 0.6), foco: [X, EY, Z], gente, fx, pts });
+  return quadro({ cam: kick(cam, f, c.em("parar", c.b - 15), 0.6), foco: [X, EY, Z], gente, fx, pts });
 }
 export function dominio(c) {
   const { f } = c, ex = c.em("expansão", c.a + 40), dm = c.em("domínio", ex + 20), te = c.em("território", dm + 30), fx = [], pts = [];
