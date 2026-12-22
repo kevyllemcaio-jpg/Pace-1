@@ -1456,6 +1456,7 @@ export const bodyFront = (p, o, opts)=>{
             carry: [[S0, [X(-1, 10), Y(0.45)], [300 - 12 * u, Y(0.55)]], [S1, [X(1, 10), Y(0.45)], [300 + 12 * u, Y(0.55)]]],
             towel: [[S0, [X(-1, 14), Y(-0.05)], [300 - 26 * u, Y(-0.55)]], [S1, [X(1, 14), Y(-0.05)], [300 + 26 * u, Y(-0.55)]]],
             point: [arms[0].pts, [S1, [X(1, 22), Y(0.1)], [X(1, 46), Y(0.0)]]],
+            abre: [[S0, [X(-1, 30), Y(0.05)], [X(-1, 62), Y(-0.3)]], [S1, [X(1, 30), Y(0.05)], [X(1, 62), Y(-0.3)]]],
             fork: [[S0, [X(-1, 10), Y(0.45)], [300 - 20 * u, Y(0.4)]], [S1, [X(1, 12), Y(0.4)], [X(1, 2), Y(0.15)]]],
         }[opts.pose];
         if (P) { arms.length = 0; P.forEach((pts, i)=>arms.push({ pts, front: opts.pose === "carry" || opts.pose === "fork" })); }
@@ -1697,6 +1698,8 @@ export const bodyFront = (p, o, opts)=>{
     hatOn(p, o, hp, H, 300, hc, light, seed, facing, false);
     const brim = o.capBadge && o.hat === "cap" ? 2 : !!o.hat && o.hat !== "hair" && o.hat !== "spiky" && o.hat !== "bonnet" && o.hat !== "cap";
     faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout");
+    if (o.venda != null && o.venda < 1) { const u2 = W / 100, vy = hc + o.venda * 52 * u2, hw = 49 * u2 * Math.sqrt(Math.max(0.2, 1 - (o.venda * 0.9) ** 2));
+        p.stroke([[300 - hw, vy - 2 * u2], [300, vy + 1.5 * u2], [300 + hw, vy - 2 * u2]], 19 * u2, INK); p.stroke([[300 - hw + 3 * u2, vy - 5 * u2], [300 + hw - 3 * u2, vy - 5 * u2]], 2.5 * u2, "#2a2a33"); }
     p.rot = null;
 };
 const ik = (hip, ank, l1, l2)=>{
