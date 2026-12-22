@@ -71,3 +71,8 @@ Primeira pessoa + palavra em MAIÚSCULA + mistério + 1 emoji no fim. Ex.: "My S
 
 ## Meta do canal
 6 vídeos/dia, ideias variadas (os dois heróis recebendo/descobrindo poderes). Para lotes: escreva todas as fichas primeiro (ideias realmente diferentes, cenários diferentes), faça as prévias, depois enfileire todos em `fila.txt`.
+
+## Padrão de capa (referência do dono — obrigatório)
+Use `poderes/capa_estilo.py`: renderize o personagem sozinho na frente de um cartão verde (#00ff00, kind hard, `dof: { cInf: 0 }`), câmera bem perto e de baixo, e rode
+`python3 capa_estilo.py render_verde.jpg out/capa.jpg "LINHA 1" "LINHA 2" "PALAVRA-CHAVE"`.
+O visual: fundo escuro roxo/azul com chamas e pedras; faixa vermelha pincelada atrás da 1ª linha; texto branco grosso com contorno escuro; palavra-chave GIGANTE em itálico azul brilhante; seta vermelha curva apontando pro rosto; interrogações roxas brilhando; personagem grande em primeiro plano com aura roxa; sombra apagada do personagem ao fundo; poder brilhando na mão.

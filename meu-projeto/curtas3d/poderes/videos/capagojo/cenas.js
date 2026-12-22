@@ -151,15 +151,10 @@ export function dominio(c) {
 }
 
 export function abre(c) {
-  const f = 20, fx = [], pts = [], x = FX, z = FZ + 2, Y = 75, s = SR;
+  const fx = [], pts = [], x = FX, z = FZ + 2, Y = 75, s = SR;
   const RB = { ...RAVI, hair: "#f3f5fa", iris: null, venda: 0 };
-  const hy = Y + 1.2, hx = 0.47;
-  const solido = (ox, rgb, claro, nome) => { const oy = hy + 0.2; fx.push({ key: "halo" + nome, kind: "glow", cw: 256, ch: 256, x: ox, y: oy, z: z + 0.08, w: 0.75, h: 0.75, draw: (p) => { const g = p.g, gr = g.createRadialGradient(128, 128, 30, 128, 128, 128); gr.addColorStop(0, `rgba(${rgb},.9)`); gr.addColorStop(1, `rgba(${rgb},0)`); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); } });
-    fx.push({ key: "esfera" + nome, kind: "hard", cw: 256, ch: 256, x: ox, y: oy, z: z + 0.1, w: 0.36, h: 0.36, draw: (p) => { const g = p.g; g.clearRect(0, 0, 256, 256); const gr = g.createRadialGradient(100, 96, 6, 128, 128, 124); gr.addColorStop(0, "#ffffff"); gr.addColorStop(0.25, claro); gr.addColorStop(0.75, `rgb(${rgb})`); gr.addColorStop(1, `rgb(${rgb.split(",").map((v) => Math.round(v * 0.45)).join(",")})`); g.fillStyle = gr; g.beginPath(); g.arc(128, 128, 122, 0, 7); g.fill(); } });
-    fx.push({ key: "aneis" + nome, kind: "hard", cw: 256, ch: 256, x: ox, y: oy, z: z + 0.12, w: 0.5, h: 0.5, draw: (p) => { const g = p.g; g.clearRect(0, 0, 256, 256); g.strokeStyle = claro; g.lineWidth = 7; for (let i = 0; i < 2; i++) { g.beginPath(); g.ellipse(128, 128, 120, 34, i ? 0.5 : -0.5, 0, 6.3); g.stroke(); } } }); };
-  solido(x - hx, "40,120,255", "#9fd0ff", "az"); solido(x + hx, "235,30,40", "#ff9a9a", "vm");
-  for (let i = 0; i < 2; i++) fx.push({ key: "aura" + i, kind: "glow", cw: 256, ch: 256, x: x + (i ? 0.25 : -0.25), y: Y + 1.0 * s, z: z - 0.3, w: 3.2, h: 3.6, draw: (p) => { const g = p.g, gr = g.createRadialGradient(128, 128, 4, 128, 128, 126); gr.addColorStop(0, i ? "rgba(255,80,90,.35)" : "rgba(80,150,255,.35)"); gr.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); } });
-  const gente = [ator(RB, x, z, { expr: "smile", blink: 0, pose: "abre", venda: 0 }, { scale: s, seed: 21, y: Y })];
-  const cam = { pos: [x, Y + 0.3, z + 3.3], look: [x, Y + 0.95, z], fov: 50 };
-  return quadro({ luz: "golden", cam, foco: [x, Y + 1, z], gente, fx, pts });
+  fx.push({ key: "verde", kind: "hard", cw: 16, ch: 16, x, y: Y + 1, z: z - 3, w: 30, h: 30, draw: (p) => { p.g.fillStyle = "#00ff00"; p.g.fillRect(0, 0, 16, 16); } });
+  const gente = [ator(RB, x, z, { expr: "smile", blink: 0, pose: "point", facing: 0 }, { scale: s, seed: 21, y: Y })];
+  const cam = { pos: [x + 0.15, Y + 0.85, z + 1.7], look: [x + 0.1, Y + 1.2, z], fov: 50 };
+  return quadro({ cam, gente, fx, pts, dof: { cInf: 0 } });
 }
