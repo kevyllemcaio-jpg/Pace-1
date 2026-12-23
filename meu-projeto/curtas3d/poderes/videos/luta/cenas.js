@@ -21,7 +21,7 @@ export function abre(c) {
   particulas(fx, f, X - 1.0, Z + 0.2, 16, 0.8, "120,10,30"); particulas(fx, f, X + 1.0, Z + 0.2, 16, 0.8, AZUL);
   const gente = [suku(X - 1.0, { pose: "guarda" }), gojo(X + 1.0, { venda: 0, look: 0 })];
   let cam;
-  if (r < 60) cam = desliza(c, { pos: [X, 7, Z + 14], look: [X, 1.2, Z], fov: 50 }, { pos: [X, 2.2, Z + 8], look: [X, 1.3, Z], fov: 48 }, sm(pr(f, c.a, c.a + 60)));
+  if (r < 60) cam = desliza(c, { pos: [X, 7, Z + 14], look: [X, 1.2, Z], fov: 50 }, { pos: [X, 2.2, Z + 8], look: [X, 1.3, Z], fov: 48 }, eo(pr(f, c.a, c.a + 60)));
   else if (r < 100) cam = desliza(c, { pos: [X - 0.85, EY, Z + 1.6], look: [X - 1.0, EY - 0.05, Z], fov: 38 }, { pos: [X - 0.95, EY, Z + 1.3], look: [X - 1.0, EY - 0.05, Z], fov: 36 }, pr(f, c.a + 60, c.a + 100));
   else cam = desliza(c, { pos: [X + 0.85, EY, Z + 1.6], look: [X + 1.0, EY - 0.05, Z], fov: 38 }, { pos: [X + 0.95, EY, Z + 1.3], look: [X + 1.0, EY - 0.05, Z], fov: 36 }, pr(f, c.a + 100, c.b));
   return quadro({ cam, foco: [X, 1.3, Z], gente, fx, pts, flash: r === 60 || r === 100 ? 0.3 : 0 });
@@ -82,7 +82,7 @@ export function fogo(c) {
   if (f >= il) { explosao(fx, xg - 0.3, 1.2, Z + 0.4, pr(f, il, il + 22), 5, "#ffb347"); infinito(fx, xg - 0.5, 1.2, Z + 0.5, pr(f, il, il + 20)); }
   const k = f >= il ? 1 - pr(f, il + 8, il + 40) : 0;
   const gente = [suku(xs, { pose: f >= fl - 12 ? "point" : "dor", expr: "evil", mode: f < ri + 10 ? "march" : "stand", phase: f * 0.05 }), gojo(xg, { pose: f >= il ? "bloqueio" : "guarda", expr: f >= il ? "stern" : "smirk" })];
-  const cam = f < il ? desliza(c, { pos: [X - 2.4, 1.3, Z + 4.2], look: [X - 1.4, 1.3, Z], fov: 50 }, { pos: [X - 0.5, 1.3, Z + 4.6], look: [X + 0.2, 1.3, Z], fov: 52 }, pr(f, c.a, il)) : desliza(c, { pos: [X, 2.0, Z + 7], look: [X + 0.5, 1.6, Z], fov: 56 }, { pos: [X, 2.6, Z + 8.5], look: [X + 0.5, 2, Z], fov: 58 }, pr(f, il, c.b));
+  const cam = f < il ? desliza(c, { pos: [X - 3.6, 1.6, Z + 5.2], look: [X - 1.4, 1.3, Z], fov: 50 }, { pos: [X - 0.5, 1.3, Z + 4.6], look: [X + 0.2, 1.3, Z], fov: 52 }, pr(f, c.a, il)) : desliza(c, { pos: [X, 2.0, Z + 7], look: [X + 0.5, 1.6, Z], fov: 56 }, { pos: [X, 2.6, Z + 8.5], look: [X + 0.5, 2, Z], fov: 58 }, pr(f, il, c.b));
   return quadro({ cam: shake(cam, f, f >= il && f < il + 18 ? 1 : 0), foco: [X, 1.3, Z], gente, fx, pts, flash: f >= il && f < il + 4 ? [0.7, 0.45, 0.25, 0.1][f - il] : 0, over: tinta(`rgba(255,140,40,${k * 0.22})`) });
 }
 export function dominios(c) {

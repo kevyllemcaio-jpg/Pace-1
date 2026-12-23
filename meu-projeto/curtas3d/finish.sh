@@ -34,4 +34,4 @@ echo "loudness: $(ffmpeg -i out/$SLUG.mp4 -af ebur128 -f null - 2>&1 | grep -E '
 echo "qa: $(ffmpeg -i out/$SLUG.mp4 -vf 'freezedetect=n=0.001:d=0.4,blackdetect=d=0.1' -map 0:v -f null - 2>&1 | grep -cE 'freeze_start|black_start') problemas"
 echo "duração: $(ffprobe -v error -show_entries format=duration -of csv=p=0 out/$SLUG.mp4)"
 # kit de poderes: capa dividida (quem manda x herói)
-if [ -f ../../capa.py ]; then (cd ../.. && python3 capa.py videos/$SLUG); fi
+if [ -f ../../capa.py ]; then (cd ../.. && python3 capa.py videos/$SLUG) || true; fi
