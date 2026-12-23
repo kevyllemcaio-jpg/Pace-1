@@ -17,20 +17,3 @@ Você usaria esse poder? Comenta aí: estalaria ou não? 👇
 #shorts #ese #animacao #poderes #viagemnotempo #historia #humor #escola #mae #animação3d
 **Comentário fixado:** VOCÊ ESTALARIA OU NÃO? 👀
 **Capa:** capa-voltar-tempo.jpg ("VOLTEI NO TEMPO!")
-
-## English
-**Title:** what if you could rewind time by 10 seconds!? ⏪
-**Description:** Every finger snap rewinds 10 seconds… but it comes with a price 😳⏪ Would you use this power? 👇
-#shorts #whatif #superpowers #timetravel #animation #school #funny #story
-**Pinned comment:** WOULD YOU SNAP OR NOT? 👀
-
-**Description (YouTube, full):**
-What if you could rewind time by 10 seconds just by snapping your fingers? ⏪😳
-
-In this animated story, a boy spills his mom's pot of beans all over the kitchen and discovers a secret power: every finger snap rewinds time by 10 seconds. He uses it to ace a surprise math test, score a bicycle kick goal in street soccer and ask the prettiest girl in class out... but nobody told him every power has a price. With every snap his hair turns whiter, until he becomes a little old man with a cane. And then his mom walks in. 👵🫘
-
-A funny 3D animated "what if" story about superpowers, time travel and consequences. Watch until the end: it loops back to the start! 🔁
-
-Would you use this power? Comment below: would you snap or not? 👇
-
-#shorts #whatif #animation #superpowers #timetravel #story #funny #school #3danimation
