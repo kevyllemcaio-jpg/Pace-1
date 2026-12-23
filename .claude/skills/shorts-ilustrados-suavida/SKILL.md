@@ -3,6 +3,11 @@ name: shorts-ilustrados-suavida
 description: Shorts verticais no estilo do canal do usuário (ilustração chibi-anime 3D, cortes a cada ~0,8 s, zoom/push-in constante, impactos de quadrinho, legenda de 1 palavra colorida, narração em 2ª pessoa muito rápida, final em loop com a mãe). Use quando pedirem "vídeo no estilo do meu", "igual ao meu vídeo", "e se você tivesse...", ou um Short com ilustrações geradas e edição frenética. Gera as imagens (Higgsfield, só com aprovação e orçamento), a voz (ElevenLabs) e edita tudo localmente com editor.py.
 ---
 
+## Regras fixas do usuário (obrigatórias)
+- **CENÁRIOS PRÓPRIOS:** todo vídeo ganha cenários novos, construídos só para ele (no motor 3D: um bloco novo em `web/mundo.js` com coordenada própria, como COZ/SALA/RUA2). Nunca reaproveitar cenário, visual ou imagens de outro vídeo.
+- **Duração:** todo vídeo precisa ter **mais de 1 minuto** (65–80 s) para o programa de recompensas do TikTok.
+- **Sem marca d'água**, a menos que o usuário passe o @.
+
 # Shorts ilustrados — estilo do canal do usuário
 Responder sempre em português. Referência analisada: Short de 41 s, 720×1280 a 60 fps, −14 LUFS.
 

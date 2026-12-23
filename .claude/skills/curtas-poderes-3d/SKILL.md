@@ -3,6 +3,11 @@ name: curtas-poderes-3d
 description: Cria Shorts verticais 3D "E se...?" do canal Caiotyk (Tyk, Kairo e elenco) com o motor three.js do repositório Pace-1 — cada vídeo com história, cenas e cenário próprios (ficha.json + cenas.js), voz ElevenLabs do canal, música e efeitos mixados, capa dividida e títulos chamativos em inglês. Use sempre que pedirem "faz um short", "e se...", "vídeo de poder", lotes de vídeos por dia ou ajustes nesses vídeos.
 ---
 
+## Regras fixas do usuário (obrigatórias)
+- **CENÁRIOS PRÓPRIOS:** todo vídeo ganha cenários novos, construídos só para ele (no motor 3D: um bloco novo em `web/mundo.js` com coordenada própria, como COZ/SALA/RUA2). Nunca reaproveitar cenário, visual ou imagens de outro vídeo.
+- **Duração:** todo vídeo precisa ter **mais de 1 minuto** (65–80 s) para o programa de recompensas do TikTok.
+- **Sem marca d'água**, a menos que o usuário passe o @.
+
 # Shorts 3D "E se...?" — canal Caiotyk
 
 Tudo vive em `meu-projeto/curtas3d/poderes/` no repositório **Pace-1** (branch de trabalho indicada na sessão).

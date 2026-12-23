@@ -3,6 +3,11 @@ name: shorts-chibi-3d
 description: Shorts animados 3D chibi no padrão "e se você...?" — poder original + situação comum do Brasil + você como protagonista. Roteiro de 6 cenas (40–60 s) em segunda pessoa, narração rápida, cortes secos, legenda palavra a palavra, efeitos curtos, capa de choque e pacote de postagem. Use quando pedirem short "e se você...", história de poder no cotidiano brasileiro (sinuca com o tio, fliperama, escola, fila do banco, churrasco...) ou o padrão de canal de histórias. Renderiza com o motor three.js de meu-projeto/curtas3d/poderes (ver skill curtas-poderes-3d para o fluxo técnico).
 ---
 
+## Regras fixas do usuário (obrigatórias)
+- **CENÁRIOS PRÓPRIOS:** todo vídeo ganha cenários novos, construídos só para ele (no motor 3D: um bloco novo em `web/mundo.js` com coordenada própria, como COZ/SALA/RUA2). Nunca reaproveitar cenário, visual ou imagens de outro vídeo.
+- **Duração:** todo vídeo precisa ter **mais de 1 minuto** (65–80 s) para o programa de recompensas do TikTok.
+- **Sem marca d'água**, a menos que o usuário passe o @.
+
 # SKILL — SHORTS ANIMADOS 3D CHIBI (padrão canal de histórias "e se você...?")
 Responder sempre em português.
 
