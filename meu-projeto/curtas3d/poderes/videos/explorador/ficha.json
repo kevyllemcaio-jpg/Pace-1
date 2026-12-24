@@ -21,7 +21,7 @@
   "único",
   "espada",
   "névoa",
-  "lagarto",
+  "goblin",
   "agora",
   "golpe",
   "moedas",
@@ -200,12 +200,12 @@
    ]
   },
   {
-   "texto": "Até que um lagarto de olhos amarelos e garras compridas saiu da escuridão. Os outros recuaram. Tá... minha nova vida começa agora.",
+   "texto": "Até que um goblin de olhos amarelos e garras compridas saiu da escuridão. Os outros recuaram. Tá... minha nova vida começa agora.",
    "cena": "lagarto_",
    "musica": "tenso",
    "sfx": [
     [
-     "lagarto",
+     "goblin",
      "lowhit",
      0.9
     ],

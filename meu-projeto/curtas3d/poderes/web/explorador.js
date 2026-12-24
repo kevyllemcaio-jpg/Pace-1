@@ -1,40 +1,56 @@
 // Série "Explorador" (original): lagarto humanoide da dungeon, criatura gigante do trono, janelas do SISTEMA.
 const T = "#120a14";
 const gl = (g, x, y, r, c) => { const gr = g.createRadialGradient(x, y, 1, x, y, r); gr.addColorStop(0, c); gr.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2); };
-function desLagarto(g, op) {
-  const at = +(op.ataque || 0), fase = op.fase || 0, cx = 256, br = Math.sin(fase) * 6;
-  const lean = at < 0.5 ? -0.08 * (at * 2) : -0.08 + 0.26 * Math.min(1, (at - 0.5) * 3);
-  g.save(); g.lineJoin = "round"; g.lineCap = "round"; g.translate(256, 980); g.rotate(lean); g.translate(-256, -980);
-  const V = "#5a8f3c", V2 = "#3f6b2a", B = "#c9d98f";
-  // cauda
-  g.fillStyle = V2; g.strokeStyle = T; g.lineWidth = 6; g.beginPath(); g.moveTo(cx + 30, 640); g.quadraticCurveTo(cx + 190, 760 + br, cx + 230, 960); g.quadraticCurveTo(cx + 150, 800, cx - 10, 690); g.closePath(); g.fill(); g.stroke();
-  // pernas (curvadas, digitígradas)
-  for (const s of [-1, 1]) { g.fillStyle = V; g.beginPath(); g.moveTo(cx + s * 30, 620); g.quadraticCurveTo(cx + s * 110, 760, cx + s * 60, 840); g.lineTo(cx + s * 90, 960); g.lineTo(cx + s * 40, 970); g.lineTo(cx + s * 20, 860); g.quadraticCurveTo(cx + s * 40, 760, cx - s * 10, 660); g.closePath(); g.fill(); g.stroke();
-    g.fillStyle = "#f1f3f5"; for (let k = 0; k < 3; k++) { g.beginPath(); g.moveTo(cx + s * (44 + k * 18), 968); g.lineTo(cx + s * (54 + k * 18), 998); g.lineTo(cx + s * (60 + k * 18), 966); g.fill(); g.stroke(); } }
-  // tronco curvado pra frente
-  g.fillStyle = V; g.beginPath(); g.moveTo(cx - 70, 330); g.quadraticCurveTo(cx - 110, 500, cx - 60, 660); g.lineTo(cx + 60, 660); g.quadraticCurveTo(cx + 110, 500, cx + 70, 330); g.quadraticCurveTo(cx, 300, cx - 70, 330); g.fill(); g.stroke();
-  g.fillStyle = B; g.beginPath(); g.moveTo(cx - 36, 360); g.quadraticCurveTo(cx - 50, 520, cx - 26, 640); g.lineTo(cx + 26, 640); g.quadraticCurveTo(cx + 50, 520, cx + 36, 360); g.closePath(); g.fill(); g.stroke();
-  g.strokeStyle = "#9aac5f"; g.lineWidth = 4; for (let y = 400; y < 640; y += 36) { g.beginPath(); g.moveTo(cx - 34, y); g.lineTo(cx + 34, y); g.stroke(); }
-  // escamas no dorso
-  g.fillStyle = V2; g.strokeStyle = T; g.lineWidth = 5; for (let i = 0; i < 6; i++) { const y = 310 + i * 55; g.beginPath(); g.moveTo(cx - 90 - i * 3, y); g.lineTo(cx - 120 - i * 3, y + 20); g.lineTo(cx - 92 - i * 3, y + 40); g.fill(); g.stroke(); }
-  // braços com garras compridas
-  for (const s of [-1, 1]) { const ang = at <= 0 ? 0.32 + Math.sin(fase + s) * 0.06 : at < 0.5 ? 0.32 + (2.5 - 0.32) * (at * 2) : 2.5 - (2.5 - 0.5) * Math.min(1, (at - 0.5) * 2.5), a = -s * ang; g.save(); g.translate(cx + s * 80, 360); g.rotate(a); g.fillStyle = V; g.strokeStyle = T; g.lineWidth = 6; g.beginPath(); g.roundRect(-26, 0, 52, 230, 26); g.fill(); g.stroke(); g.fillStyle = "#f8f9fa";
-    for (let k = -1; k <= 1; k++) { g.beginPath(); g.moveTo(k * 14 - 7, 224); g.quadraticCurveTo(k * 22, 290, k * 26 + 4, 330); g.quadraticCurveTo(k * 14 + 10, 290, k * 14 + 9, 224); g.closePath(); g.fill(); g.stroke(); } g.restore(); }
-  // cabeça de lagarto (focinho comprido)
-  g.save(); g.translate(cx, 240); g.rotate(at ? -0.12 * Math.sin(at * Math.PI) : Math.sin(fase * 0.7) * 0.04);
-  g.fillStyle = V; g.strokeStyle = T; g.lineWidth = 6; g.beginPath(); g.moveTo(-80, 30); g.quadraticCurveTo(-90, -80, 0, -96); g.quadraticCurveTo(90, -80, 80, 30); g.quadraticCurveTo(60, 110, 0, 120); g.quadraticCurveTo(-60, 110, -80, 30); g.fill(); g.stroke();
-  g.fillStyle = V2; for (let i = -2; i <= 2; i++) { g.beginPath(); g.moveTo(i * 22 - 10, -90); g.lineTo(i * 22, -126 + Math.abs(i) * 10); g.lineTo(i * 22 + 10, -90); g.fill(); g.stroke(); }
-  // boca com dentes
-  const ab = 10 + 26 * Math.sin(Math.min(1, at) * Math.PI); g.fillStyle = "#3a0d12"; g.beginPath(); g.moveTo(-54, 64); g.quadraticCurveTo(0, 64 + ab * 2.4, 54, 64); g.quadraticCurveTo(0, 74, -54, 64); g.fill(); g.stroke();
-  g.fillStyle = "#f8f9fa"; for (let i = 0; i < 7; i++) { const x = -44 + i * 14.6; g.beginPath(); g.moveTo(x - 5, 66); g.lineTo(x, 66 + 12 + ab * 0.3); g.lineTo(x + 5, 66); g.fill(); }
-  // olhos amarelos brilhantes
-  for (const s of [-1, 1]) { gl(g, s * 40, -4, 60, "rgba(255,214,10,.55)"); g.fillStyle = "#ffd60a"; g.strokeStyle = T; g.lineWidth = 5; g.beginPath(); g.ellipse(s * 40, -4, 26, 18, s * -0.25, 0, 7); g.fill(); g.stroke(); g.fillStyle = T; g.beginPath(); g.ellipse(s * 40, -4, 5, 15, 0, 0, 7); g.fill(); }
-  g.strokeStyle = T; g.lineWidth = 7; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(s * 70, -34); g.lineTo(s * 16, -18); g.stroke(); }
+function desLagarto(g, op) { // (agora um GOBLIN de anime: baixinho, curvado, orelhas enormes, nariz adunco, dentes afiados, olhos amarelos, tanga, faca enferrujada, garras compridas)
+  const at = +(op.ataque || 0), fase = op.fase || 0, cx = 256, br = Math.sin(fase) * 4;
+  const P = "#7aa83f", P2 = "#5a8a2c", P3 = "#9cc25a", COURO = "#6b4423", COURO2 = "#4a2e17";
+  const lean = at < 0.5 ? -0.1 * (at * 2) : -0.1 + 0.32 * Math.min(1, (at - 0.5) * 3);
+  g.save(); g.lineJoin = "round"; g.lineCap = "round"; g.translate(256, 990); g.rotate(lean); g.translate(-256, -990);
+  const p = (fn, cor) => { g.fillStyle = cor; g.strokeStyle = T; g.lineWidth = 6; g.beginPath(); fn(); g.closePath(); g.fill(); g.stroke(); };
+  // pernas finas, joelhos dobrados, pés grandes com unhas
+  for (const s of [-1, 1]) {
+    p(() => { g.moveTo(cx + s * 22, 700); g.quadraticCurveTo(cx + s * 95, 790, cx + s * 70, 860); g.lineTo(cx + s * 40, 860); g.quadraticCurveTo(cx + s * 55, 800, cx + s * 5, 730); }, P2);
+    p(() => { g.moveTo(cx + s * 42, 855); g.lineTo(cx + s * 72, 855); g.lineTo(cx + s * 70, 950); g.lineTo(cx + s * 46, 950); }, P2);
+    p(() => { g.moveTo(cx + s * 30, 945); g.lineTo(cx + s * 120, 950); g.quadraticCurveTo(cx + s * 135, 985, cx + s * 110, 990); g.lineTo(cx + s * 30, 990); }, P);
+    g.fillStyle = "#e9e3cf"; for (let k = 0; k < 3; k++) { const x = cx + s * (75 + k * 18); g.beginPath(); g.moveTo(x, 985); g.lineTo(x + s * 10, 1000); g.lineTo(x + s * 14, 984); g.fill(); g.stroke(); }
+  }
+  // tronco curvado, barriga, costelas
+  p(() => { g.moveTo(cx - 80, 470); g.quadraticCurveTo(cx - 115, 600, cx - 70, 720); g.lineTo(cx + 70, 720); g.quadraticCurveTo(cx + 115, 600, cx + 80, 470); g.quadraticCurveTo(cx, 430, cx - 80, 470); }, P);
+  g.strokeStyle = P2; g.lineWidth = 4; for (const y of [520, 550, 580]) for (const s of [-1, 1]) { g.beginPath(); g.moveTo(cx + s * 20, y); g.quadraticCurveTo(cx + s * 55, y - 8, cx + s * 75, y + 6); g.stroke(); }
+  p(() => { g.ellipse(cx, 650, 58, 48, 0, 0, 7); }, P3);
+  // tanga de couro com cinto e alça cruzada
+  p(() => { g.moveTo(cx - 78, 690); g.lineTo(cx + 78, 690); g.lineTo(cx + 60, 790); g.lineTo(cx + 20, 770); g.lineTo(cx, 800); g.lineTo(cx - 25, 772); g.lineTo(cx - 62, 790); }, COURO);
+  p(() => { g.rect(cx - 82, 682, 164, 22); }, COURO2); p(() => { g.rect(cx - 12, 684, 24, 18); }, "#b08d57");
+  g.strokeStyle = COURO2; g.lineWidth = 16; g.beginPath(); g.moveTo(cx - 75, 480); g.lineTo(cx + 70, 690); g.stroke();
+  // braço esquerdo (garras compridas) e direito (faca enferrujada) — giram com o ataque
+  const angE = at <= 0 ? 0.35 + Math.sin(fase) * 0.06 : at < 0.5 ? 0.35 + 1.6 * (at * 2) : 1.95 - 1.4 * Math.min(1, (at - 0.5) * 2.5);
+  const angD = at <= 0 ? 0.5 + Math.sin(fase + 1) * 0.06 : at < 0.5 ? 0.5 + 2.3 * (at * 2) : 2.8 - 2.4 * Math.min(1, (at - 0.5) * 2.5);
+  for (const s of [-1, 1]) { g.save(); g.translate(cx + s * 82, 490); g.rotate(-s * (s < 0 ? angE : angD));
+    p(() => { g.roundRect(-20, 0, 40, 130, 20); }, P); p(() => { g.roundRect(-17, 118, 34, 120, 17); }, P2);
+    g.fillStyle = P; g.strokeStyle = T; g.lineWidth = 6; g.beginPath(); g.arc(0, 250, 26, 0, 7); g.fill(); g.stroke();
+    if (s < 0) { g.fillStyle = "#e9e3cf"; for (let k = -1; k <= 1; k++) { g.beginPath(); g.moveTo(k * 14 - 6, 262); g.quadraticCurveTo(k * 22, 320, k * 24 + 4, 356); g.quadraticCurveTo(k * 14 + 10, 316, k * 14 + 8, 262); g.closePath(); g.fill(); g.stroke(); } }
+    else { g.fillStyle = "#5c3d2e"; g.fillRect(-9, 240, 18, 46); g.strokeRect(-9, 240, 18, 46); g.fillStyle = "#9a8f80"; g.beginPath(); g.moveTo(-12, 286); g.lineTo(12, 286); g.lineTo(4, 420); g.lineTo(-10, 300); g.closePath(); g.fill(); g.stroke();
+      g.fillStyle = "rgba(140,70,30,.7)"; g.beginPath(); g.arc(0, 330, 6, 0, 7); g.arc(-3, 370, 4, 0, 7); g.fill(); }
+    g.restore(); }
+  // cabeça grande: orelhas enormes pra fora, careca, nariz adunco, sorriso cheio de dentes
+  g.save(); g.translate(cx, 330); g.rotate(at ? -0.1 * Math.sin(at * Math.PI) : Math.sin(fase * 0.7) * 0.05); g.translate(0, br);
+  for (const s of [-1, 1]) { p(() => { g.moveTo(s * 70, -40); g.quadraticCurveTo(s * 170, -90, s * 235, -150); g.quadraticCurveTo(s * 190, -40, s * 80, 20); }, P); g.fillStyle = "#c97a7a"; g.beginPath(); g.moveTo(s * 90, -30); g.quadraticCurveTo(s * 160, -70, s * 205, -120); g.quadraticCurveTo(s * 170, -50, s * 95, 0); g.fill();
+    g.strokeStyle = T; g.lineWidth = 4; g.beginPath(); g.moveTo(s * 150, -95); g.lineTo(s * 140, -78); g.lineTo(s * 158, -70); g.stroke(); }
+  p(() => { g.moveTo(-92, -20); g.quadraticCurveTo(-100, -120, 0, -128); g.quadraticCurveTo(100, -120, 92, -20); g.quadraticCurveTo(90, 80, 0, 100); g.quadraticCurveTo(-90, 80, -92, -20); }, P);
+  g.strokeStyle = "#2b2b2b"; g.lineWidth = 3; for (const [x0, x1] of [[-14, -30], [4, 2], [18, 34]]) { g.beginPath(); g.moveTo(x0, -124); g.quadraticCurveTo((x0 + x1) / 2, -160, x1, -150); g.stroke(); }
+  g.strokeStyle = P2; g.lineWidth = 4; g.beginPath(); g.moveTo(-50, -92); g.quadraticCurveTo(0, -104, 50, -92); g.stroke();
+  // olhos amarelos brilhantes, sobrancelhas franzidas
+  for (const s of [-1, 1]) { gl(g, s * 38, -30, 46, "rgba(255,214,10,.6)"); g.fillStyle = "#ffd60a"; g.strokeStyle = T; g.lineWidth = 5; g.beginPath(); g.ellipse(s * 38, -30, 22, 15, s * -0.3, 0, 7); g.fill(); g.stroke(); g.fillStyle = "#c1121f"; g.beginPath(); g.ellipse(s * 38, -30, 4, 12, 0, 0, 7); g.fill();
+    g.strokeStyle = T; g.lineWidth = 8; g.beginPath(); g.moveTo(s * 66, -60); g.lineTo(s * 12, -44); g.stroke(); }
+  p(() => { g.moveTo(-8, -26); g.quadraticCurveTo(30, 0, 22, 34); g.quadraticCurveTo(6, 44, -10, 30); g.quadraticCurveTo(-14, 0, -8, -26); }, P2);
+  const ab = 8 + 26 * Math.sin(Math.min(1, at) * Math.PI);
+  g.fillStyle = "#3a0d12"; g.strokeStyle = T; g.lineWidth = 5; g.beginPath(); g.moveTo(-62, 48); g.quadraticCurveTo(0, 60 + ab * 2.2, 62, 48); g.quadraticCurveTo(0, 62, -62, 48); g.fill(); g.stroke();
+  g.fillStyle = "#f1ead4"; for (let i = 0; i < 9; i++) { const x = -54 + i * 13.5; g.beginPath(); g.moveTo(x - 5, 51); g.lineTo(x, 51 + 11 + ab * 0.25); g.lineTo(x + 5, 52); g.fill(); }
   g.restore(); g.restore();
 }
 /** lagarto humanoide (~2,1 m). op: { ataque, fase, morto (0..1 dissolve em luz azul) } */
 export function lagarto(fx, x, z, op = {}, ex = {}) {
-  const h = ex.h ?? 2.1, fa = Math.round((op.fase || 0) * 2) / 2, m = Math.round((op.morto || 0) * 10) / 10, atq = Math.round((+op.ataque || 0) * 20) / 20;
+  const h = ex.h ?? 1.55, fa = Math.round((op.fase || 0) * 2) / 2, m = Math.round((op.morto || 0) * 10) / 10, atq = Math.round((+op.ataque || 0) * 20) / 20;
   op = { ...op, ataque: atq }; fx.push({ key: `lag|${atq}|${fa}|${m}`, cw: 512, ch: 1024, x, y: (ex.y ?? 0) + h / 2, z, w: h / 2 * (ex.espelho ? -1 : 1), h, draw: (p) => { const g = p.g; g.clearRect(0, 0, 512, 1024); g.save(); g.globalAlpha = 1 - m; desLagarto(g, { ...op, fase: fa }); g.restore();
     if (m > 0) { g.save(); g.globalCompositeOperation = "source-atop"; g.fillStyle = `rgba(140,220,255,${Math.min(1, m * 1.6)})`; g.fillRect(0, 0, 512, 1024); g.restore(); g.fillStyle = `rgba(160,230,255,${1 - m * 0.6})`; for (let i = 0; i < 60; i++) { const px = 120 + ((i * 97) % 280), py = 980 - ((i * 211) % 800) - m * 300; g.fillRect(px, py, 10, 10); } } } });
 }

@@ -147,15 +147,15 @@ export function dungeon(c) {
 export function lagarto_(c) {
   const lz = DZ - 2, sa = c.em("saiu", c.a + 60), re = c.em("recuaram", c.a + 90), zl = lz - 6;
   return mk(c, (fx, f) => {
-    const lg = c.em("lagarto", 1e9) - 2, vis = f >= lg; if (vis) lagarto(fx, DX, zl - (1 - sm(pr(f, lg, lg + 20))) * 3, { fase: f * 0.15, ataque: false });
-    else for (const s2 of [-0.16, 0.16]) brilho(fx, DX + s2, 1.9, zl - 3, 0.5, "255,214,10", 0.9 * pr(f, c.a, c.a + 10));
+    const lg = c.em("goblin", 1e9) - 2, vis = f >= lg; if (vis) lagarto(fx, DX, zl - (1 - sm(pr(f, lg, lg + 20))) * 3, { fase: f * 0.15, ataque: false });
+    else for (const s2 of [-0.06, 0.06]) brilho(fx, DX + s2, 1.25, zl - 3, 0.35, "255,214,10", 0.9 * pr(f, c.a, c.a + 10));
     { const ag2 = c.em("agora", 1e9), kk = sm(pr(f, ag2 - 4, ag2 + 8)); const pose = f < ag2 - 4 ? GUARDA : L2(GUARDA, ALTO, kk);
       lucasEspada(fx, DX, lz, pose, { expr: f >= c.em("Tá", 1e9) ? "foco" : "medo", boca: fala(c, "Tá"), inclina: resp(f) - 0.05 * kk, agacha: 0.08 * Math.sin(kk * Math.PI), piscar: pisca(f) }, f >= ag2 ? 1 : 0); }
     grupo(fx, f, lz + 2.2 * sm(pr(f, re, re + 14))); nevoa(fx, DX, 0.3, lz - 3, 10, f, 0.35); }, [
     [null, () => ({ cam: C([DX + 1.6, 1.5, lz + 0.5], [DX, 1.8, zl - 3], 36), noite: 0.5 })],
-    ["lagarto", () => ({ cam: C([DX + 1.5, 1.2, lz - 1], [DX, 1.2, lz - 11], 44), noite: 0.6 })],
-    ["olhos", () => ({ cam: C([DX + 0.3, 1.65, zl + 2.6], [DX, 1.62, zl], 30), noite: 0.55 })],
-    ["garras", () => ({ cam: C([DX + 1.4, 0.9, zl + 2.4], [DX + 0.4, 0.8, zl], 34), noite: 0.55 })],
+    ["goblin", () => ({ cam: C([DX + 1.5, 1.2, lz - 1], [DX, 1.2, lz - 11], 44), noite: 0.6 })],
+    ["olhos", () => ({ cam: C([DX + 0.2, 1.15, zl + 2.0], [DX, 1.12, zl], 30), noite: 0.55 })],
+    ["garras", () => ({ cam: C([DX - 1.0, 0.75, zl + 2.2], [DX - 0.25, 0.7, zl], 34), noite: 0.55 })],
     ["escuridão", (f, t0) => ({ cam: C([DX - 2.5, 1.3, lz + 3], [DX, 1.2, lz - 5], 48), noite: 0.6, shake: 0.4 })],
     ["recuaram", () => ({ cam: C([DX + 3, 1.4, lz + 4], [DX, 1.1, lz], 46), noite: 0.6 })],
     ["Tá", () => ({ cam: rosto(DX, lz, 0.95, 0.15, 30), noite: 0.5 })],
@@ -173,7 +173,7 @@ export function golpe(c) {
     const zl = f < de ? lerp(lz - 6, lz - 0.5, eo(pr(f, av, de))) : lz - 0.5, xl = DX - 1.0;
     const atq = f < de - 4 ? 0.5 * pr(f, av, de - 4) : f < go ? 0.5 + 0.5 * pr(f, de - 4, de + 6) : 1; // ergue as garras → golpeia
     if (f < mo + 30) lagarto(fx, xl, zl, { ataque: f >= go ? 1 - 0.6 * pr(f, go, go + 5) : atq, fase: f * 0.2, morto: pr(f, mo - 4, mo + 26) });
-    if (f >= go && f < go + 14) explosao(fx, xl + 0.2, 1.3, zl + 0.3, pr(f, go, go + 14), 2.4, "#9be7ff");
+    if (f >= go && f < go + 14) explosao(fx, xl + 0.2, 0.95, zl + 0.3, pr(f, go, go + 14), 2.4, "#9be7ff");
     const desv = sm(pr(f, de - 3, de + 5)) * (1 - sm(pr(f, gs - 2, gs + 4)) * 0.4), lx = DX + 0.75 * desv;
     let pose = GUARDA, inc = resp(f) - 0.28 * desv, ag = 0.32 * desv * (1 - pr(f, de + 6, gs)) + 0.05;
     if (f >= gs) { const A = golpeAnim(pr(f, gs, gs + 20)); pose = A.a; inc = A.inc; ag = A.ag; }
