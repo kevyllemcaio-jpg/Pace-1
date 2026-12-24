@@ -77,21 +77,46 @@ function magmo(g, op) {
 }
 
 function preso(g, op) {
-  const f = op.f || 0, ab = op.boca || 0;
-  // corpo esguio de sombra com veias roxas, braços longos, 6 dedos-garra
-  g.fillStyle = "#1a1024"; g.strokeStyle = TINTA; g.lineWidth = 6;
-  for (const s of [-1, 1]) { cap(g, [[256 + s * 40, 640], [256 + s * 70, 820], [256 + s * 60, 990]], 40, "#1a1024"); }
-  g.beginPath(); g.moveTo(170, 300); g.quadraticCurveTo(256, 250, 342, 300); g.lineTo(320, 520); g.quadraticCurveTo(300, 660, 256, 680); g.quadraticCurveTo(212, 660, 192, 520); g.closePath(); g.fill(); g.stroke();
-  g.strokeStyle = "#9d4edd"; g.lineWidth = 4; g.shadowColor = "#c77dff"; g.shadowBlur = 12; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(256, 340); g.quadraticCurveTo(256 + s * 50, 420, 256 + s * 30, 560); g.stroke(); } g.shadowBlur = 0;
-  for (const s of [-1, 1]) { const a = (op.alcanca ? 1.5 : 0.25) + Math.sin(f * 0.05 + s) * 0.05, E = [256 + s * (110 + Math.sin(a) * 120), 320 + Math.cos(a) * 170], W = [E[0] + s * Math.sin(a) * 150, E[1] + Math.cos(a) * 150];
-    cap(g, [[256 + s * 82, 310], E, W], 26, "#1a1024");
-    for (let k = 0; k < 6; k++) { const da = (k - 2.5) * 0.22 + a, L = 58; cap(g, [W, [W[0] + s * Math.sin(da) * L, W[1] + Math.cos(da) * L]], 7, "#2d1b3d", 3); g.fillStyle = "#e0aaff"; g.beginPath(); g.arc(W[0] + s * Math.sin(da) * L, W[1] + Math.cos(da) * L, 4, 0, 7); g.fill(); } }
-  // cabeça alongada sem nariz, olhos grandes brancos-roxos e sorriso enorme
-  g.fillStyle = "#1a1024"; g.strokeStyle = TINTA; g.lineWidth = 6; g.beginPath(); g.ellipse(256, 200, 92, 128, 0, 0, 7); g.fill(); g.stroke();
-  for (const s of [-1, 1]) { brilho(g, 256 + s * 42, 185, 60, "rgba(199,125,255,.8)"); g.fillStyle = "#f3e8ff"; g.beginPath(); g.ellipse(256 + s * 42, 185, 30, 18, s * -0.35, 0, 7); g.fill(); g.fillStyle = "#3c096c"; g.beginPath(); g.ellipse(256 + s * 42, 186, 6, 14, 0, 0, 7); g.fill(); }
-  g.fillStyle = "#0b0610"; g.beginPath(); g.moveTo(190, 255); g.quadraticCurveTo(256, 300 + ab * 40, 322, 255); g.quadraticCurveTo(256, 275, 190, 255); g.fill();
-  g.fillStyle = "#f3e8ff"; for (let i = 0; i < 12; i++) { const x = 198 + i * 10.5, y = 258 + Math.sin((i / 11) * Math.PI) * 14; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 5, y + 12 + ab * 10); g.lineTo(x + 10, y + 1); g.fill(); }
-  // marcas do relógio no peito (símbolo)
+  // O PRESO: todo preto, magro e alto; cabeça arredondada emendando no pescoço, dentes dentro da boca,
+  // dedos com garra na ponta, quadril unindo cintura e pernas, cauda fina com escamas saindo colada no quadril
+  const f = op.f || 0, ab = op.boca ?? 0.5, P0 = "#0a0a0c", P1 = "#16161b", P2 = "#24242c";
+  const pele = (path, cor = P0) => { g.fillStyle = cor; g.strokeStyle = "#000"; g.lineWidth = 6; g.fill(path); g.stroke(path); };
+  // cauda (atrás, recortada para sair de trás do quadril)
+  { g.save(); g.beginPath(); g.moveTo(300, 650); g.lineTo(360, 700); g.lineTo(512, 640); g.lineTo(512, 1024); g.lineTo(300, 1024); g.closePath(); g.clip();
+    const P = (t) => [285 + 175 * Math.sin(t * 1.6), 650 + 330 * t], W = (t) => 30 * (1 - t) ** 1.1 + 4, N = 24, e = [], d = [];
+    for (let i = 0; i <= N; i++) { const t = i / N, [x, y] = P(t), [x2, y2] = P(Math.min(1, t + 0.01)), l = Math.hypot(x2 - x, y2 - y) || 1, nx = -(y2 - y) / l, ny = (x2 - x) / l; e.push([x + nx * W(t), y + ny * W(t)]); d.push([x - nx * W(t), y - ny * W(t)]); }
+    const c = new Path2D(); c.moveTo(...e[0]); e.forEach((p) => c.lineTo(...p)); d.reverse().forEach((p) => c.lineTo(...p)); c.closePath(); pele(c, P1);
+    g.save(); g.clip(c); g.strokeStyle = P2; g.lineWidth = 3; for (let i = 1; i < 22; i++) { const t = i / 23, [x, y] = P(t), w = W(t); for (let j = -1; j <= 1; j++) { g.beginPath(); g.arc(x + j * w * 0.6 + (i % 2) * w * 0.3, y, w * 0.32, 0.15, Math.PI - 0.15); g.stroke(); } } g.restore();
+    g.fillStyle = P0; g.strokeStyle = "#000"; g.lineWidth = 3; const [tx, ty] = P(1); g.beginPath(); g.moveTo(tx - 12, ty - 6); g.lineTo(tx + 4, ty + 34); g.lineTo(tx + 14, ty - 4); g.closePath(); g.fill(); g.stroke();
+    g.restore(); }
+  // pernas finas
+  for (const s of [-1, 1]) { cap(g, [[256 + s * 44, 640], [256 + s * 64, 820], [256 + s * 58, 975]], 40, P0, 6);
+    g.fillStyle = P0; g.strokeStyle = "#000"; g.lineWidth = 5; g.beginPath(); g.ellipse(256 + s * 64, 985, 46, 17, 0, 0, 7); g.fill(); g.stroke();
+    for (const k of [-1, 0, 1]) { const x = 256 + s * 64 + k * 26; g.fillStyle = "#e9e9f2"; g.lineWidth = 3; g.beginPath(); g.moveTo(x - 6, 996); g.quadraticCurveTo(x - 2, 1012, x + 2, 1016); g.quadraticCurveTo(x + 6, 1006, x + 6, 996); g.closePath(); g.fill(); g.stroke(); } }
+  // tronco esguio
+  const t = new Path2D(); t.moveTo(164, 300); t.quadraticCurveTo(256, 262, 348, 300); t.quadraticCurveTo(336, 440, 318, 560); t.lineTo(312, 650); t.lineTo(200, 650); t.lineTo(194, 560); t.quadraticCurveTo(176, 440, 164, 300); t.closePath(); pele(t);
+  // quadril unindo cintura e coxas
+  { const h = new Path2D(); h.moveTo(198, 610); h.lineTo(314, 610); h.quadraticCurveTo(326, 640, 312, 690); h.quadraticCurveTo(286, 700, 270, 692); h.quadraticCurveTo(256, 680, 242, 692); h.quadraticCurveTo(226, 700, 200, 690); h.quadraticCurveTo(186, 640, 198, 610); h.closePath(); g.fillStyle = P0; g.fill(h);
+    g.strokeStyle = "#000"; g.lineWidth = 6; g.beginPath(); g.moveTo(314, 560); g.lineTo(314, 615); g.quadraticCurveTo(326, 640, 312, 690); g.moveTo(198, 560); g.lineTo(198, 615); g.quadraticCurveTo(186, 640, 200, 690); g.moveTo(288, 698); g.quadraticCurveTo(256, 676, 224, 698); g.stroke(); }
+  // costelas sutis
+  g.strokeStyle = P2; g.lineWidth = 4; for (let i = 0; i < 4; i++) { const y = 360 + i * 34; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(256 + s * 14, y); g.quadraticCurveTo(256 + s * 60, y - 10, 256 + s * 74, y + 14); g.stroke(); } }
+  // braços longos com mãos de 5 dedos e garra na ponta de cada dedo
+  for (const s of [-1, 1]) { const a = (op.alcanca ? 1.5 : 0.22) + Math.sin(f * 0.05 + s) * 0.04, S = [256 + s * 84, 310], E = [S[0] + s * (36 + Math.sin(a) * 110), S[1] + Math.cos(a) * 190], W = [E[0] + s * Math.sin(a) * 140, E[1] + Math.cos(a) * 160];
+    cap(g, [S, E, W], 26, P0, 6);
+    for (let k = 0; k < 5; k++) { const da = (k - 2) * 0.2 + a, L = 46, F = [W[0] + s * Math.sin(da) * L, W[1] + Math.cos(da) * L]; cap(g, [W, F], 9, P0, 3.5); const ux = s * Math.sin(da), uy = Math.cos(da); g.fillStyle = "#e9e9f2"; g.strokeStyle = "#000"; g.lineWidth = 2.5; g.beginPath(); g.moveTo(F[0] - uy * 5, F[1] + ux * 5); g.quadraticCurveTo(F[0] + ux * 14, F[1] + uy * 14, F[0] + ux * 20 + uy * 3, F[1] + uy * 20 - ux * 3); g.lineTo(F[0] + uy * 5, F[1] - ux * 5); g.closePath(); g.fill(); g.stroke(); }
+    g.fillStyle = P0; g.strokeStyle = "#000"; g.lineWidth = 5; g.beginPath(); g.arc(W[0], W[1], 17, 0, 7); g.fill(); g.stroke(); }
+  // pescoço + cabeça arredondada emendando no queixo
+  { const n = new Path2D(); n.moveTo(214, 312); n.quadraticCurveTo(256, 290, 298, 312); n.lineTo(290, 250); n.lineTo(222, 250); n.closePath(); g.fillStyle = P0; g.fill(n); }
+  const cab = new Path2D(); cab.moveTo(164, 190); cab.bezierCurveTo(160, 90, 220, 66, 256, 66); cab.bezierCurveTo(292, 66, 352, 90, 348, 190); cab.bezierCurveTo(346, 262, 304, 300, 256, 302); cab.bezierCurveTo(208, 300, 166, 262, 164, 190); cab.closePath(); pele(cab);
+  // olhos brilhando
+  for (const s of [-1, 1]) { brilho(g, 256 + s * 42, 175, 56, "rgba(230,230,255,.55)"); g.fillStyle = "#f4f4ff"; g.beginPath(); g.ellipse(256 + s * 42, 175, 29, 17, s * -0.35, 0, 7); g.fill(); g.fillStyle = "#000"; g.beginPath(); g.ellipse(256 + s * 42, 176, 5, 13, 0, 0, 7); g.fill(); }
+  // boca com os dentes dentro (recortados pelo formato da boca)
+  const by = 236, bh = 14 + ab * 30, bo = new Path2D(); bo.moveTo(192, by); bo.quadraticCurveTo(256, by + bh * 2, 320, by); bo.quadraticCurveTo(256, by + 10, 192, by); bo.closePath();
+  g.fillStyle = "#000"; g.fill(bo); g.save(); g.clip(bo); g.fillStyle = "#f4f4ff"; g.strokeStyle = "#000"; g.lineWidth = 2;
+  for (let i = 0; i < 11; i++) { const x = 196 + i * 11.6; g.beginPath(); g.moveTo(x - 1, by - 4); g.lineTo(x + 5, by + 16); g.lineTo(x + 11, by - 4); g.fill(); g.stroke(); }
+  for (let i = 0; i < 9; i++) { const x = 205 + i * 11.6, yb = by + bh * 0.95 - Math.abs(i - 4) * 3; g.beginPath(); g.moveTo(x - 1, yb + 6); g.lineTo(x + 5, yb - 14); g.lineTo(x + 11, yb + 6); g.fill(); g.stroke(); }
+  g.restore(); g.strokeStyle = "#000"; g.lineWidth = 5; g.stroke(bo);
+  // losango do relógio no peito
   { const cx = 256, cy = 430, r = 30; g.fillStyle = "#0b0b0d"; g.beginPath(); g.arc(cx, cy, r + 11, 0, 7); g.fill(); g.strokeStyle = "#f8f9fa"; g.lineWidth = 5; g.stroke(); const gr = g.createRadialGradient(cx, cy, 2, cx, cy, r); gr.addColorStop(0, "#39ff6a"); gr.addColorStop(1, "#0f9d3a"); g.fillStyle = gr; g.beginPath(); g.arc(cx, cy, r, 0, 7); g.fill(); g.fillStyle = "#050506"; g.beginPath(); g.moveTo(cx, cy - r * 0.9); g.lineTo(cx + r * 0.55, cy); g.lineTo(cx, cy + r * 0.9); g.lineTo(cx - r * 0.55, cy); g.closePath(); g.fill(); }
 }
 
