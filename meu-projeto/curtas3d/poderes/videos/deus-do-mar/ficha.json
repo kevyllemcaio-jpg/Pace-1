@@ -1,0 +1,66 @@
+{
+ "titulo": "E se você fosse o deus do mar e odiasse tomar banho?",
+ "protagonista": "kairo",
+ "parceiro": "tyk",
+ "capa": {
+  "quadro": "auto:mae",
+  "l1": "BANHO",
+  "l2": "NÃO!"
+ },
+ "linhas": [
+  {
+   "texto": "E se você fosse o deus do mar... e odiasse tomar banho?",
+   "tpl": "abre",
+   "poder": "agua",
+   "coroa": false
+  },
+  {
+   "texto": "Você nasceu e o hospital inteiro alagou. O médico desmaiou de susto.",
+   "tpl": "nasce",
+   "desmaio": "desmaiou"
+  },
+  {
+   "texto": "Com cinco anos, você fez chover dentro da sala pra cancelar a prova.",
+   "tpl": "sala",
+   "local": "escola",
+   "poder": "agua",
+   "em": "chover",
+   "idade": 0.65,
+   "etiqueta": "5 ANOS"
+  },
+  {
+   "texto": "A mãe te deixou de castigo. Sem piscina.",
+   "tpl": "castigo",
+   "idade": 0.65,
+   "etiqueta": "SEM PISCINA"
+  },
+  {
+   "texto": "Com doze, você fez chover só em cima do Tyk. Ele ficou uma semana molhado.",
+   "tpl": "poder",
+   "poder": "agua",
+   "em": "chover",
+   "acha": "tyk",
+   "etiqueta": "12 ANOS"
+  },
+  {
+   "texto": "Aí os deuses dos oceanos subiram pra te levar pro fundo do mar.",
+   "tpl": "invasao"
+  },
+  {
+   "texto": "Ondas gigantes, trovões, a cidade virou uma piscina. E você enfrentou todos eles.",
+   "tpl": "batalha",
+   "poder": "agua"
+  },
+  {
+   "texto": "Até que sua mãe gritou da porta: hora do banho!",
+   "tpl": "mae",
+   "fala": "HORA DO BANHO!",
+   "em": "banho"
+  },
+  {
+   "texto": "Os deuses do mar se ajoelharam. E tomaram banho também. Porque com mãe, nem o oceano escapa.",
+   "tpl": "fim",
+   "com": "tyk"
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "titulo": "E se você fosse o deus do tempo e tivesse que dormir às nove?",
+ "protagonista": "tyk",
+ "parceiro": "kairo",
+ "capa": {
+  "quadro": "auto:mae",
+  "l1": "JÁ VOU",
+  "l2": "DORMIR!"
+ },
+ "linhas": [
+  {
+   "texto": "E se você fosse o deus do tempo... e sua mãe mandasse dormir às nove?",
+   "tpl": "abre",
+   "poder": "tempo"
+  },
+  {
+   "texto": "Você nasceu e todos os relógios do hospital pararam. O médico olhou a hora e desmaiou.",
+   "tpl": "nasce",
+   "desmaio": "desmaiou"
+  },
+  {
+   "texto": "Com seis anos, você pausou o mundo inteiro só pra não escovar os dentes.",
+   "tpl": "sala",
+   "local": "quarto",
+   "poder": "tempo",
+   "em": "pausou",
+   "idade": 0.65,
+   "etiqueta": "6 ANOS"
+  },
+  {
+   "texto": "A mãe descobriu. Uma semana de castigo, que pra você durou um ano.",
+   "tpl": "castigo",
+   "idade": 0.65,
+   "etiqueta": "CASTIGO DE 1 ANO"
+  },
+  {
+   "texto": "Com dez, você voltou o tempo pra ganhar do Kairo no videogame. Ele perdeu sete vezes seguidas.",
+   "tpl": "poder",
+   "poder": "tempo",
+   "em": "voltou",
+   "acha": "kairo",
+   "etiqueta": "10 ANOS"
+  },
+  {
+   "texto": "Aí os guardiões do tempo desceram pra consertar a bagunça.",
+   "tpl": "invasao"
+  },
+  {
+   "texto": "O relógio da cidade girava pra frente e pra trás. E você venceu todos eles.",
+   "tpl": "batalha",
+   "poder": "tempo"
+  },
+  {
+   "texto": "Até que sua mãe apareceu na porta: são nove horas, mocinho!",
+   "tpl": "mae",
+   "fala": "SÃO NOVE HORAS!",
+   "em": "nove"
+  },
+  {
+   "texto": "Os guardiões se ajoelharam. E foram dormir também. Porque às nove, até o tempo obedece a mãe.",
+   "tpl": "fim",
+   "com": "kairo"
+  }
+ ]
+}

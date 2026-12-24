@@ -1,0 +1,74 @@
+{
+ "titulo": "E se você fosse o deus do fogo criado pela sua vó?",
+ "protagonista": "kairo",
+ "parceiro": "tyk",
+ "capa": {
+  "quadro": "auto:mae",
+  "l1": "TÁ BOM,",
+  "l2": "VÓ!"
+ },
+ "linhas": [
+  {
+   "texto": "E se você fosse o deus do fogo... criado pela sua vó?",
+   "tpl": "abre",
+   "familia": [
+    "vo"
+   ],
+   "poder": "fogo",
+   "coroa": false
+  },
+  {
+   "texto": "Você nasceu e todas as luzes do hospital acenderam sozinhas. O médico desmaiou. A vó só pediu um cafezinho.",
+   "tpl": "nasce",
+   "desmaio": "desmaiou"
+  },
+  {
+   "texto": "Com seis anos, você acendeu o fogão com um espirro. E queimou o bolo de aniversário da vó.",
+   "tpl": "sala",
+   "local": "cozinha",
+   "poder": "fogo",
+   "em": "espirro",
+   "quem2": "vo",
+   "idade": 0.65,
+   "etiqueta": "6 ANOS"
+  },
+  {
+   "texto": "Resultado: um mês sem sobremesa.",
+   "tpl": "castigo",
+   "quem2": "vo",
+   "idade": 0.65,
+   "etiqueta": "SEM SOBREMESA"
+  },
+  {
+   "texto": "Com doze, você esquentou o lago da cidade no inverno. E seu melhor amigo Tyk foi o primeiro a pular.",
+   "tpl": "poder",
+   "poder": "fogo",
+   "em": "esquentou",
+   "acha": "tyk",
+   "etiqueta": "12 ANOS"
+  },
+  {
+   "texto": "Aí os deuses do inverno desceram pra apagar o seu fogo.",
+   "tpl": "invasao"
+  },
+  {
+   "texto": "Neve, vento, granizo. E vocês dois lutaram juntos.",
+   "tpl": "batalha",
+   "poder": "fogo",
+   "com": "tyk"
+  },
+  {
+   "texto": "Até que a vó apareceu na porta: alguém esquenta o meu chá?",
+   "tpl": "mae",
+   "quem2": "vo",
+   "fala": "E O MEU CHÁ?",
+   "em": "porta"
+  },
+  {
+   "texto": "Os deuses do inverno pediram uma xícara também. Porque ninguém recusa o chá da vó.",
+   "tpl": "fim",
+   "quem2": "vo",
+   "com": "tyk"
+  }
+ ]
+}

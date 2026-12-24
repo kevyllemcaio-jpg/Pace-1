@@ -1,0 +1,251 @@
+{
+ "titulo": "E se o Gojo e o Sukuna lutassem de verdade?",
+ "proprio": true,
+ "legendas": true,
+ "destaque": [
+  "fortes",
+  "cidade",
+  "venda",
+  "sorri",
+  "impacto",
+  "racha",
+  "soco",
+  "chute",
+  "esquiva",
+  "cortes",
+  "infinito",
+  "bloqueia",
+  "azul",
+  "golpe",
+  "fogo",
+  "domínio",
+  "santuário",
+  "vazio",
+  "roxo",
+  "pé",
+  "vence"
+ ],
+ "capa": {
+  "l1": "GOJO",
+  "l2": "VS SUKUNA"
+ },
+ "linhas": [
+  {
+   "texto": "E se os dois feiticeiros mais fortes de todos finalmente se enfrentassem no meio da cidade?",
+   "cena": "abre",
+   "musica": "tenso",
+   "sfx": [
+    [
+     0,
+     "lowhit",
+     0.7
+    ],
+    [
+     "cidade",
+     "trovao",
+     0.4
+    ]
+   ]
+  },
+  {
+   "texto": "O Gojo tira a venda... e o Sukuna só sorri.",
+   "cena": "venda",
+   "musica": "suave",
+   "sfx": [
+    [
+     "venda",
+     "whoosh",
+     0.5
+    ],
+    [
+     "sorri",
+     "tingalto",
+     0.4
+    ]
+   ]
+  },
+  {
+   "texto": "No primeiro segundo, os dois avançam e o impacto racha o chão inteiro.",
+   "cena": "choque",
+   "musica": "tenso",
+   "sfx": [
+    [
+     "avançam",
+     "whoosh",
+     0.7
+    ],
+    [
+     "impacto",
+     "crash",
+     0.9
+    ],
+    [
+     "racha",
+     "lowhit",
+     0.7
+    ]
+   ]
+  },
+  {
+   "texto": "Soco, chute, esquiva... rápido demais pra qualquer olho acompanhar.",
+   "cena": "socos",
+   "musica": "tenso",
+   "sfx": [
+    [
+     "Soco",
+     "thud",
+     0.8
+    ],
+    [
+     "chute",
+     "thud",
+     0.8
+    ],
+    [
+     "esquiva",
+     "whoosh",
+     0.6
+    ],
+    [
+     "rápido",
+     "thud",
+     0.7
+    ],
+    [
+     "acompanhar",
+     "lowhit",
+     0.6
+    ]
+   ]
+  },
+  {
+   "texto": "O Sukuna solta seus cortes invisíveis, mas eles param no ar. O Infinito do Gojo bloqueia tudo.",
+   "cena": "cortes",
+   "musica": "tenso",
+   "sfx": [
+    [
+     "cortes",
+     "whoosh",
+     0.7
+    ],
+    [
+     "param",
+     "ting",
+     0.6
+    ],
+    [
+     "bloqueia",
+     "lowhit",
+     0.6
+    ]
+   ]
+  },
+  {
+   "texto": "Então o Gojo puxa o Sukuna com o Azul e acerta um golpe em cheio.",
+   "cena": "azul",
+   "musica": "tenso",
+   "sfx": [
+    [
+     "Azul",
+     "whoosh",
+     0.7
+    ],
+    [
+     "golpe",
+     "crash",
+     0.9
+    ]
+   ]
+  },
+  {
+   "texto": "O Sukuna volta rindo e responde com uma flecha de fogo que ilumina a cidade inteira.",
+   "cena": "fogo",
+   "musica": "tenso",
+   "sfx": [
+    [
+     "rindo",
+     "risada",
+     0.4
+    ],
+    [
+     "flecha",
+     "whoosh",
+     0.8
+    ],
+    [
+     "ilumina",
+     "crash",
+     0.9
+    ]
+   ]
+  },
+  {
+   "texto": "Os dois expandem o domínio ao mesmo tempo: o Santuário contra o Vazio Infinito.",
+   "cena": "dominios",
+   "musica": "tenso",
+   "sfx": [
+    [
+     "expandem",
+     "lowhit",
+     0.8
+    ],
+    [
+     "Santuário",
+     "trovao",
+     0.5
+    ],
+    [
+     "Vazio",
+     "trovao",
+     0.5
+    ]
+   ]
+  },
+  {
+   "texto": "O Gojo junta o azul e o vermelho... e dispara o Roxo.",
+   "cena": "roxo",
+   "musica": "tenso",
+   "sfx": [
+    [
+     "junta",
+     "whoosh",
+     0.5
+    ],
+    [
+     "Roxo",
+     "crash",
+     1.0
+    ]
+   ]
+  },
+  {
+   "texto": "Quando a fumaça baixa, os dois ainda estão de pé.",
+   "cena": "fumaca",
+   "musica": "suave",
+   "sfx": [
+    [
+     "fumaça",
+     "lowhit",
+     0.5
+    ],
+    [
+     "pé",
+     "thud",
+     0.5
+    ]
+   ]
+  },
+  {
+   "texto": "E aí, quem você acha que vence essa luta? Comenta aí.",
+   "cena": "final",
+   "musica": "fim",
+   "sfx": [
+    [
+     "vence",
+     "lowhit",
+     0.7
+    ]
+   ]
+  }
+ ]
+}

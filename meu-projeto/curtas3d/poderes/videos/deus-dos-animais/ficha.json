@@ -1,0 +1,72 @@
+{
+ "titulo": "E se você fosse o deus dos animais criado por um pai alérgico?",
+ "protagonista": "tyk",
+ "parceiro": "kairo",
+ "capa": {
+  "quadro": "auto:mae",
+  "l1": "QUEM DÁ",
+  "l2": "O BANHO?!"
+ },
+ "linhas": [
+  {
+   "texto": "E se você fosse o deus dos animais... criado por um pai que tem alergia a bicho?",
+   "tpl": "abre",
+   "familia": [
+    "pai",
+    "mae"
+   ],
+   "poder": "animais"
+  },
+  {
+   "texto": "No dia que você nasceu, cem pombos pousaram no hospital. O médico desmaiou. Seu pai espirrou por três dias.",
+   "tpl": "nasce",
+   "desmaio": "desmaiou"
+  },
+  {
+   "texto": "Com sete anos, você levou o zoológico inteiro pra aula de ciências.",
+   "tpl": "sala",
+   "local": "escola",
+   "poder": "animais",
+   "em": "zoológico",
+   "idade": 0.68,
+   "etiqueta": "7 ANOS"
+  },
+  {
+   "texto": "O pai te deixou de castigo. E os bichos também.",
+   "tpl": "castigo",
+   "quem2": "pai",
+   "idade": 0.68,
+   "etiqueta": "CASTIGO"
+  },
+  {
+   "texto": "Com onze, todos os cachorros da cidade vieram brincar no seu quintal. E o Kairo achou que era festa.",
+   "tpl": "poder",
+   "poder": "animais",
+   "em": "cachorros",
+   "acha": "kairo",
+   "etiqueta": "11 ANOS"
+  },
+  {
+   "texto": "Aí os deuses da floresta desceram pra levar os bichos de volta.",
+   "tpl": "invasao"
+  },
+  {
+   "texto": "Raios, folhas voando, a rua virou uma selva. E você não deixou levarem ninguém.",
+   "tpl": "batalha",
+   "poder": "raio"
+  },
+  {
+   "texto": "Até que seu pai abriu a porta: quem vai dar banho nesse cachorro?",
+   "tpl": "mae",
+   "quem2": "pai",
+   "fala": "QUEM DÁ O BANHO?!",
+   "em": "porta"
+  },
+  {
+   "texto": "Os deuses se ajoelharam. E deram banho no cachorro. Seu pai nem espirrou.",
+   "tpl": "fim",
+   "quem2": "pai",
+   "com": "kairo"
+  }
+ ]
+}

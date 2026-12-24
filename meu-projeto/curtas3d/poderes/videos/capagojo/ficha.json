@@ -1,0 +1,178 @@
+{
+ "titulo": "E se você tivesse todos os poderes do Gojo?",
+ "proprio": true,
+ "protagonista": "tyk",
+ "parceiro": "kairo",
+ "capa": {
+  "quadro": 0,
+  "esq": [
+   0,
+   0.33
+  ],
+  "dir": [
+   7,
+   0.92
+  ],
+  "offs": [
+   -270,
+   -300
+  ],
+  "l1": "NADA ENCOSTA",
+  "l2": "EM VOCÊ!"
+ },
+ "linhas": [
+  {
+   "texto": "E se você tivesse todos os poderes do Gojo?",
+   "cena": "abre",
+   "musica": "tenso",
+   "sfx": [
+    [
+     0,
+     "lowhit",
+     0.6
+    ],
+    [
+     "Gojo",
+     "tingalto",
+     0.4
+    ]
+   ]
+  },
+  {
+   "texto": "No primeiro dia na escola nova... os seus olhos acendem azul.",
+   "cena": "chega",
+   "musica": "tenso",
+   "sfx": [
+    [
+     "azul",
+     "tingalto",
+     0.45
+    ]
+   ]
+  },
+  {
+   "texto": "No pátio do templo, o Tyk chuta a bola com toda a força... e ela para no ar, a um dedo do seu rosto.",
+   "cena": "bola",
+   "musica": "leve",
+   "sfx": [
+    [
+     "chuta",
+     "thud",
+     0.5
+    ],
+    [
+     "para",
+     "lowhit",
+     0.6
+    ]
+   ]
+  },
+  {
+   "texto": "Nada encosta em você. Nem a chuva... nem a mochila que um aluno jogou.",
+   "cena": "nada",
+   "musica": "leve",
+   "sfx": [
+    [
+     "mochila",
+     "whoosh",
+     0.4
+    ],
+    [
+     "jogou",
+     "boing",
+     0.4
+    ]
+   ]
+  },
+  {
+   "texto": "Em Tóquio, você faz uma bolinha azul... e puxa todas as latas da rua pra um ponto só.",
+   "cena": "azul",
+   "musica": "tenso",
+   "sfx": [
+    [
+     "azul",
+     "tingalto",
+     0.4
+    ],
+    [
+     "puxa",
+     "whoosh",
+     0.5
+    ],
+    [
+     "só",
+     "crash",
+     0.4
+    ]
+   ]
+  },
+  {
+   "texto": "Com uma vermelha, você empurra um caminhão pro outro lado da rua.",
+   "cena": "vermelha",
+   "musica": "tenso",
+   "sfx": [
+    [
+     "vermelha",
+     "lowhit",
+     0.5
+    ],
+    [
+     "empurra",
+     "crash",
+     0.6
+    ]
+   ]
+  },
+  {
+   "texto": "Mas quando você junta as duas cores... o céu inteiro fica roxo.",
+   "cena": "roxo",
+   "musica": "tenso",
+   "sfx": [
+    [
+     "junta",
+     "lowhit",
+     0.6
+    ],
+    [
+     "roxo",
+     "trovao",
+     0.5
+    ]
+   ]
+  },
+  {
+   "texto": "E um pedaço da montanha atrás da cidade simplesmente some.",
+   "cena": "montanha",
+   "musica": "tenso",
+   "sfx": [
+    [
+     "montanha",
+     "crash",
+     0.7
+    ],
+    [
+     "some",
+     "lowhit",
+     0.5
+    ]
+   ]
+  },
+  {
+   "texto": "No fim, você abre a mão... e todo mundo fica preso num espaço infinito, cheio de estrelas. Até o Tyk.",
+   "cena": "dominio",
+   "musica": "suave",
+   "sfx": [
+    [
+     "mão",
+     "tingalto",
+     0.45
+    ],
+    [
+     "infinito",
+     "lowhit",
+     0.6
+    ]
+   ]
+  }
+ ]
+}

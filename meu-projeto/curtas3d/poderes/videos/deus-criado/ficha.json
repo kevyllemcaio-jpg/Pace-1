@@ -1,0 +1,16 @@
+{
+  "titulo": "E se você fosse um deus criado por uma família humana?",
+  "protagonista": "tyk", "parceiro": "kairo",
+  "capa": { "quadro": "auto:mae", "l1": "NEM DEUS", "l2": "DISCUTE!" },
+  "linhas": [
+    { "texto": "E se você fosse um deus... criado por uma família humana comum?", "tpl": "abre" },
+    { "texto": "Você nasceu brilhando. O médico desmaiou. E sua mãe só disse: ele tem o nariz do pai.", "tpl": "nasce", "desmaio": "desmaiou" },
+    { "texto": "Com cinco anos, você fez chover chocolate na escola.", "tpl": "sala", "local": "escola", "poder": "chocolate", "em": "chocolate", "idade": 0.65, "etiqueta": "5 ANOS" },
+    { "texto": "Resultado: uma semana de castigo.", "tpl": "castigo", "idade": 0.65, "etiqueta": "1 SEMANA DE CASTIGO" },
+    { "texto": "Com dez, você ergueu uma montanha só pra ganhar no esconde-esconde. E seu irmão Kairo te achou mesmo assim.", "tpl": "poder", "poder": "montanha", "em": "montanha", "acha": "achou", "idade": 0.8, "etiqueta": "10 ANOS" },
+    { "texto": "Aí os deuses do céu desceram pra te levar de volta.", "tpl": "invasao" },
+    { "texto": "Raios, tempestade, a cidade inteira tremendo. E você enfrentou todos eles.", "tpl": "batalha", "poder": "raio" },
+    { "texto": "Até que sua mãe abriu a porta: já pra dentro, que a janta esfriou!", "tpl": "mae", "fala": "A JANTA ESFRIOU!", "em": "dentro" },
+    { "texto": "Os deuses se ajoelharam. E você entrou. Porque nem um deus discute com mãe.", "tpl": "fim", "com": "kairo" }
+  ]
+}

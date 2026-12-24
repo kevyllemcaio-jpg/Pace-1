@@ -1,0 +1,74 @@
+{
+ "titulo": "E se você e seu irmão fossem deuses criados pela vó?",
+ "protagonista": "tyk",
+ "parceiro": "kairo",
+ "capa": {
+  "quadro": "auto:mae",
+  "l1": "DIVIDE",
+  "l2": "A PIZZA!"
+ },
+ "linhas": [
+  {
+   "texto": "E se você e seu irmão fossem dois deuses... criados pela vó?",
+   "tpl": "abre",
+   "familia": [
+    "vo"
+   ],
+   "com": "kairo",
+   "poder": "raio"
+  },
+  {
+   "texto": "Vocês nasceram no mesmo dia. Um com trovão, o outro com fogo. O médico desmaiou duas vezes.",
+   "tpl": "nasce",
+   "desmaio": "desmaiou"
+  },
+  {
+   "texto": "Com sete anos, vocês brigaram pelo último pedaço de pizza. E a cozinha virou uma tempestade.",
+   "tpl": "sala",
+   "local": "cozinha",
+   "poder": "raio",
+   "em": "tempestade",
+   "quem2": "vo",
+   "idade": 0.68,
+   "etiqueta": "7 ANOS"
+  },
+  {
+   "texto": "A vó colocou os dois de castigo. No mesmo quarto.",
+   "tpl": "castigo",
+   "quem2": "vo",
+   "idade": 0.68,
+   "etiqueta": "CASTIGO EM DUPLA"
+  },
+  {
+   "texto": "Com doze, vocês derreteram a neve da cidade pra cancelar a aula. E o Kairo ainda fez um boneco de lava.",
+   "tpl": "poder",
+   "poder": "fogo",
+   "em": "derreteram",
+   "acha": "kairo",
+   "etiqueta": "12 ANOS"
+  },
+  {
+   "texto": "Aí os deuses antigos desceram pra separar os irmãos.",
+   "tpl": "invasao"
+  },
+  {
+   "texto": "Trovão de um lado, fogo do outro. Juntos, vocês eram imbatíveis.",
+   "tpl": "batalha",
+   "poder": "raio",
+   "com": "kairo"
+  },
+  {
+   "texto": "Até que a vó gritou da janela: a pizza chegou!",
+   "tpl": "mae",
+   "quem2": "vo",
+   "fala": "A PIZZA CHEGOU!",
+   "em": "pizza"
+  },
+  {
+   "texto": "Os deuses se ajoelharam. E dessa vez, vocês dividiram o último pedaço.",
+   "tpl": "fim",
+   "quem2": "vo",
+   "com": "kairo"
+  }
+ ]
+}
