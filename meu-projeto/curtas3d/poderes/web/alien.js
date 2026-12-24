@@ -66,9 +66,9 @@ export function relogio(g, cx, cy, R, op = {}) {
   const gr = g.createRadialGradient(cx, cy, 1, cx, cy, R * 1.7); gr.addColorStop(0, ac ? "rgba(57,255,106,.45)" : "rgba(255,42,42,.28)"); gr.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = gr; g.globalCompositeOperation = "lighter"; g.fillRect(cx - R * 1.7, cy - R * 1.7, R * 3.4, R * 3.4); g.globalCompositeOperation = "source-over";
   // mostrador quadrado girado: 2 triângulos verdes (losango) + 2 pretos nos cantos
   g.save(); g.translate(cx, cy); g.rotate(gi); const r = R * 0.6;
-  g.beginPath(); g.arc(0, 0, r, 0, 7); g.clip(); g.fillStyle = "#050506"; g.fillRect(-r, -r, r * 2, r * 2);
+  g.beginPath(); g.arc(0, 0, R * 0.69, 0, 7); const fd = g.createRadialGradient(0, 0, r * 0.2, 0, 0, R * 0.69); fd.addColorStop(0, ac ? "#1f8f3f" : "#8f1f1f"); fd.addColorStop(1, ac ? "#0b4d20" : "#4d0b0b"); g.fillStyle = fd; g.fill(); g.clip();
   for (const s of [-1, 1]) { const gg = g.createLinearGradient(0, 0, s * r, 0); gg.addColorStop(0, C); gg.addColorStop(1, C2); g.fillStyle = gg; g.beginPath(); g.moveTo(0, -r * 0.95); g.lineTo(s * r * 0.62, 0); g.lineTo(0, r * 0.95); g.closePath(); g.fill(); }
-  g.strokeStyle = "#050506"; g.lineWidth = R * 0.05; g.beginPath(); g.moveTo(0, -r); g.lineTo(0, r); g.stroke();
+  g.strokeStyle = "#050506"; g.lineWidth = R * 0.05; g.beginPath(); g.moveTo(0, -r * 0.95); g.lineTo(0, r * 0.95); g.stroke(); g.lineWidth = R * 0.035; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(0, -r * 0.95); g.lineTo(s * r * 0.62, 0); g.lineTo(0, r * 0.95); g.stroke(); }
   g.fillStyle = "rgba(255,255,255,.35)"; g.beginPath(); g.ellipse(-r * 0.3, -r * 0.45, r * 0.25, r * 0.1, -0.6, 0, 7); g.fill();
   g.restore();
 }
