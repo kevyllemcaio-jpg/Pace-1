@@ -22,6 +22,7 @@ if cur: pal.append(cur)
 # grupos de até 2 palavras (palavra-chave e fim de frase fecham o grupo)
 grupos, g = [], []
 for w in pal:
+    if g and len(g[0]['t']) + 1 + len(w['t']) > 13: grupos.append(g); g = []  # não deixa o grupo passar da largura da tela
     g.append(w)
     if len(g) == 2 or w.get('pausa') or norm(w['t']) in chave or len(w['t']) > 7: grupos.append(g); g = []
 if g: grupos.append(g)
@@ -34,7 +35,8 @@ for i, g in enumerate(grupos):
     a = g[0]['a']; b = grupos[i + 1][0]['a'] if i + 1 < len(grupos) else g[-1]['b'] + 0.5
     b = min(b, g[-1]['b'] + 0.45)  # some na pausa, sem ficar parado
     txt = ' '.join(('{\\c&H00D2FF&}' + w['t'].upper() + '{\\c&HFFFFFF&}') if norm(w['t']) in chave else w['t'].upper() for w in g)
-    pop = '{\\an5\\pos(540,1330)\\fscx72\\fscy72\\t(0,90,\\fscx112\\fscy112)\\t(90,170,\\fscx100\\fscy100)}'
+    n = len(' '.join(w['t'] for w in g)); k = min(1.0, 13 / max(1, n))  # palavra longa sozinha encolhe pra caber
+    pop = '{\\an5\\pos(540,1330)\\fscx%d\\fscy%d\\t(0,90,\\fscx%d\\fscy%d)\\t(90,170,\\fscx%d\\fscy%d)}' % (72*k, 72*k, 112*k, 112*k, 100*k, 100*k)
     ass.append(f"Dialogue: 0,{t(a)},{t(b)},Cap,,0,0,0,,{pop}{txt}")
 open(f'{d}/work/legenda.ass', 'w', encoding='utf-8').write('\n'.join(ass) + '\n')
 src, out = f'{d}/out/{slug}.mp4', f'{d}/out/{slug}-legenda.mp4'
