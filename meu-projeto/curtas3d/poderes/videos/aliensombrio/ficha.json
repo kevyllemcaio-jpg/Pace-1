@@ -5,22 +5,24 @@
  "parceiro": "kairo",
  "capa": {
   "quadro": 0,
-  "l1": "EU NÃO SOU",
-  "l2": "MAIS HUMANO"
+  "l1": "MEU RELÓGIO",
+  "l2": "MENTIU PRA MIM"
  },
  "legenda_chave": [
   "relógio",
-  "mostrador",
-  "assalto",
-  "destransforma",
-  "acender",
-  "lugares",
-  "garagem",
-  "escreve",
-  "entende",
-  "transformação",
-  "arrancar",
-  "olhando"
+  "Magmo",
+  "prédio",
+  "animal",
+  "Preso",
+  "lembrança",
+  "robôs",
+  "Zona",
+  "esmaga",
+  "existir",
+  "mãe",
+  "obrigado",
+  "prisioneiro",
+  "humano"
  ],
  "linhas": [
   {
@@ -30,73 +32,79 @@
    "sfx": []
   },
   {
-   "texto": "Você gira o mostrador, aperta, e o seu corpo explode em pedra e lava. Três metros de altura.",
+   "texto": "Você gira o mostrador e o seu corpo explode em músculo e escama. Um dinossauro laranja de três metros. O Magmo.",
    "cena": "gira",
    "musica": "leve",
    "sfx": []
   },
   {
-   "texto": "Na mesma semana, você para um assalto, levanta um carro com uma mão só e vira o herói misterioso da cidade.",
-   "cena": "heroi",
+   "texto": "E ele cresce. Cinco metros. Dez. Do tamanho de um prédio. Bala quebra no couro dele, e o rabo derruba um muro inteiro.",
+   "cena": "cresce",
    "musica": "leve",
    "sfx": []
   },
   {
-   "texto": "Mas toda vez que você destransforma, alguma coisa não volta. Primeiro, os seus olhos começam a brilhar no escuro.",
-   "cena": "olhos",
+   "texto": "Mas quanto maior você fica, mais animal você vira. No tamanho máximo, você quase esquece como voltar.",
+   "cena": "animal",
    "musica": "tenso",
    "sfx": []
   },
   {
-   "texto": "Depois, você conta os dedos da mão. E tem um a mais.",
-   "cena": "dedos",
+   "texto": "Você gira de novo, e vira uma sombra preta cheia de estrelas, sem boca. O Preso. Ele muda a realidade. Apaga um carro. Para a chuva no ar.",
+   "cena": "preso",
    "musica": "tenso",
    "sfx": []
   },
   {
-   "texto": "Você para de usar o relógio. Mas ele começa a acender sozinho no meio da noite.",
-   "cena": "sozinho",
+   "texto": "Só que cada coisa que ele muda apaga uma lembrança sua. Primeiro, o nome da sua rua.",
+   "cena": "lembranca",
    "musica": "tenso",
    "sfx": []
   },
   {
-   "texto": "Você acorda em lugares onde nunca foi. Descalço. Com o chão rachado em volta, como se algo enorme tivesse pisado ali.",
-   "cena": "acorda",
+   "texto": "Até que uma noite o céu rasga, e cai um exército de robôs azuis. Centenas deles. Vindo atrás do relógio.",
+   "cena": "invasao",
    "musica": "tenso",
    "sfx": []
   },
   {
-   "texto": "Na câmera da garagem, você vê: três da manhã, o relógio acende, você se transforma... e sai andando.",
-   "cena": "camera",
+   "texto": "O mostrador trava no meio dos dois símbolos, e o relógio abre a Zona Zero. Tudo em volta vira escuro, e ali dentro, você não pode perder.",
+   "cena": "zona",
+   "musica": "leve",
+   "sfx": []
+  },
+  {
+   "texto": "O Magmo cresce até as nuvens e esmaga dez robôs com um pisão. O rabo varre uma fileira inteira.",
+   "cena": "luta1",
+   "musica": "leve",
+   "sfx": []
+  },
+  {
+   "texto": "O Preso só olha, e metade do exército deixa de existir. Os outros viram poeira no ar.",
+   "cena": "luta2",
+   "musica": "leve",
+   "sfx": []
+  },
+  {
+   "texto": "A Zona Zero fecha. A rua tá limpa. Mas você não lembra o rosto da sua mãe.",
+   "cena": "custo",
    "musica": "tenso",
    "sfx": []
   },
   {
-   "texto": "Mas o pior vem no final do vídeo. O alien para, olha direto pra câmera e escreve na parede, com a garra: devolve.",
-   "cena": "parede",
+   "texto": "Aí o relógio fala, com uma voz que não é sua: obrigado. Faltava só mais uma lembrança.",
+   "cena": "fala",
    "musica": "tenso",
    "sfx": []
   },
   {
-   "texto": "Então você entende. O relógio não te dá poderes. Ele é uma jaula. E tem alguém preso lá dentro há mil anos.",
-   "cena": "jaula",
+   "texto": "Os robôs não eram invasores. Eram guardas. E o Preso não era um poder. Era o prisioneiro.",
+   "cena": "verdade",
    "musica": "tenso",
    "sfx": []
   },
   {
-   "texto": "Cada transformação abriu a porta um pouco mais. E agora ele tá quase do lado de fora.",
-   "cena": "porta",
-   "musica": "tenso",
-   "sfx": []
-  },
-  {
-   "texto": "Você tenta arrancar o relógio. Ele brilha, o mostrador gira sozinho e trava num símbolo que você nunca viu.",
-   "cena": "trava",
-   "musica": "tenso",
-   "sfx": []
-  },
-  {
-   "texto": "Quando a luz apaga, você tá dentro do relógio, olhando pra fora pelo vidro. E lá fora, com o seu rosto, ele sorri e diz: agora é a minha vez de ser humano.",
+   "texto": "Quando a luz apaga, você tá dentro do relógio, olhando pelo vidro. E lá fora, com o seu rosto, ele sorri e diz: agora é a minha vez de ser humano.",
    "cena": "fim",
    "musica": "fim",
    "sfx": []
