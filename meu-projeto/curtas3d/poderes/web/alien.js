@@ -26,6 +26,11 @@ function magmo(g, op) {
   g.strokeStyle = VE; g.lineWidth = 5; g.beginPath(); g.moveTo(256, 370); g.lineTo(256, 470); g.stroke();
   for (const s of [-1, 1]) { g.beginPath(); g.moveTo(256, 470); g.quadraticCurveTo(256 + s * 80, 470, 256 + s * 92, 380); g.stroke(); }
   for (let r = 0; r < 3; r++) for (const s of [-1, 1]) { g.beginPath(); g.roundRect(256 + (s < 0 ? -62 : 6), 490 + r * 64, 56, 54, 16); g.stroke(); }
+  // quadril: junta a cintura com as coxas (preenche o vão e esconde a borda de baixo do tronco)
+  { const h = new Path2D(); h.moveTo(176, 682); h.lineTo(336, 682); h.quadraticCurveTo(352, 712, 400, 755); h.quadraticCurveTo(340, 800, 272, 790); h.quadraticCurveTo(256, 772, 240, 790); h.quadraticCurveTo(172, 800, 112, 750); h.quadraticCurveTo(160, 712, 176, 682); h.closePath();
+    g.fillStyle = V; g.fill(h); g.fillStyle = VC; g.beginPath(); g.moveTo(196, 682); g.lineTo(316, 682); g.quadraticCurveTo(300, 740, 256, 766); g.quadraticCurveTo(212, 740, 196, 682); g.fill();
+    g.strokeStyle = TINTA; g.lineWidth = 7; g.beginPath(); g.moveTo(340, 560); g.lineTo(336, 690); g.quadraticCurveTo(352, 720, 400, 755); g.moveTo(172, 560); g.lineTo(176, 690); g.quadraticCurveTo(160, 720, 112, 755); g.moveTo(296, 792); g.quadraticCurveTo(256, 770, 216, 792); g.stroke();
+    g.strokeStyle = VE; g.lineWidth = 5; g.beginPath(); g.moveTo(180, 700); g.quadraticCurveTo(256, 728, 332, 700); g.stroke(); }
   // sombra de volume nos ombros
   g.fillStyle = "rgba(0,0,0,.12)"; g.beginPath(); g.ellipse(400, 420, 50, 110, -0.3, 0, 7); g.fill();
   // losango do relógio no peito
