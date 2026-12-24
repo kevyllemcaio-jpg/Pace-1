@@ -15,7 +15,8 @@ function magmo(g, op) {
   const pele = (path, cor = V) => { g.fillStyle = cor; g.strokeStyle = TINTA; g.lineWidth = 7; g.fill(path); g.stroke(path); };
   // cauda grossa saindo por trás (lado direito)
   { // cauda normal: grossa na base, afinando, curvando pra fora; escamas no corpo e placas no dorso
-    const P = (t) => [350 + 140 * Math.sin(t * 1.9) - 20 * t, 770 + 240 * t], W = (t) => 52 * (1 - t) + 6;
+    g.save(); g.beginPath(); g.moveTo(326, 690); g.lineTo(400, 757); g.lineTo(512, 690); g.lineTo(512, 1024); g.lineTo(326, 1024); g.closePath(); g.clip(); // só aparece saindo de trás do quadril
+    const P = (t) => [300 + 175 * Math.sin(t * 1.7) - 10 * t, 735 + 275 * t], W = (t) => 66 * (1 - t) ** 1.2 + 6;
     const N = 24, esq = [], dir = [];
     for (let i = 0; i <= N; i++) { const t = i / N, [x, y] = P(t), [x2, y2] = P(Math.min(1, t + 0.01)), dx = x2 - x, dy = y2 - y, l = Math.hypot(dx, dy) || 1, nx = -dy / l, ny = dx / l; esq.push([x + nx * W(t), y + ny * W(t)]); dir.push([x - nx * W(t), y - ny * W(t)]); }
     const c = new Path2D(); c.moveTo(...esq[0]); esq.forEach((p) => c.lineTo(...p)); dir.reverse().forEach((p) => c.lineTo(...p)); c.closePath();
@@ -25,7 +26,8 @@ function magmo(g, op) {
     g.fillStyle = "rgba(0,0,0,.12)"; g.beginPath(); dir.forEach((p, i) => (i ? g.lineTo(...p) : g.moveTo(...p))); g.lineTo(P(1)[0], P(1)[1]); g.fill();
     g.restore(); g.strokeStyle = TINTA; g.lineWidth = 7; g.stroke(c);
     g.fillStyle = ESP; g.strokeStyle = TINTA; g.lineWidth = 4;
-    for (let k = 1; k < 9; k++) { const t = k / 10, [x, y] = P(t), [x2, y2] = P(t + 0.01), a = Math.atan2(y2 - y, x2 - x), w = W(t), h = 10 + w * 0.45, ex = x + Math.cos(a - Math.PI / 2) * w, ey = y + Math.sin(a - Math.PI / 2) * w; g.save(); g.translate(ex, ey); g.rotate(a); g.beginPath(); g.moveTo(-h * 0.55, 2); g.lineTo(0, -h); g.lineTo(h * 0.55, 2); g.closePath(); g.fill(); g.stroke(); g.restore(); }
+    for (let k = 2; k < 10; k++) { const t = k / 11, [x, y] = P(t), [x2, y2] = P(t + 0.01), a = Math.atan2(y2 - y, x2 - x), w = W(t), h = 10 + w * 0.45, ex = x + Math.cos(a - Math.PI / 2) * w, ey = y + Math.sin(a - Math.PI / 2) * w; g.save(); g.translate(ex, ey); g.rotate(a); g.beginPath(); g.moveTo(-h * 0.55, 2); g.lineTo(0, -h); g.lineTo(h * 0.55, 2); g.closePath(); g.fill(); g.stroke(); g.restore(); }
+    g.restore();
   }
   // pernas musculosas com garras
   for (const s of [-1, 1]) { const l = new Path2D(); l.moveTo(256 + s * 30, 700); l.quadraticCurveTo(256 + s * 170, 720, 256 + s * 150, 860); l.lineTo(256 + s * 130, 960); l.lineTo(256 + s * 50, 960); l.quadraticCurveTo(256 + s * 60, 830, 256 + s * 20, 760); l.closePath(); pele(l);
