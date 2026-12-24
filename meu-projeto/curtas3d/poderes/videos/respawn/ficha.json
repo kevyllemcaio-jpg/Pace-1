@@ -1,0 +1,109 @@
+{
+ "titulo": "e se toda vez que você morresse... você voltasse pro mesmo dia? 💀 (parte 1)",
+ "proprio": true,
+ "protagonista": "tyk",
+ "parceiro": "kairo",
+ "capa": {
+  "quadro": 0,
+  "l1": "MORRI 100 VEZES",
+  "l2": "E VOLTEI"
+ },
+ "legenda_chave": [
+  "sóis",
+  "fonte",
+  "menina",
+  "sombra",
+  "apaga",
+  "Respawn",
+  "floresta",
+  "quarenta",
+  "golpe",
+  "espada",
+  "cem",
+  "máscara",
+  "rosto",
+  "preso",
+  "chora",
+  "parte"
+ ],
+ "linhas": [
+  {
+   "texto": "E se você morresse atropelado voltando da escola... e acordasse num mundo de fantasia, com dois sóis no céu, na frente de uma fonte de pedra?",
+   "cena": "chega",
+   "musica": "tenso",
+   "sfx": []
+  },
+  {
+   "texto": "Uma menina de cabelo branco estende a mão e sorri: finalmente você chegou. Ela te leva pra cidade, te dá comida e um quarto pra dormir.",
+   "cena": "menina",
+   "musica": "suave",
+   "sfx": []
+  },
+  {
+   "texto": "Mas na mesma noite, uma sombra de olhos vermelhos entra pela janela, atravessa o seu peito com uma lâmina preta. E tudo apaga.",
+   "cena": "morte1",
+   "musica": "tenso",
+   "sfx": []
+  },
+  {
+   "texto": "Você abre os olhos na frente da fonte. Mesma manhã. Mesmos sóis. E a menina estende a mão de novo: finalmente você chegou.",
+   "cena": "volta",
+   "musica": "tenso",
+   "sfx": []
+  },
+  {
+   "texto": "Você morreu e voltou. Respawn.",
+   "cena": "respawn",
+   "musica": "tenso",
+   "sfx": []
+  },
+  {
+   "texto": "Você tenta fugir pela floresta, e morre. Volta. Tenta se esconder no castelo, e morre. Volta. Tenta lutar, e morre de novo.",
+   "cena": "tenta",
+   "musica": "tenso",
+   "sfx": []
+  },
+  {
+   "texto": "Na morte número quarenta e sete, você já sabe tudo que vai acontecer. Cada passo da sombra. Cada golpe. Cada segundo.",
+   "cena": "sabe",
+   "musica": "leve",
+   "sfx": []
+  },
+  {
+   "texto": "Você desvia antes do ataque, pega a espada do chão e treina toda noite. Vira a pessoa mais forte do reino. Porque já morreu pra tudo.",
+   "cena": "forte",
+   "musica": "leve",
+   "sfx": []
+  },
+  {
+   "texto": "Na morte número cem, você finalmente vence a sombra.",
+   "cena": "vence",
+   "musica": "leve",
+   "sfx": []
+  },
+  {
+   "texto": "E quando tira a máscara dela, vê o seu próprio rosto. Mais velho. Cansado.",
+   "cena": "mascara",
+   "musica": "tenso",
+   "sfx": []
+  },
+  {
+   "texto": "Ela sussurra: eu também voltei. Muitas vezes. E agora é a sua vez de ficar preso aqui.",
+   "cena": "sussurra",
+   "musica": "tenso",
+   "sfx": []
+  },
+  {
+   "texto": "Você acorda na frente da fonte. Mesma manhã. Mas dessa vez a menina não estende a mão. Ela fica parada, olhando pra você.",
+   "cena": "acorda",
+   "musica": "tenso",
+   "sfx": []
+  },
+  {
+   "texto": "Os olhos dela ficam vermelhos, e ela chora: você não devia ter vencido. Continua na parte dois.",
+   "cena": "fim",
+   "musica": "fim",
+   "sfx": []
+  }
+ ]
+}
