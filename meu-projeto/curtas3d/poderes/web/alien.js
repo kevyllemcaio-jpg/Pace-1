@@ -9,9 +9,9 @@ const brilho = (g, x, y, r, cor, a = 1) => { const gr = g.createRadialGradient(x
 function lava(g, pts, w, t) { g.strokeStyle = "#ff7b00"; g.lineWidth = w; g.lineCap = "round"; g.shadowColor = "#ff4800"; g.shadowBlur = 18; g.beginPath(); g.moveTo(...pts[0]); for (const p of pts.slice(1)) g.lineTo(...p); g.stroke(); g.strokeStyle = "#ffe169"; g.lineWidth = w * 0.4; g.stroke(); g.shadowBlur = 0; }
 
 function magmo(g, op) {
-  // dinossauro musculoso verde, em pé, de frente (forma de pedra-lava substituída)
+  // dinossauro musculoso laranja, em pé, de frente (forma de pedra-lava substituída)
   const f = op.f || 0, ap = op.bracos || 0, boca = op.boca ?? 0.35;
-  const V = "#3fa34d", VE = "#2b7a37", VC = "#9ad16b", BAR = "#e9d8a6", ESP = "#1f5f2a";
+  const V = "#f77f00", VE = "#c25e00", VC = "#ffc27a", BAR = "#fff1d6", ESP = "#8a3b00";
   const pele = (path, cor = V) => { g.fillStyle = cor; g.strokeStyle = TINTA; g.lineWidth = 7; g.fill(path); g.stroke(path); };
   // cauda grossa saindo por trás (lado direito)
   { const c = new Path2D(); c.moveTo(330, 700); c.quadraticCurveTo(470, 760, 500, 960); c.quadraticCurveTo(470, 900, 300, 790); c.closePath(); pele(c, VE); }
@@ -51,7 +51,7 @@ function magmo(g, op) {
   g.fillStyle = "#fffaf0"; g.lineWidth = 3; for (let i = 0; i < 9; i++) { const x = 186 + i * 17.5; g.beginPath(); g.moveTo(x, by + 4); g.lineTo(x + 8, by + 26); g.lineTo(x + 16, by + 4); g.fill(); g.stroke(); }
   for (let i = 0; i < 7; i++) { const x = 205 + i * 15.5, yb = by + bh * 1.45 - Math.abs(i - 3) * 6; g.beginPath(); g.moveTo(x, yb); g.lineTo(x + 7, yb - 20); g.lineTo(x + 14, yb); g.fill(); g.stroke(); }
   // pintas escuras de dinossauro
-  g.fillStyle = "rgba(31,95,42,.55)"; for (const [x, y, r] of [[110, 360, 14], [400, 360, 12], [140, 420, 9], [380, 450, 10], [200, 120, 9], [320, 120, 8], [120, 820, 12], [395, 820, 12]]) { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
+  g.fillStyle = "rgba(138,59,0,.5)"; for (const [x, y, r] of [[110, 360, 14], [400, 360, 12], [140, 420, 9], [380, 450, 10], [200, 120, 9], [320, 120, 8], [120, 820, 12], [395, 820, 12]]) { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
 }
 
 function preso(g, op) {
