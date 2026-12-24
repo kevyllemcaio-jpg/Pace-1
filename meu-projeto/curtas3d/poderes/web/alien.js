@@ -37,10 +37,10 @@ function magmo(g, op) {
     g.fillStyle = V; g.strokeStyle = TINTA; g.lineWidth = 7; g.beginPath(); g.arc(W[0], W[1], 46, 0, 7); g.fill(); g.stroke();
     g.fillStyle = BAR; g.lineWidth = 5; for (const k of [-1, 0, 1]) { const x = W[0] + k * 26; g.beginPath(); g.moveTo(x - 9, W[1] + 34); g.lineTo(x + s * 4, W[1] + 76); g.lineTo(x + 9, W[1] + 34); g.closePath(); g.fill(); g.stroke(); } }
   // pescoço e cabeça de dinossauro (de frente): focinho largo, mandíbula aberta, dentes, olhos amarelos
-  const pes = new Path2D(); pes.moveTo(186, 330); pes.lineTo(196, 250); pes.lineTo(316, 250); pes.lineTo(326, 330); pes.closePath(); pele(pes);
+  const pes = new Path2D(); pes.moveTo(176, 336); pes.quadraticCurveTo(256, 300, 336, 336); pes.lineTo(320, 260); pes.lineTo(192, 260); pes.closePath(); g.fillStyle = V; g.fill(pes);
   // espinhos no topo da cabeça e costas
   g.fillStyle = ESP; g.strokeStyle = TINTA; g.lineWidth = 5; for (const [x, y, h] of [[256, 70, 60], [206, 92, 46], [306, 92, 46], [166, 130, 34], [346, 130, 34]]) { g.beginPath(); g.moveTo(x - 20, y + 30); g.lineTo(x, y - h + 30); g.lineTo(x + 20, y + 30); g.closePath(); g.fill(); g.stroke(); }
-  const cab = new Path2D(); cab.moveTo(150, 200); cab.quadraticCurveTo(150, 90, 256, 86); cab.quadraticCurveTo(362, 90, 362, 200); cab.quadraticCurveTo(372, 250, 340, 262); cab.lineTo(172, 262); cab.quadraticCurveTo(140, 250, 150, 200); cab.closePath(); pele(cab);
+  const cab = new Path2D(); cab.moveTo(150, 200); cab.quadraticCurveTo(150, 90, 256, 86); cab.quadraticCurveTo(362, 90, 362, 200); cab.bezierCurveTo(366, 270, 320, 312, 256, 314); cab.bezierCurveTo(192, 312, 146, 270, 150, 200); cab.closePath(); pele(cab);
   // sobrancelha óssea + olhos amarelos de réptil
   g.fillStyle = VE; g.beginPath(); g.moveTo(160, 150); g.quadraticCurveTo(256, 120, 352, 150); g.lineTo(352, 165); g.quadraticCurveTo(256, 140, 160, 165); g.fill();
   for (const s of [-1, 1]) { const ox = 256 + s * 62; brilho(g, ox, 178, 40, "rgba(255,214,10,.6)"); g.fillStyle = "#ffd60a"; g.strokeStyle = TINTA; g.lineWidth = 4; g.beginPath(); g.ellipse(ox, 180, 24, 15, s * -0.25, 0, 7); g.fill(); g.stroke(); g.fillStyle = "#140c14"; g.beginPath(); g.ellipse(ox, 180, 5, 13, 0, 0, 7); g.fill(); }
