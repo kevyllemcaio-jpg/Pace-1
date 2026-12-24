@@ -28,86 +28,355 @@
   {
    "texto": "E se você, do nada, tivesse andando no quintal de casa, olhasse pro chão e visse um relógio piscando verde? Você pega, ele gruda no seu pulso, e uma voz diz: você ganhou o Mutatrix.",
    "cena": "acha",
-   "musica": "tenso",
-   "sfx": []
+   "musica": "leve",
+   "sfx": [
+    [
+     0,
+     "whoosh",
+     0.3
+    ],
+    [
+     "piscando",
+     "tingalto",
+     0.4
+    ],
+    [
+     "gruda",
+     "lowhit",
+     0.5
+    ],
+    [
+     "Mutatrix",
+     "ting",
+     0.45
+    ]
+   ]
   },
   {
    "texto": "Você aperta o botão, e o seu corpo explode em músculo e escama. Um dinossauro laranja de três metros. O Colossauro.",
    "cena": "gira",
    "musica": "leve",
-   "sfx": []
+   "sfx": [
+    [
+     "aperta",
+     "pop",
+     0.45
+    ],
+    [
+     "explode",
+     "crash",
+     0.55
+    ],
+    [
+     "explode",
+     "lowhit",
+     0.6
+    ],
+    [
+     "Colossauro",
+     "thud",
+     0.5
+    ]
+   ]
   },
   {
    "texto": "No dia seguinte, um ônibus perde o freio na ladeira da escola. Você entra na frente e para ele com as duas mãos.",
    "cena": "onibus",
    "musica": "leve",
-   "sfx": []
+   "sfx": [
+    [
+     "freio",
+     "whoosh",
+     0.5
+    ],
+    [
+     "frente",
+     "thud",
+     0.45
+    ],
+    [
+     "mãos",
+     "crash",
+     0.6
+    ],
+    [
+     "mãos",
+     "lowhit",
+     0.6
+    ]
+   ]
   },
   {
    "texto": "E ele cresce. Dez metros. Do tamanho de um prédio. A cidade inteira filma, e ninguém sabe que é você.",
    "cena": "cresce",
    "musica": "leve",
-   "sfx": []
+   "sfx": [
+    [
+     "cresce",
+     "lowhit",
+     0.5
+    ],
+    [
+     "Dez",
+     "thud",
+     0.55
+    ],
+    [
+     "prédio",
+     "trovao",
+     0.5
+    ],
+    [
+     "filma",
+     "pop",
+     0.35
+    ]
+   ]
   },
   {
    "texto": "Você gira de novo e vira uma sombra cheia de estrelas. O Vazio. Ele para a chuva no ar e apaga um carro com um olhar.",
-   "cena": "vazio",
+   "cena": "vazio_",
    "musica": "tenso",
-   "sfx": []
+   "sfx": [
+    [
+     "gira",
+     "whoosh",
+     0.45
+    ],
+    [
+     "Vazio",
+     "tingalto",
+     0.4
+    ],
+    [
+     "para",
+     "pausa",
+     0.4
+    ],
+    [
+     "apaga",
+     "despausa",
+     0.45
+    ]
+   ]
   },
   {
    "texto": "Mas o relógio não caiu do céu por acidente. Ele foi roubado. E o dono quer ele de volta.",
    "cena": "roubado",
    "musica": "tenso",
-   "sfx": []
+   "sfx": [
+    [
+     "roubado",
+     "lowhit",
+     0.5
+    ],
+    [
+     "dono",
+     "trovao",
+     0.45
+    ]
+   ]
   },
   {
    "texto": "Naquela noite, o céu rasga, e desce uma nave com um exército de robôs azuis.",
    "cena": "invasao",
    "musica": "tenso",
-   "sfx": []
+   "sfx": [
+    [
+     "rasga",
+     "trovao",
+     0.6
+    ],
+    [
+     "nave",
+     "whoosh",
+     0.45
+    ],
+    [
+     "robôs",
+     "crash",
+     0.45
+    ]
+   ]
   },
   {
    "texto": "No meio deles, o caçador. Armadura preta, e uma voz que faz o vidro tremer: me dá o relógio, humano.",
-   "cena": "cacador",
+   "cena": "cacador_",
    "musica": "tenso",
-   "sfx": []
+   "sfx": [
+    [
+     "caçador",
+     "lowhit",
+     0.6
+    ],
+    [
+     "tremer",
+     "trovao",
+     0.45
+    ],
+    [
+     "humano",
+     "thud",
+     0.5
+    ]
+   ]
   },
   {
    "texto": "Você responde: vem pegar. E o Mutatrix abre a Zona Zero. Tudo vira escuro, e ali dentro, você não pode perder.",
    "cena": "zona",
    "musica": "leve",
-   "sfx": []
+   "sfx": [
+    [
+     "pegar",
+     "pop",
+     0.4
+    ],
+    [
+     "Zona",
+     "lowhit",
+     0.6
+    ],
+    [
+     "Zona",
+     "tingalto",
+     0.4
+    ],
+    [
+     "perder",
+     "whoosh",
+     0.4
+    ]
+   ]
   },
   {
    "texto": "O Colossauro cresce até as nuvens e esmaga dez robôs com um pisão. O rabo varre uma fileira inteira.",
    "cena": "luta1",
    "musica": "leve",
-   "sfx": []
+   "sfx": [
+    [
+     "nuvens",
+     "trovao",
+     0.5
+    ],
+    [
+     "esmaga",
+     "crash",
+     0.65
+    ],
+    [
+     "esmaga",
+     "thud",
+     0.7
+    ],
+    [
+     "varre",
+     "whoosh",
+     0.5
+    ],
+    [
+     "varre",
+     "crash",
+     0.45
+    ]
+   ]
   },
   {
    "texto": "Você troca pro Vazio. Ele só olha, e metade do exército deixa de existir.",
    "cena": "luta2",
    "musica": "leve",
-   "sfx": []
+   "sfx": [
+    [
+     "troca",
+     "whoosh",
+     0.45
+    ],
+    [
+     "olha",
+     "tingalto",
+     0.45
+    ],
+    [
+     "existir",
+     "despausa",
+     0.5
+    ]
+   ]
   },
   {
    "texto": "O caçador avança. Você gira o relógio pra acabar com ele... e o mostrador fica vermelho. Sem energia.",
    "cena": "vermelho",
    "musica": "tenso",
-   "sfx": []
+   "sfx": [
+    [
+     "avança",
+     "thud",
+     0.45
+    ],
+    [
+     "gira",
+     "pop",
+     0.4
+    ],
+    [
+     "vermelho",
+     "lowhit",
+     0.6
+    ],
+    [
+     "energia",
+     "boing",
+     0.3
+    ]
+   ]
   },
   {
    "texto": "A Zona Zero quebra. Você volta a ser só um menino, de joelhos, com o caçador olhando de cima.",
    "cena": "joelhos",
    "musica": "tenso",
-   "sfx": []
+   "sfx": [
+    [
+     "quebra",
+     "crash",
+     0.55
+    ],
+    [
+     "menino",
+     "lowhit",
+     0.4
+    ],
+    [
+     "cima",
+     "thud",
+     0.4
+    ]
+   ]
   },
   {
    "texto": "Ele estende a mão. E aí o relógio pisca verde de novo, e mostra um alien que você nunca viu. Continua na parte dois.",
    "cena": "fim",
    "musica": "fim",
-   "sfx": []
+   "sfx": [
+    [
+     "estende",
+     "whoosh",
+     0.35
+    ],
+    [
+     "pisca",
+     "tingalto",
+     0.5
+    ],
+    [
+     "alien",
+     "lowhit",
+     0.5
+    ],
+    [
+     "parte",
+     "dingdong",
+     0.45
+    ]
+   ]
   }
  ]
 }

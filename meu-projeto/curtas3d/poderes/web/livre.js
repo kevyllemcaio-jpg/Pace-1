@@ -2,7 +2,7 @@
 // c = { f, a, b, t, p, W, pal(palavra), em(palavra, padrão), H, K } e devolve o estado do Motor.
 export * from "./fx.js";
 export { ELENCO, TYK, KAIRO, MAE, PAI, VO, PROF, PROFA, VILAO, CLONE, POVO, MED, DEUS } from "./elenco.js";
-export { LUGAR, CASA, PORTA, QUINTAL, ESCOLA, CAMPO, AUDITORIO, SHOPPING, LAB, PARQUE, QUADRA, FERRO, MIRANTE, MUNDO_ALVO, BAR, BAR_BOLAS, COZ, SALA, RUA2, BAN, PAT, BAN_PORTA, GEL, GEL_LUZ } from "./mundo.js";
+export { LUGAR, CASA, PORTA, QUINTAL, ESCOLA, CAMPO, AUDITORIO, SHOPPING, LAB, PARQUE, QUADRA, FERRO, MIRANTE, MUNDO_ALVO, BAR, BAR_BOLAS, COZ, SALA, RUA2, BAN, PAT, BAN_PORTA, GEL, GEL_LUZ, MQ, MR, MZ, MUT } from "./mundo.js";
 import { blink, viagem, sm, pr, lerp } from "./fx.js";
 let semente = 1;
 /** ator: o = personagem, opts do toon (expr, pose, mode...), ex = { y, scale, seed, roll, noBlob } */

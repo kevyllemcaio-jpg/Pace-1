@@ -6,10 +6,11 @@ import { facadeHD, roofHD, planksHD, ctex } from "../../kit/paint.js";
 import { construir as cidade } from "../../coracao/web/world.js";
 const box = (w, h, d, m, x, y, z, ry = 0) => { const g = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); g.position.set(x, y + h / 2, z); g.rotation.y = ry; g.castShadow = g.receiveShadow = true; return g; };
 const cor = (c) => lam("c" + c, () => ({ color: c }));
-export const CASA = [75, 0, 32], PORTA = [75, 0, 36.9], QUINTAL = [75, 0, 40], ESCOLA = [250, 0, 200], CAMPO = [40, 0, 80], AUDITORIO = [300, 0, 200], SHOPPING = [360, 0, 200], LAB = [440, 0, 200], PARQUE = [-60, 0, 60], QUADRA = [820, 0, 200], FERRO = [620, 0, 200], MIRANTE = [720, 0, 200], BAR = [920, 0, 200], COZ = [1020, 0, 200], SALA = [1120, 0, 200], RUA2 = [1240, 0, 200], BAN = [1340, 0, 200], PAT = [1460, 0, 200], GEL = [1580, 0, 200];
+export const CASA = [75, 0, 32], PORTA = [75, 0, 36.9], QUINTAL = [75, 0, 40], ESCOLA = [250, 0, 200], CAMPO = [40, 0, 80], AUDITORIO = [300, 0, 200], SHOPPING = [360, 0, 200], LAB = [440, 0, 200], PARQUE = [-60, 0, 60], QUADRA = [820, 0, 200], FERRO = [620, 0, 200], MIRANTE = [720, 0, 200], BAR = [920, 0, 200], COZ = [1020, 0, 200], SALA = [1120, 0, 200], RUA2 = [1240, 0, 200], BAN = [1340, 0, 200], PAT = [1460, 0, 200], GEL = [1580, 0, 200], MQ = [1700, 0, 200], MR = [1780, 0, 200], MZ = [1880, 0, 200];
 /** portas do banheiro (a real e a do lado espelhado): as cenas giram .rotation.y */
 export const BAN_PORTA = { v: [] };
 export const GEL_LUZ = { v: [] };
+export const MUT = { onibus: null };
 /** pontos de ancoragem das cenas declarativas (y = altura do chão do lugar) */
 export const LUGAR = { quintal: [75, 0, 40], porta: [75, 0, 37.2], rua: [0, 0, 2], praca: [40, 0, 22], campo: [40, 0, 84], escola: [250, 0, 202.4], palco: [300, 0.7, 197.6], plateia: [300, 0, 203], shopping: [360, 0, 199], quarto: [200, 0, 201], cozinha: [215, 0, 201], banheiro: [230, 0, 200], hospital: [0, 0, 300], ceu: [75, 16, 42], telhado: [75, 9.6, 34] };
 export const MUNDO_ALVO = { v: null };
@@ -318,6 +319,66 @@ export function construir(M) {
     const let_ = ctex("gelLetreiro", 1024, 256, (g) => { g.fillStyle = "#ff4d6d"; g.beginPath(); g.roundRect(8, 8, 1008, 240, 60); g.fill(); g.lineWidth = 14; g.strokeStyle = "#fff"; g.stroke(); g.fillStyle = "#fff"; g.font = "900 104px Inter, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("GELADEIRA DO AMOR", 512, 120); g.font = "100px sans-serif"; });
     const pl = new THREE.Mesh(new THREE.PlaneGeometry(6, 1.5), new THREE.MeshBasicMaterial({ map: let_, transparent: true })); pl.position.set(gx, 2.0, gz - 3.35); R.add(pl);
     for (const sx of [-1, 1]) { const co = ctex("gelCor", 256, 256, (g) => { g.fillStyle = "#ff4d6d"; g.beginPath(); g.moveTo(128, 220); g.bezierCurveTo(-40, 110, 40, -20, 128, 70); g.bezierCurveTo(216, -20, 296, 110, 128, 220); g.fill(); }); const h = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 1.0), new THREE.MeshBasicMaterial({ map: co, transparent: true })); h.position.set(gx + sx * 3.7, 2.1, gz - 3.34); R.add(h); }
+  }
+
+  // ===== Mutatrix: QUINTAL (MQ), AVENIDA DA ESCOLA (MR) e ZONA ZERO (MZ) — cenários só deste vídeo =====
+  { const [qx, , qz] = MQ;
+    const grama = ctex("mqGrama", 512, 512, (g, r) => { g.fillStyle = "#3a8f4f"; g.fillRect(0, 0, 512, 512); for (let i = 0; i < 2600; i++) { g.strokeStyle = r() < 0.5 ? "#4fb067" : "#2d6a3f"; g.lineWidth = 2; const x = r() * 512, y = r() * 512; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (r() - 0.5) * 6, y - 8 - r() * 8); g.stroke(); } });
+    grama.wrapS = grama.wrapT = THREE.RepeatWrapping; grama.repeat.set(6, 6);
+    const ch = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshLambertMaterial({ map: grama })); ch.rotation.x = -Math.PI / 2; ch.position.set(qx, 0.01, qz); ch.receiveShadow = true; R.add(ch);
+    // fundo da casa: parede de tijolo, janela acesa, porta da cozinha
+    const tij = ctex("mqTijolo", 512, 512, (g) => { g.fillStyle = "#b5523b"; g.fillRect(0, 0, 512, 512); g.strokeStyle = "#7a3324"; g.lineWidth = 4; for (let y = 0; y < 512; y += 32) { g.beginPath(); g.moveTo(0, y); g.lineTo(512, y); g.stroke(); for (let x = (y / 32) % 2 ? 0 : 32; x < 512; x += 64) { g.beginPath(); g.moveTo(x, y); g.lineTo(x, y + 32); g.stroke(); } } });
+    tij.wrapS = tij.wrapT = THREE.RepeatWrapping; tij.repeat.set(4, 2);
+    R.add(box(16, 5, 0.4, new THREE.MeshLambertMaterial({ map: tij }), qx - 1, 0, qz - 6));
+    R.add(box(2.2, 1.6, 0.1, new THREE.MeshBasicMaterial({ color: "#ffd77a" }), qx - 4, 1.6, qz - 5.78)); R.add(box(2.4, 0.12, 0.2, cor("#f1faee"), qx - 4, 1.5, qz - 5.72)); R.add(box(0.1, 1.6, 0.12, cor("#f1faee"), qx - 4, 1.6, qz - 5.7));
+    R.add(box(1.2, 2.3, 0.1, cor("#6b3e26"), qx + 2.5, 0, qz - 5.78)); R.add(box(1.6, 0.15, 1.0, cor("#9a8c98"), qx + 2.5, 0, qz - 5.3));
+    R.add(box(17, 0.3, 1.2, cor("#5e2a1f"), qx - 1, 5, qz - 6.2));
+    // cerca de madeira nos lados
+    for (let k = 0; k < 2; k++) for (let i = 0; i < 26; i++) { const sx = k ? 1 : -1; R.add(box(0.1, 1.6, 0.5, cor(i % 2 ? "#b5651d" : "#a0522d"), qx + sx * 9, 0, qz - 5.8 + i * 0.55)); }
+    for (const sx of [-1, 1]) for (const y of [0.4, 1.2]) R.add(box(0.06, 0.12, 14.5, cor("#7f4320"), qx + sx * 8.92, y, qz + 1.4));
+    // árvore, varal, bola e mangueira
+    R.add(box(0.5, 3.4, 0.5, cor("#6b4226"), qx + 5.5, 0, qz - 3)); for (const [dx, dy, dz, r] of [[0, 4.2, 0, 1.9], [-1.2, 3.6, 0.4, 1.3], [1.1, 3.7, -0.3, 1.3]]) { const cp = new THREE.Mesh(new THREE.SphereGeometry(r, 14, 12), new THREE.MeshToonMaterial ? new THREE.MeshLambertMaterial({ color: "#2f7d32", emissive: "#14401a" }) : cor("#2f7d32")); cp.position.set(qx + 5.5 + dx, dy, qz - 3 + dz); cp.castShadow = true; R.add(cp); }
+    for (const dx of [-6.5, -1.5]) R.add(box(0.1, 2.2, 0.1, cor("#adb5bd"), qx + dx, 0, qz - 2.5)); R.add(box(5, 0.03, 0.03, cor("#e9ecef"), qx - 4, 2.1, qz - 2.5));
+    for (const [dx, c] of [[-5.6, "#ef476f"], [-4.3, "#118ab2"], [-3, "#ffd166"]]) R.add(box(0.8, 0.9, 0.03, cor(c), qx + dx, 1.2, qz - 2.5));
+    const bola = new THREE.Mesh(new THREE.SphereGeometry(0.22, 16, 12), cor("#f8f9fa")); bola.position.set(qx - 2.6, 0.22, qz + 1.8); bola.castShadow = true; R.add(bola);
+    for (const [dx, dz, r] of [[-7, 3, 0.5], [6.8, 4.2, 0.7], [-7.5, -1, 0.6]]) { const ar = new THREE.Mesh(new THREE.SphereGeometry(r, 12, 10), cor("#40916c")); ar.position.set(qx + dx, r * 0.6, qz + dz); ar.scale.y = 0.75; R.add(ar); }
+  }
+  { const [rx, , rz] = MR; // avenida reta ao longo de z, prédios dos dois lados, escola amarela no alto da ladeira
+    const asf = ctex("mrAsf", 512, 512, (g, r) => { g.fillStyle = "#3d4148"; g.fillRect(0, 0, 512, 512); for (let i = 0; i < 1500; i++) { g.fillStyle = r() < 0.5 ? "rgba(255,255,255,.05)" : "rgba(0,0,0,.08)"; g.fillRect(r() * 512, r() * 512, 3, 3); } });
+    asf.wrapS = asf.wrapT = THREE.RepeatWrapping; asf.repeat.set(2, 16);
+    const rua = new THREE.Mesh(new THREE.PlaneGeometry(14, 140), new THREE.MeshLambertMaterial({ map: asf })); rua.rotation.x = -Math.PI / 2; rua.position.set(rx, 0.01, rz); rua.receiveShadow = true; R.add(rua);
+    for (let z = -68; z < 70; z += 5) R.add(box(0.25, 0.01, 2.6, cor("#ffd60a"), rx, 0.015, rz + z));
+    for (const sx of [-1, 1]) { R.add(box(4, 0.2, 140, cor("#adb5bd"), rx + sx * 9, 0, rz)); R.add(box(0.3, 0.25, 140, cor("#6c757d"), rx + sx * 7.1, 0, rz)); }
+    const pal = [["#5a189a", "#ffd166"], ["#3c096c", "#ffb703"], ["#240046", "#ffd166"], ["#7b2cbf", "#fca311"], ["#10002b", "#ffe8a3"]];
+    for (const sx of [-1, 1]) for (let i = 0; i < 12; i++) { const h = 9 + ((i * 7 + (sx > 0 ? 3 : 0)) % 5) * 5, z = rz - 60 + i * 10.5, [w, c] = pal[(i + (sx > 0 ? 2 : 0)) % 5];
+      const m = lam("mrPred" + sx + i, () => ({ map: facadeHD("mrPred" + sx + i, 10, h, { wall: w, shutter: c }) })), tp = cor("#2b2d42");
+      const pr2 = new THREE.Mesh(new THREE.BoxGeometry(9, h, 10), [m, m, tp, tp, m, m]); pr2.position.set(rx + sx * 15.5, h / 2, z); pr2.castShadow = pr2.receiveShadow = true; R.add(pr2); }
+    // postes com luz
+    for (let z = -60; z <= 60; z += 15) for (const sx of [-1, 1]) { R.add(box(0.18, 5.5, 0.18, cor("#495057"), rx + sx * 7.6, 0, rz + z)); R.add(box(1.4, 0.14, 0.18, cor("#495057"), rx + sx * 7.0, 5.4, rz + z)); R.add(box(0.5, 0.18, 0.4, new THREE.MeshBasicMaterial({ color: "#ffe8a3" }), rx + sx * 6.4, 5.3, rz + z)); }
+    // escola no fim da avenida (z negativo)
+    const esc = lam("mrEscola", () => ({ map: facadeHD("mrEscola", 24, 10, { wall: "#ffb703", shutter: "#219ebc", door: true }) }));
+    const e = new THREE.Mesh(new THREE.BoxGeometry(24, 10, 8), [cor("#fb8500"), cor("#fb8500"), cor("#8d8a96"), cor("#8d8a96"), esc, esc]); e.position.set(rx, 5, rz - 74); R.add(e);
+    const pl = ctex("mrPlaca", 1024, 256, (g) => { g.fillStyle = "#fb8500"; g.fillRect(0, 0, 1024, 256); g.fillStyle = "#fff"; g.font = "900 150px Inter, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("ESCOLA", 512, 135); });
+    const pm = new THREE.Mesh(new THREE.PlaneGeometry(10, 2.5), new THREE.MeshBasicMaterial({ map: pl })); pm.position.set(rx, 11.3, rz - 69.9); R.add(pm);
+    // carros estacionados
+    for (const [z, c] of [[-30, "#e63946"], [-8, "#4361ee"], [14, "#2a9d8f"], [38, "#f4a261"]]) { R.add(box(1.9, 0.9, 4.2, cor(c), rx - 5.6, 0.25, rz + z)); R.add(box(1.7, 0.7, 2.2, cor("#a8dadc"), rx - 5.6, 1.15, rz + z - 0.2)); for (const dz of [-1.4, 1.4]) for (const dx of [-0.95, 0.95]) { const rd = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.38, 0.25, 16), cor("#111")); rd.rotation.z = Math.PI / 2; rd.position.set(rx - 5.6 + dx, 0.38, rz + z + dz); R.add(rd); } }
+    // ônibus escolar (move na cena)
+    const bus = new THREE.Group(); const am = cor("#ffc300");
+    bus.add(box(2.6, 2.6, 9, am, 0, 0.45, 0)); bus.add(box(2.62, 0.25, 9.02, cor("#111"), 0, 1.3, 0));
+    bus.add(box(2.3, 0.9, 0.06, cor("#bde0fe"), 0, 1.75, 4.52)); for (let i = 0; i < 6; i++) for (const sx of [-1, 1]) bus.add(box(0.06, 0.8, 1.0, cor("#bde0fe"), sx * 1.31, 1.8, -3.6 + i * 1.35));
+    for (const dx of [-0.95, 0.95]) bus.add(box(0.4, 0.3, 0.06, new THREE.MeshBasicMaterial({ color: "#fff3b0" }), dx, 1.0, 4.53));
+    const bp = ctex("mrBusTxt", 512, 128, (g) => { g.fillStyle = "#ffc300"; g.fillRect(0, 0, 512, 128); g.fillStyle = "#111"; g.font = "900 84px Inter, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("ESCOLAR", 256, 68); });
+    for (const sx of [-1, 1]) { const t = new THREE.Mesh(new THREE.PlaneGeometry(4, 1), new THREE.MeshBasicMaterial({ map: bp })); t.position.set(sx * 1.32, 1.05, 0); t.rotation.y = sx * Math.PI / 2; bus.add(t); }
+    for (const dz of [-3, 3]) for (const dx of [-1.25, 1.25]) { const rd = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.35, 18), cor("#111")); rd.rotation.z = Math.PI / 2; rd.position.set(dx, 0.55, dz); bus.add(rd); }
+    bus.traverse((o) => { if (o.isMesh) o.castShadow = true; }); bus.position.set(rx + 2.5, 0, rz - 30); R.add(bus); MUT.onibus = bus;
+  }
+  { const [zx, , zz] = MZ; // Zona Zero: chão preto com grade verde, cúpula de linhas verdes
+    const gr = ctex("mzGrade", 512, 512, (g) => { g.fillStyle = "#04060a"; g.fillRect(0, 0, 512, 512); g.strokeStyle = "#39ff6a"; g.lineWidth = 6; g.strokeRect(0, 0, 512, 512); g.globalAlpha = 0.35; g.lineWidth = 2; g.strokeRect(128, 128, 256, 256); });
+    gr.wrapS = gr.wrapT = THREE.RepeatWrapping; gr.repeat.set(30, 30);
+    const ch = new THREE.Mesh(new THREE.PlaneGeometry(120, 120), new THREE.MeshBasicMaterial({ map: gr })); ch.rotation.x = -Math.PI / 2; ch.position.set(zx, 0.01, zz); R.add(ch);
+    const dom = new THREE.Mesh(new THREE.SphereGeometry(55, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshBasicMaterial({ color: "#39ff6a", wireframe: true, transparent: true, opacity: 0.35 })); dom.position.set(zx, 0, zz); R.add(dom);
+    const ceu = new THREE.Mesh(new THREE.SphereGeometry(58, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshBasicMaterial({ color: "#020308", side: THREE.BackSide })); ceu.position.set(zx, 0, zz); R.add(ceu);
+    for (let i = 0; i < 70; i++) { const a = i * 2.39, rr = 8 + (i * 37 % 40), cb = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.5, 0.5), new THREE.MeshBasicMaterial({ color: i % 3 ? "#39ff6a" : "#b9fbc0" })); cb.position.set(zx + Math.cos(a) * rr, 3 + (i * 13 % 25), zz + Math.sin(a) * rr); cb.rotation.set(i, i * 2, 0); R.add(cb); }
   }
   return { ...W, montanha };
 }
