@@ -9,7 +9,7 @@
   "l2": "MENTIU PRA MIM"
  },
  "legenda_chave": [
-  "relógio",
+  "Mutatrix",
   "Magmo",
   "prédio",
   "animal",
@@ -26,7 +26,7 @@
  ],
  "linhas": [
   {
-   "texto": "E se você, do nada, tivesse andando no quintal de casa, olhasse pro chão e visse um relógio piscando verde? Você pega, ele gruda no seu pulso, e uma voz diz: você ganhou o Relógio Zero.",
+   "texto": "E se você, do nada, tivesse andando no quintal de casa, olhasse pro chão e visse um relógio piscando verde? Você pega, ele gruda no seu pulso, e uma voz diz: você ganhou o Mutatrix.",
    "cena": "acha",
    "musica": "tenso",
    "sfx": []
@@ -68,7 +68,7 @@
    "sfx": []
   },
   {
-   "texto": "O relógio abre a Zona Zero. Tudo vira escuro, e ali dentro, você não pode perder.",
+   "texto": "O Mutatrix abre a Zona Zero. Tudo vira escuro, e ali dentro, você não pode perder.",
    "cena": "zona",
    "musica": "leve",
    "sfx": []
