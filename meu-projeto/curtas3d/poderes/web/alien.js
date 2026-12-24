@@ -92,7 +92,7 @@ function preso(g, op) {
   g.fillStyle = "#0b0610"; g.beginPath(); g.moveTo(190, 255); g.quadraticCurveTo(256, 300 + ab * 40, 322, 255); g.quadraticCurveTo(256, 275, 190, 255); g.fill();
   g.fillStyle = "#f3e8ff"; for (let i = 0; i < 12; i++) { const x = 198 + i * 10.5, y = 258 + Math.sin((i / 11) * Math.PI) * 14; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 5, y + 12 + ab * 10); g.lineTo(x + 10, y + 1); g.fill(); }
   // marcas do relógio no peito (símbolo)
-  simbolo(g, 256, 420, 34, "#c77dff");
+  { const cx = 256, cy = 430, r = 30; g.fillStyle = "#0b0b0d"; g.beginPath(); g.arc(cx, cy, r + 11, 0, 7); g.fill(); g.strokeStyle = "#f8f9fa"; g.lineWidth = 5; g.stroke(); const gr = g.createRadialGradient(cx, cy, 2, cx, cy, r); gr.addColorStop(0, "#39ff6a"); gr.addColorStop(1, "#0f9d3a"); g.fillStyle = gr; g.beginPath(); g.arc(cx, cy, r, 0, 7); g.fill(); g.fillStyle = "#050506"; g.beginPath(); g.moveTo(cx, cy - r * 0.9); g.lineTo(cx + r * 0.55, cy); g.lineTo(cx, cy + r * 0.9); g.lineTo(cx - r * 0.55, cy); g.closePath(); g.fill(); }
 }
 
 // símbolo rúnico do relógio (original: triângulo invertido cortado + olho)
