@@ -77,47 +77,56 @@ function magmo(g, op) {
 }
 
 function preso(g, op) {
-  // O PRESO: todo preto, magro e alto; cabeça arredondada emendando no pescoço, dentes dentro da boca,
-  // dedos com garra na ponta, quadril unindo cintura e pernas, cauda fina com escamas saindo colada no quadril
-  const f = op.f || 0, ab = op.boca ?? 0.5, P0 = "#0a0a0c", P1 = "#16161b", P2 = "#24242c";
-  const pele = (path, cor = P0) => { g.fillStyle = cor; g.strokeStyle = "#000"; g.lineWidth = 6; g.fill(path); g.stroke(path); };
-  // cauda (atrás, recortada para sair de trás do quadril)
-  { g.save(); g.beginPath(); g.moveTo(300, 650); g.lineTo(360, 700); g.lineTo(512, 640); g.lineTo(512, 1024); g.lineTo(300, 1024); g.closePath(); g.clip();
-    const P = (t) => [285 + 175 * Math.sin(t * 1.6), 650 + 330 * t], W = (t) => 30 * (1 - t) ** 1.1 + 4, N = 24, e = [], d = [];
-    for (let i = 0; i <= N; i++) { const t = i / N, [x, y] = P(t), [x2, y2] = P(Math.min(1, t + 0.01)), l = Math.hypot(x2 - x, y2 - y) || 1, nx = -(y2 - y) / l, ny = (x2 - x) / l; e.push([x + nx * W(t), y + ny * W(t)]); d.push([x - nx * W(t), y - ny * W(t)]); }
-    const c = new Path2D(); c.moveTo(...e[0]); e.forEach((p) => c.lineTo(...p)); d.reverse().forEach((p) => c.lineTo(...p)); c.closePath(); pele(c, P1);
-    g.save(); g.clip(c); g.strokeStyle = P2; g.lineWidth = 3; for (let i = 1; i < 22; i++) { const t = i / 23, [x, y] = P(t), w = W(t); for (let j = -1; j <= 1; j++) { g.beginPath(); g.arc(x + j * w * 0.6 + (i % 2) * w * 0.3, y, w * 0.32, 0.15, Math.PI - 0.15); g.stroke(); } } g.restore();
-    g.fillStyle = P0; g.strokeStyle = "#000"; g.lineWidth = 3; const [tx, ty] = P(1); g.beginPath(); g.moveTo(tx - 12, ty - 6); g.lineTo(tx + 4, ty + 34); g.lineTo(tx + 14, ty - 4); g.closePath(); g.fill(); g.stroke();
-    g.restore(); }
-  // pernas finas
-  for (const s of [-1, 1]) { cap(g, [[256 + s * 44, 640], [256 + s * 64, 820], [256 + s * 58, 975]], 40, P0, 6);
-    g.fillStyle = P0; g.strokeStyle = "#000"; g.lineWidth = 5; g.beginPath(); g.ellipse(256 + s * 64, 985, 46, 17, 0, 0, 7); g.fill(); g.stroke();
-    for (const k of [-1, 0, 1]) { const x = 256 + s * 64 + k * 26; g.fillStyle = "#e9e9f2"; g.lineWidth = 3; g.beginPath(); g.moveTo(x - 6, 996); g.quadraticCurveTo(x - 2, 1012, x + 2, 1016); g.quadraticCurveTo(x + 6, 1006, x + 6, 996); g.closePath(); g.fill(); g.stroke(); } }
-  // tronco esguio
-  const t = new Path2D(); t.moveTo(164, 300); t.quadraticCurveTo(256, 262, 348, 300); t.quadraticCurveTo(336, 440, 318, 560); t.lineTo(312, 650); t.lineTo(200, 650); t.lineTo(194, 560); t.quadraticCurveTo(176, 440, 164, 300); t.closePath(); pele(t);
-  // quadril unindo cintura e coxas
-  { const h = new Path2D(); h.moveTo(198, 610); h.lineTo(314, 610); h.quadraticCurveTo(326, 640, 312, 690); h.quadraticCurveTo(286, 700, 270, 692); h.quadraticCurveTo(256, 680, 242, 692); h.quadraticCurveTo(226, 700, 200, 690); h.quadraticCurveTo(186, 640, 198, 610); h.closePath(); g.fillStyle = P0; g.fill(h);
-    g.strokeStyle = "#000"; g.lineWidth = 6; g.beginPath(); g.moveTo(314, 560); g.lineTo(314, 615); g.quadraticCurveTo(326, 640, 312, 690); g.moveTo(198, 560); g.lineTo(198, 615); g.quadraticCurveTo(186, 640, 200, 690); g.moveTo(288, 698); g.quadraticCurveTo(256, 676, 224, 698); g.stroke(); }
-  // costelas sutis
-  g.strokeStyle = P2; g.lineWidth = 4; for (let i = 0; i < 4; i++) { const y = 360 + i * 34; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(256 + s * 14, y); g.quadraticCurveTo(256 + s * 60, y - 10, 256 + s * 74, y + 14); g.stroke(); } }
-  // braços longos com mãos de 5 dedos e garra na ponta de cada dedo
-  for (const s of [-1, 1]) { const a = (op.alcanca ? 1.5 : 0.22) + Math.sin(f * 0.05 + s) * 0.04, S = [256 + s * 84, 310], E = [S[0] + s * (36 + Math.sin(a) * 110), S[1] + Math.cos(a) * 190], W = [E[0] + s * Math.sin(a) * 140, E[1] + Math.cos(a) * 160];
-    cap(g, [S, E, W], 26, P0, 6);
-    for (let k = 0; k < 5; k++) { const da = (k - 2) * 0.2 + a, L = 46, F = [W[0] + s * Math.sin(da) * L, W[1] + Math.cos(da) * L]; cap(g, [W, F], 9, P0, 3.5); const ux = s * Math.sin(da), uy = Math.cos(da); g.fillStyle = "#e9e9f2"; g.strokeStyle = "#000"; g.lineWidth = 2.5; g.beginPath(); g.moveTo(F[0] - uy * 5, F[1] + ux * 5); g.quadraticCurveTo(F[0] + ux * 14, F[1] + uy * 14, F[0] + ux * 20 + uy * 3, F[1] + uy * 20 - ux * 3); g.lineTo(F[0] + uy * 5, F[1] - ux * 5); g.closePath(); g.fill(); g.stroke(); }
-    g.fillStyle = P0; g.strokeStyle = "#000"; g.lineWidth = 5; g.beginPath(); g.arc(W[0], W[1], 17, 0, 7); g.fill(); g.stroke(); }
-  // pescoço + cabeça arredondada emendando no queixo
-  { const n = new Path2D(); n.moveTo(214, 312); n.quadraticCurveTo(256, 290, 298, 312); n.lineTo(290, 250); n.lineTo(222, 250); n.closePath(); g.fillStyle = P0; g.fill(n); }
-  const cab = new Path2D(); cab.moveTo(164, 190); cab.bezierCurveTo(160, 90, 220, 66, 256, 66); cab.bezierCurveTo(292, 66, 352, 90, 348, 190); cab.bezierCurveTo(346, 262, 304, 300, 256, 302); cab.bezierCurveTo(208, 300, 166, 262, 164, 190); cab.closePath(); pele(cab);
+  // (g é reatribuído temporariamente para desenhar na camada)
+  // O PRESO: todo preto, levemente musculoso, sem cauda e sem garras. Contorno com brilho frio pra separar as formas,
+  // marcas de músculo em cinza-azulado, estrelas brilhando pelo corpo e o símbolo do relógio pequeno e pixelado no peito.
+  const f = op.f || 0, ab = op.boca ?? 0.5, P0 = "#07070a", MARCA = "#2c3350", BORDA = "#5b6a9e";
+  // as partes são pintadas numa camada separada (silhueta); marcas e estrelas só aparecem dentro dela
+  const L = document.createElement("canvas"); L.width = 512; L.height = 1024; const lg = L.getContext("2d");
+  const parte = (path) => { lg.fillStyle = P0; lg.fill(path); };
+  const tubo = (pts, w) => { const p = new Path2D(); for (let i = 0; i < pts.length - 1; i++) { const [x1, y1] = pts[i], [x2, y2] = pts[i + 1], l = Math.hypot(x2 - x1, y2 - y1), nx = -(y2 - y1) / l * w / 2, ny = (x2 - x1) / l * w / 2; p.moveTo(x1 + nx, y1 + ny); p.lineTo(x2 + nx, y2 + ny); p.lineTo(x2 - nx, y2 - ny); p.lineTo(x1 - nx, y1 - ny); p.closePath(); p.moveTo(x2 + w / 2, y2); p.arc(x2, y2, w / 2, 0, 7); } p.moveTo(pts[0][0] + w / 2, pts[0][1]); p.arc(pts[0][0], pts[0][1], w / 2, 0, 7); return p; };
+  // pernas um pouco mais grossas (coxa e panturrilha)
+  for (const s of [-1, 1]) { parte(tubo([[256 + s * 46, 640], [256 + s * 64, 815]], 62)); parte(tubo([[256 + s * 64, 815], [256 + s * 60, 970]], 46)); const pe = new Path2D(); pe.ellipse(256 + s * 66, 985, 44, 16, 0, 0, 7); parte(pe); }
+  // tronco em V levemente musculoso
+  const t = new Path2D(); t.moveTo(150, 305); t.quadraticCurveTo(256, 262, 362, 305); t.quadraticCurveTo(350, 430, 322, 540); t.lineTo(314, 650); t.lineTo(198, 650); t.lineTo(190, 540); t.quadraticCurveTo(162, 430, 150, 305); t.closePath(); parte(t);
+  const h = new Path2D(); h.moveTo(196, 600); h.lineTo(316, 600); h.quadraticCurveTo(330, 650, 314, 700); h.quadraticCurveTo(256, 690, 198, 700); h.quadraticCurveTo(182, 650, 196, 600); h.closePath(); parte(h);
+  // braços com ombro, bíceps e antebraço; mãos de 5 dedos normais (sem garras)
+  const maos = [];
+  for (const s of [-1, 1]) { const a = (op.alcanca ? 1.5 : 0.24) + Math.sin(f * 0.05 + s) * 0.04, S = [256 + s * 98, 318], E = [S[0] + s * (30 + Math.sin(a) * 100), S[1] + Math.cos(a) * 180], W = [E[0] + s * Math.sin(a) * 120, E[1] + Math.cos(a) * 150];
+    const om = new Path2D(); om.arc(S[0], S[1] + 4, 40, 0, 7); parte(om); parte(tubo([S, E], 50)); parte(tubo([E, W], 38));
+    const m = new Path2D(); m.ellipse(W[0], W[1] + 12, 20, 24, 0, 0, 7); parte(m);
+    for (let k = 0; k < 5; k++) { const da = (k - 2) * 0.17 + a, L = k === 0 || k === 4 ? 30 : 40, b0 = [W[0] + s * Math.sin(da) * 16, W[1] + 12 + Math.cos(da) * 16]; parte(tubo([b0, [b0[0] + s * Math.sin(da) * L, b0[1] + Math.cos(da) * L]], 11)); }
+    maos.push({ S, E, W, s }); }
+  // cabeça arredondada emendando no pescoço
+  { const n = new Path2D(); n.moveTo(214, 318); n.quadraticCurveTo(256, 296, 298, 318); n.lineTo(290, 250); n.lineTo(222, 250); n.closePath(); parte(n); }
+  const cab = new Path2D(); cab.moveTo(164, 190); cab.bezierCurveTo(160, 90, 220, 66, 256, 66); cab.bezierCurveTo(292, 66, 352, 90, 348, 190); cab.bezierCurveTo(346, 262, 304, 300, 256, 302); cab.bezierCurveTo(208, 300, 166, 262, 164, 190); cab.closePath(); parte(cab);
+  // marcas de músculo e estrelas desenhadas só sobre a silhueta (source-atop)
+  const G = g; g = lg; g.save(); g.globalCompositeOperation = "source-atop"; g.strokeStyle = MARCA; g.lineWidth = 4; g.lineCap = "round";
+  g.beginPath(); g.moveTo(256, 330); g.lineTo(256, 640); for (const s of [-1, 1]) { g.moveTo(256, 420); g.quadraticCurveTo(256 + s * 70, 425, 256 + s * 82, 345); } g.stroke();
+  for (let r = 0; r < 3; r++) for (const s of [-1, 1]) { g.beginPath(); g.roundRect(256 + (s < 0 ? -50 : 6), 446 + r * 54, 44, 44, 12); g.stroke(); }
+  for (const s of [-1, 1]) { g.beginPath(); g.moveTo(256 + s * 30, 600); g.quadraticCurveTo(256 + s * 52, 650, 256 + s * 60, 700); g.stroke(); g.beginPath(); g.arc(256 + s * 62, 812, 13, 0.4, 2.7); g.stroke(); g.beginPath(); g.moveTo(256 + s * 50, 700); g.quadraticCurveTo(256 + s * 80, 745, 256 + s * 68, 790); g.stroke(); }
+  for (const { S, E, W, s } of maos) { g.beginPath(); g.arc(S[0], S[1] + 6, 26, Math.PI * 1.05, Math.PI * 1.95); g.stroke(); g.beginPath(); g.moveTo(S[0] + s * 4, S[1] + 42); g.quadraticCurveTo((S[0] + E[0]) / 2 + s * 20, (S[1] + E[1]) / 2, E[0] + s * 4, E[1] - 8); g.stroke(); g.beginPath(); g.moveTo(E[0] - s * 4, E[1] + 12); g.quadraticCurveTo((E[0] + W[0]) / 2 - s * 10, (E[1] + W[1]) / 2, W[0] - s * 2, W[1] - 12); g.stroke(); }
+  const R = (i) => { const x = Math.sin(i * 127.1) * 43758.5453; return x - Math.floor(x); };
+  for (let i = 0; i < 90; i++) { const x = 110 + R(i) * 300, y = 80 + R(i + 99) * 920, k = 0.5 + 0.5 * Math.sin(f * 0.12 + i * 1.7), r = (i % 7 === 0 ? 5 : i % 3 === 0 ? 3 : 1.8) * (0.7 + 0.5 * k);
+    brilho(g, x, y, r * 4, `rgba(200,215,255,${0.35 * k})`); g.fillStyle = `rgba(255,255,255,${0.6 + 0.4 * k})`;
+    if (r > 3) { g.beginPath(); for (let j = 0; j < 8; j++) { const aa = (j * Math.PI) / 4, rr = j % 2 ? r * 0.35 : r * 1.6; g.lineTo(x + Math.cos(aa) * rr, y + Math.sin(aa) * rr); } g.closePath(); g.fill(); } else { g.beginPath(); g.arc(x, y, r * 0.6, 0, 7); g.fill(); } }
+  g.restore(); g = G;
+  // silhueta com contorno azulado fino + brilho frio por fora (separa as formas do fundo)
+  g.save(); g.shadowColor = "rgba(120,140,230,.9)"; g.shadowBlur = 16; g.drawImage(L, 0, 0); g.shadowBlur = 3; g.shadowColor = BORDA; g.drawImage(L, 0, 0); g.restore(); g.drawImage(L, 0, 0);
   // olhos brilhando
   for (const s of [-1, 1]) { brilho(g, 256 + s * 42, 175, 56, "rgba(230,230,255,.55)"); g.fillStyle = "#f4f4ff"; g.beginPath(); g.ellipse(256 + s * 42, 175, 29, 17, s * -0.35, 0, 7); g.fill(); g.fillStyle = "#000"; g.beginPath(); g.ellipse(256 + s * 42, 176, 5, 13, 0, 0, 7); g.fill(); }
-  // boca com os dentes dentro (recortados pelo formato da boca)
+  // boca com os dentes dentro
   const by = 236, bh = 14 + ab * 30, bo = new Path2D(); bo.moveTo(192, by); bo.quadraticCurveTo(256, by + bh * 2, 320, by); bo.quadraticCurveTo(256, by + 10, 192, by); bo.closePath();
   g.fillStyle = "#000"; g.fill(bo); g.save(); g.clip(bo); g.fillStyle = "#f4f4ff"; g.strokeStyle = "#000"; g.lineWidth = 2;
   for (let i = 0; i < 11; i++) { const x = 196 + i * 11.6; g.beginPath(); g.moveTo(x - 1, by - 4); g.lineTo(x + 5, by + 16); g.lineTo(x + 11, by - 4); g.fill(); g.stroke(); }
   for (let i = 0; i < 9; i++) { const x = 205 + i * 11.6, yb = by + bh * 0.95 - Math.abs(i - 4) * 3; g.beginPath(); g.moveTo(x - 1, yb + 6); g.lineTo(x + 5, yb - 14); g.lineTo(x + 11, yb + 6); g.fill(); g.stroke(); }
-  g.restore(); g.strokeStyle = "#000"; g.lineWidth = 5; g.stroke(bo);
-  // losango do relógio no peito
-  { const cx = 256, cy = 430, r = 30; g.fillStyle = "#0b0b0d"; g.beginPath(); g.arc(cx, cy, r + 11, 0, 7); g.fill(); g.strokeStyle = "#f8f9fa"; g.lineWidth = 5; g.stroke(); const gr = g.createRadialGradient(cx, cy, 2, cx, cy, r); gr.addColorStop(0, "#39ff6a"); gr.addColorStop(1, "#0f9d3a"); g.fillStyle = gr; g.beginPath(); g.arc(cx, cy, r, 0, 7); g.fill(); g.fillStyle = "#050506"; g.beginPath(); g.moveTo(cx, cy - r * 0.9); g.lineTo(cx + r * 0.55, cy); g.lineTo(cx, cy + r * 0.9); g.lineTo(cx - r * 0.55, cy); g.closePath(); g.fill(); }
+  g.restore(); g.strokeStyle = BORDA; g.lineWidth = 2.5; g.stroke(bo);
+  // símbolo do relógio pequeno e PIXELADO no peito (grade 9×9)
+  { const px = 3.2, cx = 256, cy = 385, N = 9, c0 = (N - 1) / 2;
+    for (let yy = 0; yy < N; yy++) for (let xx = 0; xx < N; xx++) { const dx = xx - c0, dy = yy - c0, d = Math.hypot(dx, dy); let cor = null;
+      if (d <= 4.4 && d > 3.5) cor = "#f8f9fa"; else if (d <= 3.5) cor = Math.abs(dx) / 1.9 + Math.abs(dy) / 3.4 <= 1 ? "#050506" : (d < 2.2 ? "#39ff6a" : "#14b34a");
+      if (cor) { g.fillStyle = cor; g.fillRect(Math.round(cx + dx * px - px / 2), Math.round(cy + dy * px - px / 2), Math.ceil(px), Math.ceil(px)); } }
+    brilho(g, cx, cy, 26, "rgba(57,255,106,.35)"); }
 }
 
 // símbolo rúnico do relógio (original: triângulo invertido cortado + olho)
