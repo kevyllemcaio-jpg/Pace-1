@@ -1,28 +1,28 @@
 {
- "titulo": "e se você achasse um relógio piscando verde no quintal... e ele te transformasse em ALIEN? ⌚",
+ "titulo": "e se você achasse um relógio piscando verde no quintal... e ele te transformasse em ALIEN? ⌚ (parte 1)",
  "proprio": true,
  "protagonista": "tyk",
  "parceiro": "kairo",
  "capa": {
   "quadro": 0,
-  "l1": "MEU RELÓGIO",
-  "l2": "MENTIU PRA MIM"
+  "l1": "GANHEI UM",
+  "l2": "RELÓGIO ALIEN"
  },
  "legenda_chave": [
   "Mutatrix",
   "Colossauro",
+  "ônibus",
   "prédio",
-  "animal",
   "Vazio",
-  "lembrança",
+  "roubado",
   "robôs",
+  "caçador",
   "Zona",
   "esmaga",
   "existir",
-  "mãe",
-  "obrigado",
-  "prisioneiro",
-  "humano"
+  "vermelho",
+  "menino",
+  "parte"
  ],
  "linhas": [
   {
@@ -32,43 +32,49 @@
    "sfx": []
   },
   {
-   "texto": "Você gira o mostrador e o seu corpo explode em músculo e escama. Um dinossauro laranja de três metros. O Colossauro.",
+   "texto": "Você aperta o botão, e o seu corpo explode em músculo e escama. Um dinossauro laranja de três metros. O Colossauro.",
    "cena": "gira",
    "musica": "leve",
    "sfx": []
   },
   {
-   "texto": "E ele cresce. Cinco metros. Dez. Do tamanho de um prédio. Bala quebra no couro, e o rabo derruba um muro.",
+   "texto": "No dia seguinte, um ônibus perde o freio na ladeira da escola. Você gira o relógio, entra na frente e para o ônibus com as duas mãos.",
+   "cena": "onibus",
+   "musica": "leve",
+   "sfx": []
+  },
+  {
+   "texto": "E ele cresce. Cinco metros. Dez. Do tamanho de um prédio. A cidade inteira filma, e ninguém sabe que é você.",
    "cena": "cresce",
    "musica": "leve",
    "sfx": []
   },
   {
-   "texto": "Mas quanto maior você fica, mais animal você vira. No tamanho máximo, você quase esquece como voltar.",
-   "cena": "animal",
+   "texto": "Você gira de novo e vira uma sombra cheia de estrelas, sem boca. O Vazio. Ele muda a realidade. Para a chuva no ar. Apaga um carro com um olhar.",
+   "cena": "vazio",
    "musica": "tenso",
    "sfx": []
   },
   {
-   "texto": "Você gira de novo e vira uma sombra cheia de estrelas, sem boca. O Vazio. Ele muda a realidade. Apaga um carro. Para a chuva no ar.",
-   "cena": "preso",
+   "texto": "Mas o relógio não caiu do céu por acidente. Ele foi roubado. E o dono quer ele de volta.",
+   "cena": "roubado",
    "musica": "tenso",
    "sfx": []
   },
   {
-   "texto": "Só que cada coisa que ele muda apaga uma lembrança sua. Primeiro, o nome da sua rua.",
-   "cena": "lembranca",
-   "musica": "tenso",
-   "sfx": []
-  },
-  {
-   "texto": "Até que uma noite o céu rasga, e cai um exército de robôs azuis atrás do relógio.",
+   "texto": "Naquela noite, o céu rasga, e desce uma nave do tamanho do bairro. Dela sai um exército de robôs azuis. Centenas.",
    "cena": "invasao",
    "musica": "tenso",
    "sfx": []
   },
   {
-   "texto": "O Mutatrix abre a Zona Zero. Tudo vira escuro, e ali dentro, você não pode perder.",
+   "texto": "E no meio deles, o caçador. Três metros, armadura preta, e uma voz que faz o vidro tremer: me dá o relógio, humano.",
+   "cena": "cacador",
+   "musica": "tenso",
+   "sfx": []
+  },
+  {
+   "texto": "Você responde: vem pegar. O mostrador gira sozinho, e o Mutatrix abre a Zona Zero. Tudo vira escuro, e ali dentro, você não pode perder.",
    "cena": "zona",
    "musica": "leve",
    "sfx": []
@@ -80,31 +86,25 @@
    "sfx": []
   },
   {
-   "texto": "O Vazio só olha, e metade do exército deixa de existir. Os outros viram poeira no ar.",
+   "texto": "Você troca pro Vazio. Ele só olha, e metade do exército deixa de existir.",
    "cena": "luta2",
    "musica": "leve",
    "sfx": []
   },
   {
-   "texto": "A Zona Zero fecha. A rua tá limpa. Mas você não lembra o rosto da sua mãe.",
-   "cena": "custo",
+   "texto": "O caçador avança. Você gira o relógio pra acabar com ele... e o mostrador fica vermelho. Sem energia.",
+   "cena": "vermelho",
    "musica": "tenso",
    "sfx": []
   },
   {
-   "texto": "Aí o relógio fala, com uma voz que não é sua: obrigado. Faltava só mais uma lembrança.",
-   "cena": "fala",
+   "texto": "A Zona Zero quebra. Você volta a ser só um menino, de joelhos no asfalto, com o caçador olhando de cima.",
+   "cena": "joelhos",
    "musica": "tenso",
    "sfx": []
   },
   {
-   "texto": "Os robôs não eram invasores. Eram guardas. E o Vazio não era um poder. Era um prisioneiro.",
-   "cena": "verdade",
-   "musica": "tenso",
-   "sfx": []
-  },
-  {
-   "texto": "Quando a luz apaga, você tá dentro do relógio, olhando pelo vidro. E lá fora, com o seu rosto, ele sorri e diz: agora é a minha vez de ser humano.",
+   "texto": "Ele estende a mão. E aí o relógio pisca verde de novo, e mostra um alien que você nunca viu. Continua na parte dois.",
    "cena": "fim",
    "musica": "fim",
    "sfx": []
