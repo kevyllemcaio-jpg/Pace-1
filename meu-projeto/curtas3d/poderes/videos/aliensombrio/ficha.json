@@ -26,7 +26,7 @@
  ],
  "linhas": [
   {
-   "texto": "E se você, do nada, tivesse andando no quintal de casa, olhasse pro chão e visse um relógio piscando verde? Você pega. E ele gruda no seu pulso e não sai mais.",
+   "texto": "E se você, do nada, tivesse andando no quintal de casa, olhasse pro chão e visse um relógio piscando verde? Você pega, e ele gruda no seu pulso.",
    "cena": "acha",
    "musica": "tenso",
    "sfx": []
@@ -38,7 +38,7 @@
    "sfx": []
   },
   {
-   "texto": "E ele cresce. Cinco metros. Dez. Do tamanho de um prédio. Bala quebra no couro dele, e o rabo derruba um muro inteiro.",
+   "texto": "E ele cresce. Cinco metros. Dez. Do tamanho de um prédio. Bala quebra no couro, e o rabo derruba um muro.",
    "cena": "cresce",
    "musica": "leve",
    "sfx": []
@@ -50,7 +50,7 @@
    "sfx": []
   },
   {
-   "texto": "Você gira de novo, e vira uma sombra preta cheia de estrelas, sem boca. O Preso. Ele muda a realidade. Apaga um carro. Para a chuva no ar.",
+   "texto": "Você gira de novo e vira uma sombra cheia de estrelas, sem boca. O Preso. Ele muda a realidade. Apaga um carro. Para a chuva no ar.",
    "cena": "preso",
    "musica": "tenso",
    "sfx": []
@@ -62,13 +62,13 @@
    "sfx": []
   },
   {
-   "texto": "Até que uma noite o céu rasga, e cai um exército de robôs azuis. Centenas deles. Vindo atrás do relógio.",
+   "texto": "Até que uma noite o céu rasga, e cai um exército de robôs azuis atrás do relógio.",
    "cena": "invasao",
    "musica": "tenso",
    "sfx": []
   },
   {
-   "texto": "O mostrador trava no meio dos dois símbolos, e o relógio abre a Zona Zero. Tudo em volta vira escuro, e ali dentro, você não pode perder.",
+   "texto": "O relógio abre a Zona Zero. Tudo vira escuro, e ali dentro, você não pode perder.",
    "cena": "zona",
    "musica": "leve",
    "sfx": []
