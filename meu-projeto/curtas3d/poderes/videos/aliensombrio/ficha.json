@@ -38,19 +38,19 @@
    "sfx": []
   },
   {
-   "texto": "No dia seguinte, um ônibus perde o freio na ladeira da escola. Você gira o relógio, entra na frente e para o ônibus com as duas mãos.",
+   "texto": "No dia seguinte, um ônibus perde o freio na ladeira da escola. Você entra na frente e para ele com as duas mãos.",
    "cena": "onibus",
    "musica": "leve",
    "sfx": []
   },
   {
-   "texto": "E ele cresce. Cinco metros. Dez. Do tamanho de um prédio. A cidade inteira filma, e ninguém sabe que é você.",
+   "texto": "E ele cresce. Dez metros. Do tamanho de um prédio. A cidade inteira filma, e ninguém sabe que é você.",
    "cena": "cresce",
    "musica": "leve",
    "sfx": []
   },
   {
-   "texto": "Você gira de novo e vira uma sombra cheia de estrelas, sem boca. O Vazio. Ele muda a realidade. Para a chuva no ar. Apaga um carro com um olhar.",
+   "texto": "Você gira de novo e vira uma sombra cheia de estrelas. O Vazio. Ele para a chuva no ar e apaga um carro com um olhar.",
    "cena": "vazio",
    "musica": "tenso",
    "sfx": []
@@ -62,19 +62,19 @@
    "sfx": []
   },
   {
-   "texto": "Naquela noite, o céu rasga, e desce uma nave do tamanho do bairro. Dela sai um exército de robôs azuis. Centenas.",
+   "texto": "Naquela noite, o céu rasga, e desce uma nave com um exército de robôs azuis.",
    "cena": "invasao",
    "musica": "tenso",
    "sfx": []
   },
   {
-   "texto": "E no meio deles, o caçador. Três metros, armadura preta, e uma voz que faz o vidro tremer: me dá o relógio, humano.",
+   "texto": "No meio deles, o caçador. Armadura preta, e uma voz que faz o vidro tremer: me dá o relógio, humano.",
    "cena": "cacador",
    "musica": "tenso",
    "sfx": []
   },
   {
-   "texto": "Você responde: vem pegar. O mostrador gira sozinho, e o Mutatrix abre a Zona Zero. Tudo vira escuro, e ali dentro, você não pode perder.",
+   "texto": "Você responde: vem pegar. E o Mutatrix abre a Zona Zero. Tudo vira escuro, e ali dentro, você não pode perder.",
    "cena": "zona",
    "musica": "leve",
    "sfx": []
@@ -98,7 +98,7 @@
    "sfx": []
   },
   {
-   "texto": "A Zona Zero quebra. Você volta a ser só um menino, de joelhos no asfalto, com o caçador olhando de cima.",
+   "texto": "A Zona Zero quebra. Você volta a ser só um menino, de joelhos, com o caçador olhando de cima.",
    "cena": "joelhos",
    "musica": "tenso",
    "sfx": []
