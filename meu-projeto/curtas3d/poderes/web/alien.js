@@ -33,7 +33,8 @@ function magmo(g, op) {
   for (const s of [-1, 1]) { const l = new Path2D(); l.moveTo(256 + s * 30, 700); l.quadraticCurveTo(256 + s * 170, 720, 256 + s * 150, 860); l.lineTo(256 + s * 130, 960); l.lineTo(256 + s * 50, 960); l.quadraticCurveTo(256 + s * 60, 830, 256 + s * 20, 760); l.closePath(); pele(l);
     g.fillStyle = VE; g.beginPath(); g.ellipse(256 + s * 120, 800, 36, 60, s * 0.3, 0, 7); g.fill();
     g.fillStyle = V; g.strokeStyle = TINTA; g.lineWidth = 6; g.beginPath(); g.ellipse(256 + s * 92, 975, 70, 26, 0, 0, 7); g.fill(); g.stroke();
-    g.fillStyle = BAR; for (const k of [-1, 0, 1]) { const x = 256 + s * 92 + k * 38; g.beginPath(); g.moveTo(x - 10, 990); g.lineTo(x, 1018); g.lineTo(x + 10, 990); g.closePath(); g.fill(); g.stroke(); } }
+    for (const k of [-1, 0, 1]) { const x = 256 + s * 92 + k * 40; g.fillStyle = V; g.strokeStyle = TINTA; g.lineWidth = 5; g.beginPath(); g.ellipse(x, 986, 18, 13, 0, 0, 7); g.fill(); g.stroke(); g.fillStyle = BAR; g.lineWidth = 4; g.beginPath(); g.moveTo(x - 9, 992); g.quadraticCurveTo(x - 3, 1014, x + 3, 1018); g.quadraticCurveTo(x + 8, 1006, x + 9, 992); g.closePath(); g.fill(); g.stroke(); }
+    }
   // tronco em V (ombros largos), peitoral e abdômen claro com placas
   const t = new Path2D(); t.moveTo(70, 330); t.quadraticCurveTo(256, 250, 442, 330); t.quadraticCurveTo(440, 470, 350, 560); t.lineTo(330, 720); t.lineTo(182, 720); t.lineTo(162, 560); t.quadraticCurveTo(72, 470, 70, 330); t.closePath(); pele(t);
   const bar = new Path2D(); bar.moveTo(170, 360); bar.quadraticCurveTo(256, 330, 342, 360); bar.lineTo(318, 700); bar.lineTo(194, 700); bar.closePath(); g.fillStyle = VC; g.fill(bar);
@@ -54,7 +55,8 @@ function magmo(g, op) {
     cap(g, [S, E], 92, V, 7); cap(g, [E, W], 74, V, 7);
     g.fillStyle = VE; g.beginPath(); g.ellipse((S[0] + E[0]) / 2 + s * 18, (S[1] + E[1]) / 2, 22, 50, 0, 0, 7); g.fill();
     g.fillStyle = V; g.strokeStyle = TINTA; g.lineWidth = 7; g.beginPath(); g.arc(W[0], W[1], 46, 0, 7); g.fill(); g.stroke();
-    g.fillStyle = BAR; g.lineWidth = 5; for (const k of [-1, 0, 1]) { const x = W[0] + k * 26; g.beginPath(); g.moveTo(x - 9, W[1] + 34); g.lineTo(x + s * 4, W[1] + 76); g.lineTo(x + 9, W[1] + 34); g.closePath(); g.fill(); g.stroke(); } }
+    for (const k of [-1, 0, 1]) { const x0 = W[0] + k * 26, y0 = W[1] + 24, x1 = x0 + k * 8, y1 = y0 + 34; cap(g, [[x0, y0], [x1, y1]], 22, V, 5); g.fillStyle = BAR; g.strokeStyle = TINTA; g.lineWidth = 4; g.beginPath(); g.moveTo(x1 - 9, y1 + 2); g.quadraticCurveTo(x1 - 4, y1 + 30, x1 + 2, y1 + 34); g.quadraticCurveTo(x1 + 8, y1 + 20, x1 + 9, y1 + 2); g.closePath(); g.fill(); g.stroke(); }
+    g.fillStyle = V; g.beginPath(); g.arc(W[0], W[1], 42, 0, 7); g.fill(); }
   // pescoço e cabeça de dinossauro (de frente): focinho largo, mandíbula aberta, dentes, olhos amarelos
   const pes = new Path2D(); pes.moveTo(176, 336); pes.quadraticCurveTo(256, 300, 336, 336); pes.lineTo(320, 260); pes.lineTo(192, 260); pes.closePath(); g.fillStyle = V; g.fill(pes);
   // espinhos no topo da cabeça e costas
@@ -66,9 +68,10 @@ function magmo(g, op) {
   // narinas
   g.fillStyle = TINTA; for (const s of [-1, 1]) { g.beginPath(); g.ellipse(256 + s * 20, 212, 7, 5, 0, 0, 7); g.fill(); }
   // boca aberta com dentes
-  const by = 232, bh = 18 + boca * 52; g.fillStyle = "#5a0f1b"; g.strokeStyle = TINTA; g.lineWidth = 6; g.beginPath(); g.moveTo(175, by); g.quadraticCurveTo(256, by + bh * 2, 337, by); g.quadraticCurveTo(256, by + 12, 175, by); g.fill(); g.stroke();
-  g.fillStyle = "#fffaf0"; g.lineWidth = 3; for (let i = 0; i < 9; i++) { const x = 186 + i * 17.5; g.beginPath(); g.moveTo(x, by + 4); g.lineTo(x + 8, by + 26); g.lineTo(x + 16, by + 4); g.fill(); g.stroke(); }
-  for (let i = 0; i < 7; i++) { const x = 205 + i * 15.5, yb = by + bh * 1.45 - Math.abs(i - 3) * 6; g.beginPath(); g.moveTo(x, yb); g.lineTo(x + 7, yb - 20); g.lineTo(x + 14, yb); g.fill(); g.stroke(); }
+  const by = 232, bh = 18 + boca * 52, bo = new Path2D(); bo.moveTo(175, by); bo.quadraticCurveTo(256, by + bh * 2, 337, by); bo.quadraticCurveTo(256, by + 12, 175, by); bo.closePath(); g.fillStyle = "#5a0f1b"; g.fill(bo); g.save(); g.clip(bo);
+  g.fillStyle = "#fffaf0"; g.lineWidth = 3; for (let i = 0; i < 9; i++) { const x = 186 + i * 17.5; g.beginPath(); g.moveTo(x - 1, by - 6); g.lineTo(x + 8, by + 24); g.lineTo(x + 17, by - 6); g.fill(); g.stroke(); }
+  for (let i = 0; i < 7; i++) { const x = 203 + i * 15.5, yb = by + bh * 0.95 - Math.abs(i - 3) * 4; g.beginPath(); g.moveTo(x - 1, yb + 6); g.lineTo(x + 7, yb - 18); g.lineTo(x + 15, yb + 6); g.fill(); g.stroke(); }
+  g.restore(); g.strokeStyle = TINTA; g.lineWidth = 6; g.stroke(bo);
   // pintas escuras de dinossauro
   g.fillStyle = "rgba(138,59,0,.5)"; for (const [x, y, r] of [[110, 360, 14], [400, 360, 12], [140, 420, 9], [380, 450, 10], [200, 120, 9], [320, 120, 8], [120, 820, 12], [395, 820, 12]]) { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
 }
