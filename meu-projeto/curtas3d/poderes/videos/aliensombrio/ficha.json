@@ -1,0 +1,105 @@
+{
+ "titulo": "e se você tivesse um relógio que te transforma em ALIEN... mas toda vez você volta menos humano? ⌚",
+ "proprio": true,
+ "protagonista": "tyk",
+ "parceiro": "kairo",
+ "capa": {
+  "quadro": 0,
+  "l1": "EU NÃO SOU",
+  "l2": "MAIS HUMANO"
+ },
+ "legenda_chave": [
+  "relógio",
+  "mostrador",
+  "assalto",
+  "destransforma",
+  "acender",
+  "lugares",
+  "garagem",
+  "escreve",
+  "entende",
+  "transformação",
+  "arrancar",
+  "olhando"
+ ],
+ "linhas": [
+  {
+   "texto": "Você acha um relógio estranho no fundo de uma cratera atrás de casa. Ele gruda no seu pulso e não sai mais.",
+   "cena": "acha",
+   "musica": "tenso",
+   "sfx": []
+  },
+  {
+   "texto": "Você gira o mostrador, aperta, e o seu corpo explode em pedra e lava. Três metros de altura.",
+   "cena": "gira",
+   "musica": "leve",
+   "sfx": []
+  },
+  {
+   "texto": "Na mesma semana, você para um assalto, levanta um carro com uma mão só e vira o herói misterioso da cidade.",
+   "cena": "heroi",
+   "musica": "leve",
+   "sfx": []
+  },
+  {
+   "texto": "Mas toda vez que você destransforma, alguma coisa não volta. Primeiro, os seus olhos começam a brilhar no escuro.",
+   "cena": "olhos",
+   "musica": "tenso",
+   "sfx": []
+  },
+  {
+   "texto": "Depois, você conta os dedos da mão. E tem um a mais.",
+   "cena": "dedos",
+   "musica": "tenso",
+   "sfx": []
+  },
+  {
+   "texto": "Você para de usar o relógio. Mas ele começa a acender sozinho no meio da noite.",
+   "cena": "sozinho",
+   "musica": "tenso",
+   "sfx": []
+  },
+  {
+   "texto": "Você acorda em lugares onde nunca foi. Descalço. Com o chão rachado em volta, como se algo enorme tivesse pisado ali.",
+   "cena": "acorda",
+   "musica": "tenso",
+   "sfx": []
+  },
+  {
+   "texto": "Na câmera da garagem, você vê: três da manhã, o relógio acende, você se transforma... e sai andando.",
+   "cena": "camera",
+   "musica": "tenso",
+   "sfx": []
+  },
+  {
+   "texto": "Mas o pior vem no final do vídeo. O alien para, olha direto pra câmera e escreve na parede, com a garra: devolve.",
+   "cena": "parede",
+   "musica": "tenso",
+   "sfx": []
+  },
+  {
+   "texto": "Então você entende. O relógio não te dá poderes. Ele é uma jaula. E tem alguém preso lá dentro há mil anos.",
+   "cena": "jaula",
+   "musica": "tenso",
+   "sfx": []
+  },
+  {
+   "texto": "Cada transformação abriu a porta um pouco mais. E agora ele tá quase do lado de fora.",
+   "cena": "porta",
+   "musica": "tenso",
+   "sfx": []
+  },
+  {
+   "texto": "Você tenta arrancar o relógio. Ele brilha, o mostrador gira sozinho e trava num símbolo que você nunca viu.",
+   "cena": "trava",
+   "musica": "tenso",
+   "sfx": []
+  },
+  {
+   "texto": "Quando a luz apaga, você tá dentro do relógio, olhando pra fora pelo vidro. E lá fora, com o seu rosto, ele sorri e diz: agora é a minha vez de ser humano.",
+   "cena": "fim",
+   "musica": "fim",
+   "sfx": []
+  }
+ ]
+}
