@@ -6,7 +6,8 @@ import { facadeHD, roofHD, planksHD, ctex } from "../../kit/paint.js";
 import { construir as cidade } from "../../coracao/web/world.js";
 const box = (w, h, d, m, x, y, z, ry = 0) => { const g = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); g.position.set(x, y + h / 2, z); g.rotation.y = ry; g.castShadow = g.receiveShadow = true; return g; };
 const cor = (c) => lam("c" + c, () => ({ color: c }));
-export const CASA = [75, 0, 32], PORTA = [75, 0, 36.9], QUINTAL = [75, 0, 40], ESCOLA = [250, 0, 200], CAMPO = [40, 0, 80], AUDITORIO = [300, 0, 200], SHOPPING = [360, 0, 200], LAB = [440, 0, 200], PARQUE = [-60, 0, 60], QUADRA = [820, 0, 200], FERRO = [620, 0, 200], MIRANTE = [720, 0, 200], BAR = [920, 0, 200], COZ = [1020, 0, 200], SALA = [1120, 0, 200], RUA2 = [1240, 0, 200], BAN = [1340, 0, 200], PAT = [1460, 0, 200], GEL = [1580, 0, 200], MQ = [1700, 0, 200], MR = [1780, 0, 200], MZ = [1880, 0, 200], RP = [1980, 0, 200], RF = [2080, 0, 200], RA = [2180, 0, 200], RQ = [2280, 0, 200];
+export const CASA = [75, 0, 32], PORTA = [75, 0, 36.9], QUINTAL = [75, 0, 40], ESCOLA = [250, 0, 200], CAMPO = [40, 0, 80], AUDITORIO = [300, 0, 200], SHOPPING = [360, 0, 200], LAB = [440, 0, 200], PARQUE = [-60, 0, 60], QUADRA = [820, 0, 200], FERRO = [620, 0, 200], MIRANTE = [720, 0, 200], BAR = [920, 0, 200], COZ = [1020, 0, 200], SALA = [1120, 0, 200], RUA2 = [1240, 0, 200], BAN = [1340, 0, 200], PAT = [1460, 0, 200], GEL = [1580, 0, 200], MQ = [1700, 0, 200], MR = [1780, 0, 200], MZ = [1880, 0, 200], RP = [1980, 0, 200], RF = [2080, 0, 200], RA = [2180, 0, 200], RQ = [2280, 0, 200], XR = [2380, 0, 200], XF = [2480, 0, 200], XA = [2580, 0, 200], XD = [2680, 0, 200], XT = [2780, 0, 200];
+export const EXP = { portaE: null, portaD: null };
 /** portas do banheiro (a real e a do lado espelhado): as cenas giram .rotation.y */
 export const BAN_PORTA = { v: [] };
 export const GEL_LUZ = { v: [] };
@@ -429,6 +430,71 @@ export function construir(M) {
     R.add(box(1.6, 1.8, 0.1, new THREE.MeshBasicMaterial({ color: "#1b263b" }), qx2 + 1.5, 1.2, qz2 - 3.88)); R.add(box(1.8, 0.12, 0.2, cor("#5c3d2e"), qx2 + 1.5, 1.15, qz2 - 3.82)); R.add(box(0.12, 1.8, 0.2, cor("#5c3d2e"), qx2 + 1.5, 1.2, qz2 - 3.82));
     const lua2 = new THREE.Mesh(new THREE.CircleGeometry(0.25, 20), new THREE.MeshBasicMaterial({ color: "#f8f9fa" })); lua2.position.set(qx2 + 1.9, 2.5, qz2 - 3.82); R.add(lua2);
     R.add(box(0.8, 0.8, 0.6, cor("#6f4518"), qx2 - 0.4, 0, qz2 - 3.4)); R.add(box(0.15, 0.3, 0.15, new THREE.MeshBasicMaterial({ color: "#ffd77a" }), qx2 - 0.4, 0.8, qz2 - 3.4));
+  }
+
+  // ===== Série "Explorador": RUA À NOITE (XR), FLORESTA GIGANTE (XF), PRAÇA DA ASSOCIAÇÃO (XA), DUNGEON (XD), SALA DO TRONO (XT) =====
+  const emi = (c, e) => new THREE.MeshLambertMaterial({ color: c, emissive: e });
+  { const [x0, , z0] = XR; // rua movimentada à noite, ao longo de z
+    const asf = new THREE.Mesh(new THREE.PlaneGeometry(12, 120), cor("#2b2d33")); asf.rotation.x = -Math.PI / 2; asf.position.set(x0, 0.01, z0 - 40); asf.receiveShadow = true; R.add(asf);
+    for (let i = 0; i < 24; i++) R.add(box(0.25, 0.02, 2, new THREE.MeshBasicMaterial({ color: "#f1f3f5" }), x0, 0, z0 + 15 - i * 5));
+    for (const sx of [-1, 1]) { R.add(box(4, 0.18, 120, cor("#6c757d"), x0 + sx * 8, 0, z0 - 40));
+      for (let i = 0; i < 12; i++) { const h = 10 + ((i * 7) % 5) * 4, zz = z0 + 12 - i * 10;
+        const fac = ctex("xrFac" + sx + i, 256, 512, (g, r) => { g.fillStyle = ["#22223b", "#2b2d42", "#1d3557", "#3d405b"][i % 4]; g.fillRect(0, 0, 256, 512); for (let y = 20; y < 500; y += 46) for (let x = 16; x < 240; x += 56) { g.fillStyle = r() < 0.55 ? ["#ffd166", "#ffe8a3", "#a2d2ff"][(x + y) % 3] : "#111827"; g.fillRect(x, y, 36, 28); } });
+        const m = new THREE.MeshLambertMaterial({ map: fac, emissive: "#ffffff", emissiveMap: fac, emissiveIntensity: 0.55 }); R.add(box(9, h, 9, m, x0 + sx * 15, 0, zz));
+        if (i % 2 === 0) { const neon = ctex("xrNeon" + sx + i, 256, 96, (g) => { g.fillStyle = "#0b0b12"; g.fillRect(0, 0, 256, 96); g.font = "900 54px Arial"; g.textAlign = "center"; g.fillStyle = ["#ff4d8d", "#4dd2ff", "#b6ff4d"][i % 3]; g.shadowColor = g.fillStyle; g.shadowBlur = 18; g.fillText(["LOJA", "BAR", "24H", "CAFÉ", "HOTEL", "PIZZA"][i % 6], 128, 66); });
+          const pn = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 1.2), new THREE.MeshBasicMaterial({ map: neon })); pn.position.set(x0 + sx * 10.45, 4, zz); pn.rotation.y = -sx * Math.PI / 2; R.add(pn); } }
+      for (let i = 0; i < 8; i++) { const zz = z0 + 10 - i * 14; R.add(box(0.18, 5, 0.18, cor("#343a40"), x0 + sx * 6.4, 0, zz)); R.add(box(0.7, 0.3, 0.5, new THREE.MeshBasicMaterial({ color: "#fff3bf" }), x0 + sx * 6.0, 5, zz)); } }
+    for (let i = 0; i < 5; i++) { const c = ["#e63946", "#457b9d", "#f1faee", "#ffb703", "#2a9d8f"][i]; const car = new THREE.Group(); car.add(box(1.9, 0.8, 4.2, cor(c), 0, 0.3, 0)); car.add(box(1.7, 0.6, 2.2, cor("#1b263b"), 0, 1.1, -0.2)); for (const [dx, dz] of [[-0.95, 1.3], [0.95, 1.3], [-0.95, -1.3], [0.95, -1.3]]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.38, 0.3, 16), cor("#111")); w.rotation.z = Math.PI / 2; w.position.set(dx, 0.38, dz); car.add(w); } car.add(box(1.6, 0.2, 0.1, new THREE.MeshBasicMaterial({ color: "#fff8d6" }), 0, 0.6, 2.12)); car.position.set(x0 + (i % 2 ? 3 : -3), 0, z0 - 8 - i * 13); R.add(car); }
+  }
+  { const [x0, , z0] = XF; // floresta de árvores gigantes, céu vermelho, castelo ao longe
+    const ch = new THREE.Mesh(new THREE.PlaneGeometry(90, 90), cor("#2d3a1f")); ch.rotation.x = -Math.PI / 2; ch.position.set(x0, 0.01, z0); ch.receiveShadow = true; R.add(ch);
+    const ceu = new THREE.Mesh(new THREE.SphereGeometry(44, 32, 16), new THREE.MeshBasicMaterial({ color: "#8f1d21", side: THREE.BackSide, fog: false })); ceu.position.set(x0, 0, z0); R.add(ceu);
+    for (let i = 0; i < 40; i++) { const a = i * 2.399, rr = 8 + (i * 17 % 30), x = x0 + Math.cos(a) * rr, z = z0 + Math.sin(a) * rr; if (Math.abs(x - x0) < 5 && z < z0 + 2 && z > z0 - 70) continue;
+      const r0 = 1.2 + (i % 3) * 0.5, h = 26 + (i % 4) * 6; const tr = new THREE.Mesh(new THREE.CylinderGeometry(r0 * 0.7, r0 * 1.3, h, 12), cor("#4a3426")); tr.position.set(x, h / 2, z); tr.castShadow = true; R.add(tr);
+      for (let k = 0; k < 3; k++) { const cp = new THREE.Mesh(new THREE.SphereGeometry(4.5 + k, 14, 10), emi(k % 2 ? "#1f4d2b" : "#2f6b35", "#0f2614")); cp.position.set(x + (k - 1) * 2.5, h - 2 + k * 2, z + (k % 2) * 2); R.add(cp); }
+      for (const s2 of [-1, 1]) { const rz2 = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.6, 3, 6), cor("#4a3426")); rz2.position.set(x + s2 * r0 * 1.3, 0.6, z); rz2.rotation.z = s2 * 1.1; R.add(rz2); } }
+    for (let i = 0; i < 30; i++) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.6 + (i % 3) * 0.3, 8, 6), cor("#3a5a2a")); m.position.set(x0 - 6 + (i * 4.3) % 12, 0.2, z0 + 4 - (i * 3.7) % 30); R.add(m); }
+    // castelo enorme no horizonte
+    const pc = cor("#3b2f3f"); R.add(box(15, 14, 4, pc, x0, 0, z0 - 39)); for (const dx of [-9, -4, 4, 9]) { const hh = 20 + Math.abs(dx); const t = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.7, hh, 12), pc); t.position.set(x0 + dx, hh / 2, z0 - 39); R.add(t); const tp = new THREE.Mesh(new THREE.ConeGeometry(1.9, 5, 12), cor("#1b1420")); tp.position.set(x0 + dx, hh + 2.5, z0 - 39); R.add(tp); }
+    const lua = new THREE.Mesh(new THREE.CircleGeometry(3.5, 32), new THREE.MeshBasicMaterial({ color: "#ffb4a2", fog: false })); lua.position.set(x0 + 14, 30, z0 - 40); R.add(lua);
+  }
+  { const [x0, , z0] = XA; // praça da Associação dos Exploradores + portal azul gigante
+    const ped = ctex("xaPedra", 512, 512, (g, r) => { g.fillStyle = "#6b6358"; g.fillRect(0, 0, 512, 512); for (let y = 0; y < 512; y += 64) for (let x = (y / 64) % 2 ? 32 : 0; x < 512; x += 64) { g.fillStyle = `rgb(${95 + r() * 30 | 0},${88 + r() * 25 | 0},${78 + r() * 20 | 0})`; g.fillRect(x + 3, y + 3, 58, 58); } }); ped.wrapS = ped.wrapT = THREE.RepeatWrapping; ped.repeat.set(12, 12);
+    const ch = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), new THREE.MeshLambertMaterial({ map: ped })); ch.rotation.x = -Math.PI / 2; ch.position.set(x0, 0.01, z0); ch.receiveShadow = true; R.add(ch);
+    // prédio da Associação (fundo) com placa
+    R.add(box(22, 14, 8, cor("#4a4e69"), x0, 0, z0 - 20)); const tel = new THREE.Mesh(new THREE.ConeGeometry(16, 7, 4), cor("#22223b")); tel.position.set(x0, 17.5, z0 - 20); tel.rotation.y = Math.PI / 4; tel.scale.z = 0.4; R.add(tel);
+    R.add(box(4, 6, 0.3, cor("#2b1d14"), x0, 0, z0 - 15.9));
+    for (const dx of [-8, 8]) { R.add(box(2.2, 3, 0.2, new THREE.MeshBasicMaterial({ color: "#ffd166" }), x0 + dx, 4, z0 - 15.95)); const col = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.7, 14, 12), cor("#9a8c98")); col.position.set(x0 + dx * 1.3, 7, z0 - 15.5); R.add(col); }
+    const placa = ctex("xaPlaca", 1024, 384, (g) => { g.fillStyle = "#3d2b1f"; g.fillRect(0, 0, 1024, 384); g.strokeStyle = "#e9c46a"; g.lineWidth = 16; g.strokeRect(14, 14, 996, 356); g.textAlign = "center"; g.fillStyle = "#ffe8a3"; g.font = "900 78px Georgia, serif"; g.fillText("ASSOCIAÇÃO DOS", 512, 130); g.fillText("EXPLORADORES", 512, 220); g.font = "700 40px Georgia, serif"; g.fillStyle = "#e9c46a"; g.fillText("REGISTRE-SE E ENTRE NAS DUNGEONS", 512, 310); });
+    const pl = new THREE.Mesh(new THREE.PlaneGeometry(12, 4.5), new THREE.MeshBasicMaterial({ map: placa })); pl.position.set(x0, 10, z0 - 15.8); R.add(pl);
+    // portal azul gigante à direita
+    const anel = new THREE.Mesh(new THREE.TorusGeometry(5, 0.6, 16, 48), emi("#4cc9f0", "#1b6fa8")); anel.position.set(x0 + 11, 5.6, z0 - 6); anel.rotation.y = -0.5; R.add(anel);
+    const disco = new THREE.Mesh(new THREE.CircleGeometry(4.6, 48), new THREE.MeshBasicMaterial({ color: "#7ae0ff", transparent: true, opacity: 0.75 })); disco.position.copy(anel.position); disco.rotation.y = -0.5; R.add(disco);
+    for (const dx of [-5.2, 5.2]) { const b = box(1.4, 1.2, 1.4, cor("#5c5470"), 0, 0, 0); b.position.set(x0 + 11 + Math.cos(0.5) * dx, 0.6, z0 - 6 + Math.sin(0.5) * dx); R.add(b); }
+    // casas e bancas laterais
+    for (const [dx, dz, c] of [[-16, -4, "#9c6644"], [-16, 6, "#7f5539"], [18, 8, "#6d597a"]]) { R.add(box(7, 8, 7, cor(c), x0 + dx, 0, z0 + dz)); const tp = new THREE.Mesh(new THREE.ConeGeometry(5.5, 4, 4), cor("#3a0ca3")); tp.position.set(x0 + dx, 10, z0 + dz); tp.rotation.y = Math.PI / 4; R.add(tp); }
+    for (const [dx, dz] of [[-6, 2], [6, 6]]) { R.add(box(2.6, 1, 1.2, cor("#7f5539"), x0 + dx, 0, z0 + dz)); R.add(box(3, 0.1, 1.6, cor("#bc4749"), x0 + dx, 2.3, z0 + dz)); }
+    for (const [dx, dz] of [[-9, -10], [9, 12], [-9, 12], [4, -12]]) { R.add(box(0.2, 3.4, 0.2, cor("#212529"), x0 + dx, 0, z0 + dz)); R.add(box(0.5, 0.6, 0.5, new THREE.MeshBasicMaterial({ color: "#ffbe76" }), x0 + dx, 3.4, z0 + dz)); }
+  }
+  { const [x0, , z0] = XD; // dungeon: corredor de pedra com cristais azuis e porta preta no fundo
+    const pd = ctex("xdPedra", 512, 512, (g, r) => { g.fillStyle = "#2b2a33"; g.fillRect(0, 0, 512, 512); for (let y = 0; y < 512; y += 48) for (let x = (y / 48) % 2 ? 40 : 0; x < 512; x += 80) { g.fillStyle = `rgb(${45 + r() * 25 | 0},${44 + r() * 22 | 0},${55 + r() * 25 | 0})`; g.fillRect(x + 3, y + 3, 74, 42); } }); pd.wrapS = pd.wrapT = THREE.RepeatWrapping; pd.repeat.set(4, 12);
+    const mp = new THREE.MeshLambertMaterial({ map: pd });
+    const ch = new THREE.Mesh(new THREE.PlaneGeometry(14, 60), mp); ch.rotation.x = -Math.PI / 2; ch.position.set(x0, 0.01, z0 - 20); ch.receiveShadow = true; R.add(ch);
+    for (const sx of [-1, 1]) R.add(box(0.6, 9, 60, mp, x0 + sx * 7, 0, z0 - 20)); R.add(box(14, 0.6, 60, cor("#1a1920"), x0, 9, z0 - 20)); R.add(box(14, 9, 0.6, mp, x0, 0, z0 + 10));
+    for (let i = 0; i < 26; i++) { const sx = i % 2 ? 1 : -1, zz = z0 + 6 - i * 2.1, h = 0.8 + (i * 7 % 5) * 0.35; const cr = new THREE.Mesh(new THREE.ConeGeometry(0.28 + (i % 3) * 0.1, h, 6), emi("#4cc9f0", "#2a9fd6")); cr.position.set(x0 + sx * (6.3 - (i % 3) * 0.3), h / 2, zz); cr.rotation.z = sx * 0.25; R.add(cr); if (i % 3 === 0) { const c2 = cr.clone(); c2.position.set(x0 + sx * 6.5, 9 - h / 2, zz - 1); c2.rotation.z = Math.PI - sx * 0.2; R.add(c2); } }
+    for (let i = 0; i < 12; i++) R.add(box(0.8 + (i % 3) * 0.4, 0.5, 0.8, cor("#3d3b46"), x0 - 5 + (i * 3.3) % 10, 0, z0 + 4 - i * 4));
+    // porta preta gigante no fundo (folhas animáveis)
+    R.add(box(9, 8.4, 1, cor("#141217"), x0, 0, z0 - 46.6)); const ar = new THREE.Mesh(new THREE.TorusGeometry(3.4, 0.4, 8, 24, Math.PI), cor("#3a3346")); ar.position.set(x0, 7, z0 - 46); R.add(ar);
+    const luzV = new THREE.Mesh(new THREE.PlaneGeometry(6.6, 8), new THREE.MeshBasicMaterial({ color: "#ff2a2a" })); luzV.position.set(x0, 4, z0 - 46.05); R.add(luzV);
+    for (const s2 of [-1, 1]) { const piv = new THREE.Group(); piv.position.set(x0 + s2 * 3.3, 0, z0 - 45.9); const fl = box(3.3, 8, 0.4, emi("#0b0a0e", "#000"), -s2 * 1.65, 0, 0); piv.add(fl); const rn = new THREE.Mesh(new THREE.TorusGeometry(0.9, 0.12, 6, 20), emi("#5a1a1a", "#3a0000")); rn.position.set(-s2 * 1.65, 4.6, 0.25); piv.add(rn); R.add(piv); if (s2 < 0) EXP.portaE = piv; else EXP.portaD = piv; }
+  }
+  { const [x0, , z0] = XT; // sala do trono: chão escuro, pilares, trono de pedra
+    const ch = new THREE.Mesh(new THREE.PlaneGeometry(40, 50), cor("#1b1a1f")); ch.rotation.x = -Math.PI / 2; ch.position.set(x0, 0.01, z0); R.add(ch);
+    R.add(box(40, 20, 1, cor("#141216"), x0, 0, z0 - 16)); for (const sx of [-1, 1]) R.add(box(1, 20, 50, cor("#141216"), x0 + sx * 18, 0, z0));
+    for (let i = 0; i < 4; i++) for (const sx of [-1, 1]) { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 1.1, 16, 12), cor("#2e2a33")); p.position.set(x0 + sx * 9, 8, z0 + 8 - i * 6); R.add(p); const fg = new THREE.Mesh(new THREE.ConeGeometry(0.35, 0.9, 8), new THREE.MeshBasicMaterial({ color: "#ff3b1f" })); fg.position.set(x0 + sx * 8, 3.6, z0 + 8 - i * 6); R.add(fg); }
+    for (let i = 0; i < 4; i++) R.add(box(10 - i * 1.5, 0.5, 2, cor("#3a3540"), x0, i * 0.5, z0 - 6 - i * 1.2));
+    R.add(box(7, 2, 4, cor("#4a4452"), x0, 2, z0 - 12)); R.add(box(7, 11, 1.4, cor("#3f3946"), x0, 2, z0 - 13.6)); for (const sx of [-1, 1]) R.add(box(1.2, 3.4, 4, cor("#4a4452"), x0 + sx * 3.4, 2, z0 - 12));
+    const tap = new THREE.Mesh(new THREE.PlaneGeometry(3, 24), new THREE.MeshLambertMaterial({ color: "#5c0f14" })); tap.rotation.x = -Math.PI / 2; tap.position.set(x0, 0.02, z0 + 4); R.add(tap);
   }
   return { ...W, montanha };
 }

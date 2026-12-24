@@ -34,7 +34,7 @@ function braco(g, S, a1, af, s, o, tras) {
   const manga = [S[0] + (E[0] - S[0]) * 0.55, S[1] + (E[1] - S[1]) * 0.55];
   capsula(g, [S, E, Wr], 38, o.pele);
   g.strokeStyle = sombra(o.pele, 0.85); g.lineWidth = 9; g.beginPath(); g.moveTo(E[0] - s * 8, E[1]); g.lineTo(Wr[0] - s * 8, Wr[1]); g.stroke();
-  capsula(g, [S, manga], 46, o.camisa);
+  if (o.mangaLonga) { const pu = [E[0] + d[0] * L2 * 0.88, E[1] + d[1] * L2 * 0.88]; capsula(g, [S, E, pu], 46, o.camisa); } else capsula(g, [S, manga], 46, o.camisa);
   mao(g, Wr, d, s, o.pele, o.maoAberta ?? 1);
   return Wr;
 }
@@ -50,7 +50,23 @@ function perna(g, Hp, F, s, o, Lc = 200, Ls = 196) {
   g.fillStyle = o.sola || "#ffffff"; g.fillRect(F[0] + s * 8 - 30, F[1] + 20, 60, 6);
 }
 
+function cabeloLiso(g, cx, cy, o, costas) {
+  // cabelo liso bagunçado: massa com pontas irregulares (estilo anime)
+  const c1 = o.cabelo, c2 = sombra(o.cabelo, 0.6), my = cy - 26;
+  g.fillStyle = c1; g.strokeStyle = TINTA; g.lineWidth = 5; g.lineJoin = "round";
+  const P = [[-86, 10], [-96, -30], [-80, -40], [-92, -70], [-62, -78], [-70, -108], [-30, -96], [-18, -126], [12, -100], [36, -124], [48, -94], [82, -104], [76, -72], [100, -60], [86, -30], [96, 6], [74, 30], [-70, 30]];
+  g.beginPath(); P.forEach(([x, y], i) => (i ? g.lineTo : g.moveTo).call(g, cx + x, my + y)); if (costas) { g.lineTo(cx + 74, cy + 60); g.lineTo(cx - 74, cy + 60); } g.closePath(); g.fill(); g.stroke();
+  g.strokeStyle = c2; g.lineWidth = 4; for (const [x0, y0, x1, y1] of [[-50, -70, -30, -20], [-10, -90, 0, -40], [30, -90, 20, -40], [60, -70, 46, -20]]) { g.beginPath(); g.moveTo(cx + x0, my + y0); g.quadraticCurveTo(cx + (x0 + x1) / 2 + 8, my + (y0 + y1) / 2, cx + x1, my + y1); g.stroke(); }
+  g.strokeStyle = "rgba(255,255,255,.18)"; g.lineWidth = 7; g.beginPath(); g.arc(cx - 20, my - 50, 50, 3.7, 4.7); g.stroke();
+}
+function franjaLisa(g, cx, headCy, o) {
+  // mechas caindo sobre a testa
+  const c1 = o.cabelo; g.fillStyle = c1; g.strokeStyle = TINTA; g.lineWidth = 5; g.lineJoin = "round";
+  g.beginPath(); g.moveTo(cx - 56, headCy - 30); g.lineTo(cx - 44, headCy - 4); g.lineTo(cx - 30, headCy - 30); g.lineTo(cx - 14, headCy + 4); g.lineTo(cx - 2, headCy - 28); g.lineTo(cx + 18, headCy + 8); g.lineTo(cx + 22, headCy - 28); g.lineTo(cx + 40, headCy - 2); g.lineTo(cx + 44, headCy - 32); g.lineTo(cx + 58, headCy - 16); g.lineTo(cx + 54, headCy - 62); g.lineTo(cx - 54, headCy - 62); g.closePath(); g.fill(); g.stroke();
+  g.fillStyle = c1; g.beginPath(); g.ellipse(cx, headCy - 60, 54, 20, 0, 0, 7); g.fill();
+}
 function cabeloMassa(g, cx, cy, o, costas) {
+  if (o.estilo === "liso") return cabeloLiso(g, cx, cy, o, costas);
   const c1 = o.cabelo, c2 = sombra(o.cabelo, 0.72), R = o.volume ?? 1;
   const rx = 84 * R, ry = 72 * R, my = cy - 30;
   g.fillStyle = c1; g.strokeStyle = TINTA; g.lineWidth = 5;
@@ -110,6 +126,10 @@ function desenha(g, o, op) {
   g.lineTo(cx + 80, hipY - 40); g.lineTo(cx + 86, hipY + 20); g.lineTo(cx - 86, hipY + 20); g.lineTo(cx - 80, hipY - 40); g.closePath(); g.fill(); g.stroke();
   g.fillStyle = sombra(o.camisa, 0.85); g.beginPath(); g.moveTo(cx + 40, ombroY); g.lineTo(cx + 96, ombroY + 22); g.lineTo(cx + 80, hipY - 40); g.lineTo(cx + 84, hipY + 18); g.lineTo(cx + 50, hipY + 18); g.closePath(); g.fill();
   if (!costas) { g.strokeStyle = TINTA; g.lineWidth = 4; g.beginPath(); g.moveTo(cx - 26, ombroY - 5); g.quadraticCurveTo(cx, ombroY + 22, cx + 26, ombroY - 5); g.stroke(); if (o.estampa) { g.fillStyle = o.estampa; g.beginPath(); g.arc(cx, ombroY + 95, 28, 0, 7); g.fill(); g.stroke(); } }
+  // jaqueta aberta: camiseta por baixo + lapelas + zíper
+  if (o.miolo && !costas) { g.fillStyle = o.miolo; g.strokeStyle = TINTA; g.lineWidth = 4; g.beginPath(); g.moveTo(cx - 34, ombroY - 4); g.lineTo(cx + 34, ombroY - 4); g.lineTo(cx + 40, hipY + 18); g.lineTo(cx - 40, hipY + 18); g.closePath(); g.fill(); g.stroke();
+    g.fillStyle = o.camisa; for (const s2 of [-1, 1]) { g.beginPath(); g.moveTo(cx + s2 * 34, ombroY - 6); g.lineTo(cx + s2 * 66, ombroY - 6); g.lineTo(cx + s2 * 44, ombroY + 70); g.closePath(); g.fill(); g.stroke(); }
+    g.strokeStyle = "#8d99ae"; g.lineWidth = 3; for (const s2 of [-1, 1]) { g.beginPath(); g.moveTo(cx + s2 * 38, ombroY + 70); g.lineTo(cx + s2 * 42, hipY + 16); g.stroke(); } }
   // cós da calça
   g.fillStyle = o.calca; g.fillRect(cx - 86, hipY + 4, 172, 22); g.strokeStyle = TINTA; g.lineWidth = 4; g.strokeRect(cx - 86, hipY + 4, 172, 22);
   const maos = {};
@@ -126,9 +146,10 @@ function desenha(g, o, op) {
     g.fillStyle = sombra(o.pele, 0.9); g.beginPath(); g.moveTo(cx + 30, headCy + 40); g.quadraticCurveTo(cx + 50, headCy + 30, cx + 50, headCy - 10); g.quadraticCurveTo(cx + 44, headCy + 46, cx + 4, headCy + 60); g.fill();
     rosto(g, cx, headCy + 4, op, o);
     // franja de cachos sobre a testa
+    if (o.estilo === "liso") franjaLisa(g, cx, headCy, o); else {
     const c1 = o.cabelo, c2 = sombra(o.cabelo, 0.72), R = o.volume ?? 1; g.lineWidth = 5;
     for (let i = 0; i < 6; i++) { const x = cx - 46 + i * 18.5, y = headCy - 44 + Math.abs(i - 2.5) * 5; g.fillStyle = c1; g.strokeStyle = TINTA; g.beginPath(); g.arc(x, y, 15 * R, 0, 7); g.fill(); g.stroke(); g.strokeStyle = c2; g.lineWidth = 3.5; g.beginPath(); g.arc(x, y + 2, 7, 0.5, 4.4); g.stroke(); g.lineWidth = 5; }
-    g.fillStyle = c1; g.beginPath(); g.ellipse(cx, headCy - 62, 52, 22, 0, 0, 7); g.fill();
+    g.fillStyle = c1; g.beginPath(); g.ellipse(cx, headCy - 62, 52, 22, 0, 0, 7); g.fill(); }
   }
   g.restore();
   g.restore();
