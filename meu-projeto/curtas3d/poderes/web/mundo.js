@@ -6,7 +6,7 @@ import { facadeHD, roofHD, planksHD, ctex } from "../../kit/paint.js";
 import { construir as cidade } from "../../coracao/web/world.js";
 const box = (w, h, d, m, x, y, z, ry = 0) => { const g = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); g.position.set(x, y + h / 2, z); g.rotation.y = ry; g.castShadow = g.receiveShadow = true; return g; };
 const cor = (c) => lam("c" + c, () => ({ color: c }));
-export const CASA = [75, 0, 32], PORTA = [75, 0, 36.9], QUINTAL = [75, 0, 40], ESCOLA = [250, 0, 200], CAMPO = [40, 0, 80], AUDITORIO = [300, 0, 200], SHOPPING = [360, 0, 200], LAB = [440, 0, 200], PARQUE = [-60, 0, 60], QUADRA = [820, 0, 200], FERRO = [620, 0, 200], MIRANTE = [720, 0, 200], BAR = [920, 0, 200], COZ = [1020, 0, 200], SALA = [1120, 0, 200], RUA2 = [1240, 0, 200], BAN = [1340, 0, 200], PAT = [1460, 0, 200], GEL = [1580, 0, 200], MQ = [1700, 0, 200], MR = [1780, 0, 200], MZ = [1880, 0, 200];
+export const CASA = [75, 0, 32], PORTA = [75, 0, 36.9], QUINTAL = [75, 0, 40], ESCOLA = [250, 0, 200], CAMPO = [40, 0, 80], AUDITORIO = [300, 0, 200], SHOPPING = [360, 0, 200], LAB = [440, 0, 200], PARQUE = [-60, 0, 60], QUADRA = [820, 0, 200], FERRO = [620, 0, 200], MIRANTE = [720, 0, 200], BAR = [920, 0, 200], COZ = [1020, 0, 200], SALA = [1120, 0, 200], RUA2 = [1240, 0, 200], BAN = [1340, 0, 200], PAT = [1460, 0, 200], GEL = [1580, 0, 200], MQ = [1700, 0, 200], MR = [1780, 0, 200], MZ = [1880, 0, 200], RP = [1980, 0, 200], RF = [2080, 0, 200], RA = [2180, 0, 200], RQ = [2280, 0, 200];
 /** portas do banheiro (a real e a do lado espelhado): as cenas giram .rotation.y */
 export const BAN_PORTA = { v: [] };
 export const GEL_LUZ = { v: [] };
@@ -379,6 +379,56 @@ export function construir(M) {
     const dom = new THREE.Mesh(new THREE.SphereGeometry(55, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshBasicMaterial({ color: "#39ff6a", wireframe: true, transparent: true, opacity: 0.35 })); dom.position.set(zx, 0, zz); R.add(dom);
     const ceu = new THREE.Mesh(new THREE.SphereGeometry(58, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshBasicMaterial({ color: "#020308", side: THREE.BackSide })); ceu.position.set(zx, 0, zz); R.add(ceu);
     for (let i = 0; i < 70; i++) { const a = i * 2.39, rr = 8 + (i * 37 % 40), cb = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.5, 0.5), new THREE.MeshBasicMaterial({ color: i % 3 ? "#39ff6a" : "#b9fbc0" })); cb.position.set(zx + Math.cos(a) * rr, 3 + (i * 13 % 25), zz + Math.sin(a) * rr); cb.rotation.set(i, i * 2, 0); R.add(cb); }
+  }
+
+  // ===== Respawn: PRAÇA DA FONTE (RP), FLORESTA (RF), ARENA (RA), QUARTO DA POUSADA (RQ) — cenários só deste vídeo =====
+  { const [px, , pz] = RP;
+    const ped = ctex("rpPedra", 512, 512, (g, r) => { g.fillStyle = "#b8a98f"; g.fillRect(0, 0, 512, 512); for (let y = 0; y < 512; y += 64) for (let x = (y / 64) % 2 ? 32 : 0; x < 512; x += 64) { g.fillStyle = `rgb(${170 + r() * 40 | 0},${155 + r() * 35 | 0},${130 + r() * 30 | 0})`; g.beginPath(); g.roundRect(x + 3, y + 3, 58, 58, 12); g.fill(); g.strokeStyle = "#7d6f5a"; g.lineWidth = 3; g.stroke(); } });
+    ped.wrapS = ped.wrapT = THREE.RepeatWrapping; ped.repeat.set(10, 10);
+    const ch = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.MeshLambertMaterial({ map: ped })); ch.rotation.x = -Math.PI / 2; ch.position.set(px, 0.01, pz); ch.receiveShadow = true; R.add(ch);
+    // fonte de pedra: bacia, coluna, bacia de cima, água
+    const pd = cor("#9c8f7a"), ag = new THREE.MeshLambertMaterial({ color: "#5ec8f2", emissive: "#1d6f99" });
+    const b1 = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 2.8, 0.8, 32), pd); b1.position.set(px, 0.4, pz); b1.castShadow = b1.receiveShadow = true; R.add(b1);
+    const a1 = new THREE.Mesh(new THREE.CylinderGeometry(2.35, 2.35, 0.1, 32), ag); a1.position.set(px, 0.78, pz); R.add(a1);
+    const co = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.5, 2.2, 16), pd); co.position.set(px, 1.6, pz); co.castShadow = true; R.add(co);
+    const b2 = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 0.7, 0.4, 24), pd); b2.position.set(px, 2.8, pz); R.add(b2);
+    const a2 = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 0.95, 0.06, 24), ag); a2.position.set(px, 2.99, pz); R.add(a2);
+    const jt = new THREE.Mesh(new THREE.ConeGeometry(0.25, 0.9, 12), new THREE.MeshBasicMaterial({ color: "#bdeeff", transparent: true, opacity: 0.8 })); jt.position.set(px, 3.4, pz); R.add(jt);
+    // casas medievais em volta (enxaimel)
+    const cores = ["#f2e8cf", "#e9d8a6", "#f6bd60", "#fefae0", "#ede0d4"];
+    for (let i = 0; i < 9; i++) { const a = Math.PI + (i / 8) * Math.PI, rr = 17, x = px + Math.cos(a) * rr * 1.2, z = pz + Math.sin(a) * rr, h = 6 + (i % 3) * 1.5;
+      const fac = ctex("rpCasa" + i, 256, 256, (g) => { g.fillStyle = cores[i % 5]; g.fillRect(0, 0, 256, 256); g.strokeStyle = "#5c3d2e"; g.lineWidth = 12; g.strokeRect(6, 6, 244, 244); g.beginPath(); g.moveTo(128, 0); g.lineTo(128, 256); g.moveTo(0, 128); g.lineTo(256, 128); g.moveTo(0, 0); g.lineTo(128, 128); g.moveTo(256, 0); g.lineTo(128, 128); g.stroke(); g.fillStyle = "#ffd77a"; g.fillRect(40, 150, 50, 60); g.fillRect(166, 150, 50, 60); g.strokeStyle = "#5c3d2e"; g.lineWidth = 6; g.strokeRect(40, 150, 50, 60); g.strokeRect(166, 150, 50, 60); });
+      const m = new THREE.MeshLambertMaterial({ map: fac }), casa = new THREE.Mesh(new THREE.BoxGeometry(6, h, 6), m); casa.position.set(x, h / 2, z); casa.lookAt(px, h / 2, pz); casa.castShadow = casa.receiveShadow = true; R.add(casa);
+      const tel = new THREE.Mesh(new THREE.ConeGeometry(4.8, 3, 4), cor(i % 2 ? "#b23a48" : "#6d597a")); tel.position.set(x, h + 1.5, z); tel.rotation.y = Math.PI / 4 + Math.atan2(px - x, pz - z); tel.castShadow = true; R.add(tel); }
+    // castelo ao fundo
+    R.add(box(14, 16, 6, cor("#adb5bd"), px, 0, pz - 40)); for (const dx of [-8, 8]) { const tr = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 2.6, 24, 16), cor("#ced4da")); tr.position.set(px + dx, 12, pz - 40); R.add(tr); const tp = new THREE.Mesh(new THREE.ConeGeometry(3, 6, 16), cor("#3a0ca3")); tp.position.set(px + dx, 27, pz - 40); R.add(tp); }
+    // dois sóis (discos que brilham) no céu
+    for (const [dx, dy, r, c] of [[-26, 34, 3.2, "#fff3b0"], [12, 44, 2.0, "#ffb3c6"]]) { const sol = new THREE.Mesh(new THREE.CircleGeometry(r, 32), new THREE.MeshBasicMaterial({ color: c, fog: false })); sol.position.set(px + dx, dy, pz - 70); R.add(sol); const halo = new THREE.Mesh(new THREE.CircleGeometry(r * 2.2, 32), new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0.25, fog: false })); halo.position.set(px + dx, dy, pz - 70.1); R.add(halo); }
+    // bancos, lampiões, barraca de frutas
+    for (const a of [0.4, 2.7]) R.add(box(2.4, 0.5, 0.6, cor("#7f5539"), px + Math.cos(a) * 6, 0, pz + Math.sin(a) * 6, a));
+    for (const [dx, dz] of [[-7, 4], [7, 4], [-7, -5], [7, -5]]) { R.add(box(0.2, 3.2, 0.2, cor("#343a40"), px + dx, 0, pz + dz)); R.add(box(0.5, 0.6, 0.5, new THREE.MeshBasicMaterial({ color: "#ffd77a" }), px + dx, 3.2, pz + dz)); }
+    R.add(box(3, 1, 1.4, cor("#a0522d"), px + 9, 0, pz + 1)); R.add(box(3.2, 0.1, 1.8, cor("#e63946"), px + 9, 2.4, pz + 1)); for (const dx of [-1.2, 1.2]) R.add(box(0.1, 2.4, 0.1, cor("#5c3d2e"), px + 9 + dx, 0, pz + 1.6));
+    for (let i = 0; i < 7; i++) { const fr2 = new THREE.Mesh(new THREE.SphereGeometry(0.2, 10, 8), cor(["#e63946", "#ffb703", "#80b918"][i % 3])); fr2.position.set(px + 8 + i * 0.32, 1.15, pz + 1); R.add(fr2); }
+  }
+  { const [fx2, , fz] = RF; // floresta escura
+    const ch = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), cor("#1b3a2a")); ch.rotation.x = -Math.PI / 2; ch.position.set(fx2, 0.01, fz); ch.receiveShadow = true; R.add(ch);
+    for (let i = 0; i < 70; i++) { const a = i * 2.399, rr = 4 + (i * 13 % 30), x = fx2 + Math.cos(a) * rr, z = fz + Math.sin(a) * rr; if (Math.abs(x - fx2) < 2.2 && z > fz - 30) continue;
+      const h = 6 + (i % 5) * 1.6; R.add(box(0.5, h * 0.5, 0.5, cor("#3d2b1f"), x, 0, z)); for (let k = 0; k < 3; k++) { const cn = new THREE.Mesh(new THREE.ConeGeometry(2.2 - k * 0.5, 2.6, 10), cor(k % 2 ? "#1f4d36" : "#2d6a4f")); cn.position.set(x, h * 0.45 + k * 1.5, z); cn.castShadow = true; R.add(cn); } }
+    for (let i = 0; i < 30; i++) { const cg = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 6), new THREE.MeshBasicMaterial({ color: "#d8f3dc" })); cg.position.set(fx2 - 6 + (i * 7.3) % 12, 0.6 + (i * 3.1) % 3, fz - (i * 5.7) % 24); R.add(cg); }
+  }
+  { const [ax, , az] = RA; // arena de pedra com tochas
+    const ar = new THREE.Mesh(new THREE.CylinderGeometry(14, 14, 0.04, 48), cor("#8d7b68")); ar.position.set(ax, 0.0, az); ar.receiveShadow = true; R.add(ar);
+    const anel = new THREE.Mesh(new THREE.RingGeometry(5.8, 6.2, 48), cor("#c9184a")); anel.rotation.x = -Math.PI / 2; anel.position.set(ax, 0.03, az); R.add(anel);
+    for (let i = 0; i < 16; i++) { const a = (i / 16) * Math.PI * 2, x = ax + Math.cos(a) * 15, z = az + Math.sin(a) * 15; const col = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.7, 7, 12), cor("#a89f91")); col.position.set(x, 3.5, z); col.castShadow = true; R.add(col);
+      if (i % 2 === 0) { R.add(box(0.3, 0.8, 0.3, cor("#5c3d2e"), x - Math.cos(a) * 0.8, 3, z - Math.sin(a) * 0.8)); const fg = new THREE.Mesh(new THREE.ConeGeometry(0.3, 0.8, 8), new THREE.MeshBasicMaterial({ color: "#ff9e00" })); fg.position.set(x - Math.cos(a) * 0.8, 4.2, z - Math.sin(a) * 0.8); R.add(fg); } }
+    const lua = new THREE.Mesh(new THREE.CircleGeometry(4, 32), new THREE.MeshBasicMaterial({ color: "#ff4d6d", fog: false })); lua.position.set(ax + 10, 30, az - 60); R.add(lua);
+  }
+  { const [qx2, , qz2] = RQ; // quarto da pousada (noite)
+    R.add(box(8, 0.1, 8, cor("#7f5539"), qx2, 0, qz2)); R.add(box(8, 4, 0.2, cor("#d4a373"), qx2, 0, qz2 - 4)); for (const sx of [-4, 4]) R.add(box(0.2, 4, 8, cor("#ccd5ae"), qx2 + sx, 0, qz2)); R.add(box(8, 0.2, 8, cor("#5c3d2e"), qx2, 4, qz2));
+    R.add(box(2.2, 0.5, 3.2, cor("#6f4518"), qx2 - 2, 0, qz2 - 1.8)); R.add(box(2, 0.25, 3, cor("#f1faee"), qx2 - 2, 0.5, qz2 - 1.8)); R.add(box(1.9, 0.2, 1.8, cor("#4361ee"), qx2 - 2, 0.75, qz2 - 1.2)); R.add(box(1.2, 0.25, 0.6, cor("#fff"), qx2 - 2, 0.75, qz2 - 3));
+    R.add(box(1.6, 1.8, 0.1, new THREE.MeshBasicMaterial({ color: "#1b263b" }), qx2 + 1.5, 1.2, qz2 - 3.88)); R.add(box(1.8, 0.12, 0.2, cor("#5c3d2e"), qx2 + 1.5, 1.15, qz2 - 3.82)); R.add(box(0.12, 1.8, 0.2, cor("#5c3d2e"), qx2 + 1.5, 1.2, qz2 - 3.82));
+    const lua2 = new THREE.Mesh(new THREE.CircleGeometry(0.25, 20), new THREE.MeshBasicMaterial({ color: "#f8f9fa" })); lua2.position.set(qx2 + 1.9, 2.5, qz2 - 3.82); R.add(lua2);
+    R.add(box(0.8, 0.8, 0.6, cor("#6f4518"), qx2 - 0.4, 0, qz2 - 3.4)); R.add(box(0.15, 0.3, 0.15, new THREE.MeshBasicMaterial({ color: "#ffd77a" }), qx2 - 0.4, 0.8, qz2 - 3.4));
   }
   return { ...W, montanha };
 }
