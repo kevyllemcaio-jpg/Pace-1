@@ -50,21 +50,27 @@ function preso(g, op) {
 // símbolo rúnico do relógio (original: triângulo invertido cortado + olho)
 export function simbolo(g, x, y, r, cor) { g.save(); g.strokeStyle = cor; g.lineWidth = r * 0.18; g.lineCap = "round"; g.shadowColor = cor; g.shadowBlur = r * 0.6; g.beginPath(); g.moveTo(x - r, y - r * 0.7); g.lineTo(x + r, y - r * 0.7); g.lineTo(x, y + r); g.closePath(); g.stroke(); g.beginPath(); g.moveTo(x - r * 0.5, y - r * 0.05); g.quadraticCurveTo(x, y - r * 0.5, x + r * 0.5, y - r * 0.05); g.quadraticCurveTo(x, y + r * 0.35, x - r * 0.5, y - r * 0.05); g.stroke(); g.fillStyle = cor; g.beginPath(); g.arc(x, y - r * 0.05, r * 0.12, 0, 7); g.fill(); g.restore(); }
 
-// relógio-jaula: caixa hexagonal preta, vidro roxo com o símbolo, pulseira com placas e pequenas garras
+// relógio: todo preto, aro branco, mostrador com dois triângulos verdes (base com base = losango) e dois pretos nos cantos;
+// apagado, o verde vira vermelho. op = { luz (1 aceso, 0 apagado), giro }
 export function relogio(g, cx, cy, R, op = {}) {
-  const luz = op.luz ?? 1, gi = op.giro || 0;
-  // pulseira
-  g.fillStyle = "#1b1b22"; g.strokeStyle = TINTA; g.lineWidth = R * 0.06;
-  for (const s of [-1, 1]) { const y0 = s < 0 ? cy - R * 1.9 : cy + R * 0.6; g.fillStyle = "#1b1b22"; g.beginPath(); g.roundRect(cx - R * 0.55, y0, R * 1.1, R * 1.3, R * 0.12); g.fill(); g.stroke(); for (let k = 0; k < 3; k++) { const yy = y0 + R * 0.3 + k * R * 0.35; g.fillStyle = "#2e2e3a"; g.fillRect(cx - R * 0.48, yy - R * 0.07, R * 0.96, R * 0.14); g.fillStyle = "#6c757d"; for (const sx of [-1, 1]) { g.beginPath(); g.moveTo(cx + sx * R * 0.55, yy - R * 0.08); g.lineTo(cx + sx * R * 0.72, yy); g.lineTo(cx + sx * R * 0.55, yy + R * 0.08); g.fill(); } } }
-  // caixa hexagonal com parafusos
-  const hex = (r) => { g.beginPath(); for (let i = 0; i < 6; i++) { const a = Math.PI / 6 + (i * Math.PI) / 3; g.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r); } g.closePath(); };
-  hex(R); g.fillStyle = "#24242e"; g.fill(); g.stroke(); hex(R * 0.86); g.fillStyle = "#3a3a48"; g.fill(); g.stroke();
-  g.fillStyle = "#9aa0a6"; for (let i = 0; i < 6; i++) { const a = (i * Math.PI) / 3; g.beginPath(); g.arc(cx + Math.cos(a) * R * 0.93, cy + Math.sin(a) * R * 0.93, R * 0.05, 0, 7); g.fill(); }
-  // vidro com luz roxa
-  brilho(g, cx, cy, R * 1.6, `rgba(157,78,221,${0.55 * luz})`);
-  hex(R * 0.68); const gr = g.createRadialGradient(cx - R * 0.2, cy - R * 0.2, 2, cx, cy, R * 0.7); gr.addColorStop(0, `rgba(230,200,255,${0.4 + 0.6 * luz})`); gr.addColorStop(1, `rgba(60,9,108,1)`); g.fillStyle = gr; g.fill(); g.stroke();
-  g.save(); g.translate(cx, cy); g.rotate(gi); simbolo(g, 0, 0, R * 0.38, luz > 0.3 ? "#f3e8ff" : "#7b2cbf"); g.restore();
-  g.strokeStyle = "rgba(255,255,255,.35)"; g.lineWidth = R * 0.05; g.beginPath(); g.arc(cx - R * 0.05, cy - R * 0.05, R * 0.5, 3.6, 4.5); g.stroke();
+  const luz = op.luz ?? 1, gi = op.giro || 0, ac = luz > 0.5, C = ac ? "#39ff6a" : "#ff2a2a", C2 = ac ? "#0f9d3a" : "#9d0f0f";
+  // pulseira preta com placas
+  for (const s of [-1, 1]) { const y0 = s < 0 ? cy - R * 1.95 : cy + R * 0.55; g.fillStyle = "#121214"; g.strokeStyle = TINTA; g.lineWidth = R * 0.05; g.beginPath(); g.roundRect(cx - R * 0.62, y0, R * 1.24, R * 1.4, R * 0.14); g.fill(); g.stroke();
+    for (let k = 0; k < 3; k++) { const yy = y0 + R * 0.3 + k * R * 0.38; g.fillStyle = "#26262b"; g.beginPath(); g.roundRect(cx - R * 0.5, yy - R * 0.1, R, R * 0.2, R * 0.06); g.fill(); g.fillStyle = "#e9ecef"; g.fillRect(cx - R * 0.5, yy - R * 0.02, R * 0.12, R * 0.04); g.fillRect(cx + R * 0.38, yy - R * 0.02, R * 0.12, R * 0.04); } }
+  // corpo preto redondo com 4 encaixes
+  g.fillStyle = "#0b0b0d"; g.beginPath(); g.arc(cx, cy, R, 0, 7); g.fill(); g.lineWidth = R * 0.06; g.strokeStyle = TINTA; g.stroke();
+  g.fillStyle = "#1e1e22"; for (let i = 0; i < 4; i++) { const a = Math.PI / 4 + i * Math.PI / 2; g.beginPath(); g.arc(cx + Math.cos(a) * R * 0.92, cy + Math.sin(a) * R * 0.92, R * 0.13, 0, 7); g.fill(); }
+  // aro branco
+  g.strokeStyle = "#f8f9fa"; g.lineWidth = R * 0.12; g.beginPath(); g.arc(cx, cy, R * 0.74, 0, 7); g.stroke();
+  // brilho
+  const gr = g.createRadialGradient(cx, cy, 1, cx, cy, R * 1.7); gr.addColorStop(0, ac ? "rgba(57,255,106,.45)" : "rgba(255,42,42,.28)"); gr.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = gr; g.globalCompositeOperation = "lighter"; g.fillRect(cx - R * 1.7, cy - R * 1.7, R * 3.4, R * 3.4); g.globalCompositeOperation = "source-over";
+  // mostrador quadrado girado: 2 triângulos verdes (losango) + 2 pretos nos cantos
+  g.save(); g.translate(cx, cy); g.rotate(gi); const r = R * 0.6;
+  g.beginPath(); g.arc(0, 0, r, 0, 7); g.clip(); g.fillStyle = "#050506"; g.fillRect(-r, -r, r * 2, r * 2);
+  for (const s of [-1, 1]) { const gg = g.createLinearGradient(0, 0, s * r, 0); gg.addColorStop(0, C); gg.addColorStop(1, C2); g.fillStyle = gg; g.beginPath(); g.moveTo(0, -r * 0.95); g.lineTo(s * r * 0.62, 0); g.lineTo(0, r * 0.95); g.closePath(); g.fill(); }
+  g.strokeStyle = "#050506"; g.lineWidth = R * 0.05; g.beginPath(); g.moveTo(0, -r); g.lineTo(0, r); g.stroke();
+  g.fillStyle = "rgba(255,255,255,.35)"; g.beginPath(); g.ellipse(-r * 0.3, -r * 0.45, r * 0.25, r * 0.1, -0.6, 0, 7); g.fill();
+  g.restore();
 }
 
 export function alien(fx, tipo, x, z, op = {}, ex = {}) {
