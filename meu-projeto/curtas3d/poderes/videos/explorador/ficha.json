@@ -1,0 +1,360 @@
+{
+ "titulo": "Reencarnei em um mundo onde matar monstros dá dinheiro! (ep. 1)",
+ "proprio": true,
+ "protagonista": "tyk",
+ "parceiro": "kairo",
+ "capa": {
+  "quadro": 0,
+  "l1": "MATAR MONSTRO",
+  "l2": "DÁ DINHEIRO"
+ },
+ "legenda_chave": [
+  "celular",
+  "branca",
+  "vermelho",
+  "castelo",
+  "Exploradores",
+  "dungeons",
+  "portal",
+  "jogo",
+  "Lucas",
+  "único",
+  "espada",
+  "névoa",
+  "goblin",
+  "agora",
+  "golpe",
+  "moedas",
+  "dois",
+  "aviso",
+  "porta",
+  "trono",
+  "vermelhos",
+  "monstro",
+  "forte",
+  "likes"
+ ],
+ "linhas": [
+  {
+   "texto": "Eu era só um garoto normal, voltando pra casa olhando o celular... até que uma luz branca engoliu tudo.",
+   "cena": "rua",
+   "musica": "tenso",
+   "sfx": [
+    [
+     "celular",
+     "ting",
+     0.5
+    ],
+    [
+     "luz",
+     "whoosh",
+     0.8
+    ],
+    [
+     "engoliu",
+     "trovao",
+     1.0
+    ]
+   ]
+  },
+  {
+   "texto": "Eu acordei numa floresta de árvores gigantes, com o céu vermelho e um castelo enorme no horizonte.",
+   "cena": "floresta",
+   "musica": "tenso",
+   "sfx": [
+    [
+     "floresta",
+     "despausa",
+     0.6
+    ],
+    [
+     "vermelho",
+     "lowhit",
+     0.7
+    ],
+    [
+     "castelo",
+     "tingalto",
+     0.5
+    ]
+   ]
+  },
+  {
+   "texto": "Aventureiros de armadura passavam por mim, e uma placa dizia: Associação dos Exploradores. Entre nas dungeons.",
+   "cena": "assoc",
+   "musica": "leve",
+   "sfx": [
+    [
+     "armadura",
+     "thud",
+     0.5
+    ],
+    [
+     "placa",
+     "pop",
+     0.6
+    ],
+    [
+     "dungeons",
+     "tingalto",
+     0.6
+    ]
+   ]
+  },
+  {
+   "texto": "Um grupo entrou num portal azul gigante. Aqui, matar monstro dá dinheiro. Espera... isso é um jogo?",
+   "cena": "portal",
+   "musica": "leve",
+   "sfx": [
+    [
+     "portal",
+     "whoosh",
+     0.8
+    ],
+    [
+     "dinheiro",
+     "ting",
+     0.8
+    ],
+    [
+     "jogo",
+     "scratch",
+     0.8
+    ]
+   ]
+  },
+  {
+   "texto": "Aí, uma janela azul apareceu na minha frente. Sistema identificado. Usuário: Lucas. Nível um. Classe: desconhecida.",
+   "cena": "sistema",
+   "musica": "tenso",
+   "sfx": [
+    [
+     "janela",
+     "tingalto",
+     0.9
+    ],
+    [
+     "Sistema",
+     "ting",
+     0.7
+    ],
+    [
+     "Usuário",
+     "pop",
+     0.5
+    ],
+    [
+     "Nível",
+     "pop",
+     0.5
+    ],
+    [
+     "Classe",
+     "pop",
+     0.5
+    ],
+    [
+     "desconhecida",
+     "lowhit",
+     0.6
+    ]
+   ]
+  },
+  {
+   "texto": "Como assim? Eu consigo ver isso? E eu era o único. Ninguém mais enxergava aquele sistema.",
+   "cena": "unico",
+   "musica": "tenso",
+   "sfx": [
+    [
+     "único",
+     "lowhit",
+     0.7
+    ],
+    [
+     "sistema",
+     "ting",
+     0.5
+    ]
+   ]
+  },
+  {
+   "texto": "Me deram uma espada velha e me jogaram na primeira dungeon. Pedra, cristais azuis e névoa.",
+   "cena": "dungeon",
+   "musica": "tenso",
+   "sfx": [
+    [
+     "espada",
+     "tingalto",
+     0.6
+    ],
+    [
+     "jogaram",
+     "whoosh",
+     0.9
+    ],
+    [
+     "cristais",
+     "ting",
+     0.4
+    ]
+   ]
+  },
+  {
+   "texto": "Até que um goblin de olhos amarelos e garras compridas saiu da escuridão. Os outros recuaram. Tá... minha nova vida começa agora.",
+   "cena": "lagarto_",
+   "musica": "tenso",
+   "sfx": [
+    [
+     "goblin",
+     "lowhit",
+     0.9
+    ],
+    [
+     "garras",
+     "rangido",
+     0.6
+    ],
+    [
+     "recuaram",
+     "whoosh",
+     0.5
+    ],
+    [
+     "agora",
+     "tingalto",
+     0.8
+    ]
+   ]
+  },
+  {
+   "texto": "Ele avançou. Eu desviei por pouco e acertei um golpe só. Monstro derrotado. Mais cinquenta moedas.",
+   "cena": "golpe",
+   "musica": "leve",
+   "sfx": [
+    [
+     "avançou",
+     "whoosh",
+     0.9
+    ],
+    [
+     "desviei",
+     "whoosh",
+     0.8
+    ],
+    [
+     "golpe",
+     "crash",
+     1.0
+    ],
+    [
+     "Monstro",
+     "tingalto",
+     0.8
+    ],
+    [
+     "cinquenta",
+     "cheer",
+     0.6
+    ]
+   ]
+  },
+  {
+   "texto": "Uma luz azul envolveu meu corpo. Nível dois. Habilidade desbloqueada: absorção de experiência.",
+   "cena": "nivel",
+   "musica": "leve",
+   "sfx": [
+    [
+     "luz",
+     "whoosh",
+     0.7
+    ],
+    [
+     "Nível",
+     "tingalto",
+     0.9
+    ],
+    [
+     "Habilidade",
+     "ting",
+     0.8
+    ]
+   ]
+  },
+  {
+   "texto": "Mas aí veio um aviso: dungeon especial detectada. Rank desconhecido. E uma porta preta começou a se abrir.",
+   "cena": "aviso",
+   "musica": "tenso",
+   "sfx": [
+    [
+     "aviso",
+     "scratch",
+     0.9
+    ],
+    [
+     "Rank",
+     "lowhit",
+     0.8
+    ],
+    [
+     "porta",
+     "rangido",
+     0.9
+    ],
+    [
+     "abrir",
+     "trovao",
+     0.8
+    ]
+   ]
+  },
+  {
+   "texto": "Lá dentro, uma criatura gigante, sentada num trono de pedra. Os olhos vermelhos dela se abriram. Que tipo de monstro é esse?",
+   "cena": "trono",
+   "musica": "tenso",
+   "sfx": [
+    [
+     "criatura",
+     "lowhit",
+     0.9
+    ],
+    [
+     "olhos",
+     "trovao",
+     1.0
+    ],
+    [
+     "monstro",
+     "lowhit",
+     0.8
+    ]
+   ]
+  },
+  {
+   "texto": "Agora você decide: A, enfrentar o monstro, ou B, fugir e ficar mais forte? Com quinhentos likes, eu desbloqueio uma habilidade secreta.",
+   "cena": "cta",
+   "musica": "fim",
+   "sfx": [
+    [
+     "Agora",
+     "pausa",
+     0.7
+    ],
+    [
+     "enfrentar",
+     "pop",
+     0.6
+    ],
+    [
+     "fugir",
+     "pop",
+     0.6
+    ],
+    [
+     "quinhentos",
+     "dingdong",
+     0.7
+    ]
+   ]
+  }
+ ]
+}

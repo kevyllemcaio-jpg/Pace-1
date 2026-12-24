@@ -1,0 +1,337 @@
+{
+ "titulo": "e se você tivesse um relógio que te transforma em alien!? 👽",
+ "linhas": [
+  {
+   "texto": "Você acordou atrasado. O despertador nem tocou, e o ônibus da escola já tá virando a esquina. Se perder esse ônibus, a sua mãe te mata.",
+   "img": 0,
+   "fx": [
+    "flash",
+    [
+     "atrasado",
+     "shake"
+    ],
+    [
+     "esquina",
+     "speed"
+    ]
+   ],
+   "cor": "vermelho",
+   "sfx": [
+    [
+     "atrasado",
+     "lowhit",
+     0.5
+    ]
+   ],
+   "foco": [
+    0.61,
+    0.39
+   ]
+  },
+  {
+   "texto": "Mas aí você olha pro pulso, e tem um relógio alienígena que você nunca viu na vida, piscando uma estrela azul.",
+   "img": 1,
+   "fx": [
+    [
+     "relógio",
+     "ring"
+    ],
+    [
+     "alienígena",
+     "sparks"
+    ]
+   ],
+   "cor": "azul",
+   "sfx": [
+    [
+     "alienígena",
+     "tingalto",
+     0.45
+    ]
+   ],
+   "foco": [
+    0.45,
+    0.45
+   ]
+  },
+  {
+   "texto": "Você gira, aperta, e o seu corpo inteiro começa a brilhar. O cabelo sobe, os olhos acendem, e você sente tudo mudando.",
+   "img": 2,
+   "fx": [
+    [
+     "gira",
+     "ring"
+    ],
+    [
+     "brilhar",
+     "burst"
+    ]
+   ],
+   "cor": "azul",
+   "sfx": [
+    [
+     "aperta",
+     "pop",
+     0.4
+    ]
+   ],
+   "foco": [
+    0.5,
+    0.33
+   ]
+  },
+  {
+   "texto": "Primeiro alien: Faísca. Você vira pura eletricidade e corre tão rápido que passa o ônibus, passa os carros, e chega na escola em dois segundos.",
+   "img": 3,
+   "fx": [
+    "speed",
+    [
+     "faísca",
+     "burst"
+    ]
+   ],
+   "cor": "amarelo",
+   "sfx": [
+    [
+     "segundos",
+     "ting",
+     0.4
+    ]
+   ],
+   "foco": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "texto": "Só que de pijama. Descalço. E sem a mochila. A escola inteira para pra olhar, e alguém já tá filmando.",
+   "img": 4,
+   "fx": [
+    [
+     "pijama",
+     "shake"
+    ]
+   ],
+   "cor": "rosa",
+   "sfx": [
+    [
+     "pijama",
+     "boing",
+     0.45
+    ],
+    [
+     "mochila",
+     "risada",
+     0.35
+    ]
+   ],
+   "foco": [
+    0.5,
+    0.35
+   ]
+  },
+  {
+   "texto": "Você se esconde e gira de novo: alien Chiclete. Você estica o braço por cima do bairro inteiro, passa por cima das casas, e puxa a mochila lá do seu quarto.",
+   "img": 5,
+   "fx": [
+    [
+     "chiclete",
+     "burst"
+    ],
+    [
+     "estica",
+     "speed"
+    ]
+   ],
+   "cor": "rosa",
+   "sfx": [
+    [
+     "puxa",
+     "pop",
+     0.45
+    ]
+   ],
+   "foco": [
+    0.22,
+    0.3
+   ]
+  },
+  {
+   "texto": "Só que ela vem grudada no cabelo da diretora. Com chiclete. Muito chiclete. E ela tá olhando direto pra você.",
+   "img": 6,
+   "fx": [
+    [
+     "grudada",
+     "shake"
+    ],
+    [
+     "diretora",
+     "ring"
+    ]
+   ],
+   "cor": "vermelho",
+   "sfx": [
+    [
+     "diretora",
+     "lowhit",
+     0.5
+    ]
+   ],
+   "foco": [
+    0.5,
+    0.47
+   ]
+  },
+  {
+   "texto": "Desesperado, você gira de novo: alien Geleia. E aí dá ruim de verdade, porque você cresce, cresce, e não cabe mais na sala.",
+   "img": 7,
+   "fx": [
+    [
+     "geleia",
+     "burst"
+    ],
+    [
+     "ruim",
+     "shake"
+    ]
+   ],
+   "cor": "verde",
+   "sfx": [
+    [
+     "cabe",
+     "boing",
+     0.4
+    ]
+   ],
+   "foco": [
+    0.45,
+    0.44
+   ]
+  },
+  {
+   "texto": "O teto racha, as carteiras voam, e o relógio começa a apitar vermelho: bateria fraca. Dez, nove, oito...",
+   "img": 8,
+   "fx": [
+    "flash",
+    [
+     "racha",
+     "shake"
+    ],
+    [
+     "fraca",
+     "ring"
+    ]
+   ],
+   "cor": "vermelho",
+   "sfx": [
+    [
+     "apitar",
+     "tingalto",
+     0.45
+    ]
+   ],
+   "foco": [
+    0.5,
+    0.45
+   ]
+  },
+  {
+   "texto": "Você volta ao normal bem no meio do entulho, de pijama, coberto de geleia verde, com um buraco enorme no teto.",
+   "img": 9,
+   "fx": [
+    [
+     "normal",
+     "ring"
+    ]
+   ],
+   "cor": "amarelo",
+   "sfx": [
+    [
+     "entulho",
+     "thud",
+     0.5
+    ]
+   ],
+   "foco": [
+    0.5,
+    0.42
+   ]
+  },
+  {
+   "texto": "E é exatamente nessa hora que a sua mãe aparece na porta, segurando a sua mochila: quem fez esse buraco aqui?",
+   "img": 10,
+   "fx": [
+    [
+     "mãe",
+     "burst"
+    ],
+    [
+     "buraco",
+     "shake"
+    ]
+   ],
+   "cor": "vermelho",
+   "sfx": [
+    [
+     "buraco",
+     "lowhit",
+     0.5
+    ]
+   ],
+   "foco": [
+    0.5,
+    0.4
+   ]
+  },
+  {
+   "texto": "Você esconde o relógio nas costas, respira fundo, e sabe exatamente o que responder: foi o vento, mãe.",
+   "img": 11,
+   "fx": [
+    [
+     "vento",
+     "ring"
+    ]
+   ],
+   "cor": "azul",
+   "sfx": [
+    [
+     "vento",
+     "ting",
+     0.4
+    ]
+   ],
+   "foco": [
+    0.5,
+    0.4
+   ]
+  }
+ ],
+ "chave": {
+  "atrasado": "vermelho",
+  "ônibus": "amarelo",
+  "relógio": "azul",
+  "alienígena": "verde",
+  "brilhar": "azul",
+  "faísca": "amarelo",
+  "segundos": "amarelo",
+  "pijama": "rosa",
+  "mochila": "laranja",
+  "chiclete": "rosa",
+  "bairro": "rosa",
+  "diretora": "vermelho",
+  "geleia": "verde",
+  "ruim": "vermelho",
+  "racha": "vermelho",
+  "vermelho": "vermelho",
+  "fraca": "vermelho",
+  "normal": "verde",
+  "entulho": "amarelo",
+  "mãe": "vermelho",
+  "buraco": "vermelho",
+  "vento": "azul",
+  "eletricidade": "amarelo",
+  "filmando": "vermelho",
+  "teto": "vermelho",
+  "dez": "vermelho"
+ }
+}

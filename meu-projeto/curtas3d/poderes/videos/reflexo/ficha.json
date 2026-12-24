@@ -1,0 +1,265 @@
+{
+ "titulo": "e se o seu reflexo se mexesse 1 segundo ANTES de você!? 🪞",
+ "proprio": true,
+ "protagonista": "tyk",
+ "parceiro": "kairo",
+ "capa": {
+  "quadro": 0,
+  "l1": "MEU REFLEXO",
+  "l2": "MENTIU"
+ },
+ "legenda_chave": [
+  "reflexo",
+  "cuspiu",
+  "congela",
+  "mão",
+  "pisca",
+  "segundo",
+  "ideia",
+  "abaixa",
+  "bola",
+  "cabeça",
+  "invencível",
+  "vazio",
+  "noite",
+  "batendo",
+  "trás",
+  "porta",
+  "sozinha",
+  "ninguém",
+  "sorrindo",
+  "tchau",
+  "preso",
+  "vidro",
+  "você",
+  "distraindo"
+ ],
+ "linhas": [
+  {
+   "texto": "Você tá escovando os dentes, meio dormindo, quando percebe uma coisa estranha: o seu reflexo cuspiu antes de você.",
+   "cena": "escova",
+   "musica": "suave",
+   "sfx": [
+    [
+     0,
+     "whoosh",
+     0.3
+    ],
+    [
+     "cuspiu",
+     "pop",
+     0.45
+    ]
+   ]
+  },
+  {
+   "texto": "Você congela. Levanta a mão bem devagar... e o reflexo já tá com a mão lá em cima, te esperando.",
+   "cena": "mao",
+   "musica": "tenso",
+   "sfx": [
+    [
+     "congela",
+     "lowhit",
+     0.45
+    ],
+    [
+     "esperando",
+     "ting",
+     0.35
+    ]
+   ]
+  },
+  {
+   "texto": "Você testa de novo. Pisca, e ele pisca primeiro. Vira a cabeça, e ele já virou. Ele tá exatamente um segundo na sua frente.",
+   "cena": "testa",
+   "musica": "tenso",
+   "sfx": [
+    [
+     "Pisca",
+     "pop",
+     0.35
+    ],
+    [
+     "Vira",
+     "whoosh",
+     0.35
+    ],
+    [
+     "segundo",
+     "tingalto",
+     0.4
+    ]
+   ]
+  },
+  {
+   "texto": "Tudo que você vai fazer, ele faz antes. E isso te dá uma ideia.",
+   "cena": "ideia",
+   "musica": "leve",
+   "sfx": [
+    [
+     "ideia",
+     "tingalto",
+     0.45
+    ]
+   ]
+  },
+  {
+   "texto": "Na escola, você para do lado da janela do pátio. O seu reflexo no vidro abaixa de repente. Você abaixa também.",
+   "cena": "janela",
+   "musica": "leve",
+   "sfx": [
+    [
+     0,
+     "whoosh",
+     0.35
+    ],
+    [
+     "abaixa",
+     "whoosh",
+     0.4
+    ]
+   ]
+  },
+  {
+   "texto": "E um segundo depois, uma bola de futebol passa voando exatamente onde tava a sua cabeça. A turma inteira fica de boca aberta.",
+   "cena": "bola",
+   "musica": "leve",
+   "sfx": [
+    [
+     "bola",
+     "whoosh",
+     0.5
+    ],
+    [
+     "cabeça",
+     "crash",
+     0.45
+    ],
+    [
+     "aberta",
+     "cheer",
+     0.4
+    ]
+   ]
+  },
+  {
+   "texto": "Por uma semana inteira, você nunca mais tropeça, nunca mais leva bolada, nunca mais erra nada. Você virou praticamente invencível.",
+   "cena": "invencivel",
+   "musica": "leve",
+   "sfx": [
+    [
+     "invencível",
+     "cheer",
+     0.45
+    ]
+   ]
+  },
+  {
+   "texto": "Até que, numa noite, você acende a luz do banheiro... e o espelho tá vazio. Só o banheiro. Sem você.",
+   "cena": "vazio",
+   "musica": "tenso",
+   "sfx": [
+    [
+     "luz",
+     "taco",
+     0.4
+    ],
+    [
+     "vazio",
+     "lowhit",
+     0.5
+    ]
+   ]
+  },
+  {
+   "texto": "Um segundo depois, o seu reflexo aparece correndo, desesperado, batendo no vidro com as duas mãos e apontando pra trás de você.",
+   "cena": "bate",
+   "musica": "tenso",
+   "sfx": [
+    [
+     "batendo",
+     "thud",
+     0.5
+    ],
+    [
+     "mãos",
+     "thud",
+     0.5
+    ],
+    [
+     "trás",
+     "lowhit",
+     0.45
+    ]
+   ]
+  },
+  {
+   "texto": "Você se vira devagar. A porta do banheiro tá abrindo sozinha. Rangendo. Mas não tem ninguém ali.",
+   "cena": "porta",
+   "musica": "tenso",
+   "sfx": [
+    [
+     "abrindo",
+     "rangido",
+     0.5
+    ],
+    [
+     "ninguém",
+     "lowhit",
+     0.4
+    ]
+   ]
+  },
+  {
+   "texto": "Quando você olha de novo pro espelho, o reflexo parou de bater. Agora ele tá sorrindo. E acenando tchau.",
+   "cena": "tchau",
+   "musica": "tenso",
+   "sfx": [
+    [
+     "sorrindo",
+     "ting",
+     0.35
+    ],
+    [
+     "tchau",
+     "pausa",
+     0.45
+    ]
+   ]
+  },
+  {
+   "texto": "Porque ele nunca tava te avisando. Ele tava te distraindo. Agora quem tá preso do lado de dentro do vidro... é você.",
+   "cena": "preso",
+   "musica": "tenso",
+   "sfx": [
+    [
+     "distraindo",
+     "lowhit",
+     0.45
+    ],
+    [
+     "você",
+     "crash",
+     0.4
+    ]
+   ]
+  },
+  {
+   "texto": "E do lado de fora, alguém escova os dentes. Um segundo antes de você.",
+   "cena": "fim",
+   "musica": "fim",
+   "sfx": [
+    [
+     "escova",
+     "pop",
+     0.35
+    ],
+    [
+     "você",
+     "tingalto",
+     0.4
+    ]
+   ]
+  }
+ ]
+}

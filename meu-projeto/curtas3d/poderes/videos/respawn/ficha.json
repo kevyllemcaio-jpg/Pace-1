@@ -1,0 +1,302 @@
+{
+ "titulo": "e se toda vez que você morresse... você voltasse pro mesmo dia? 💀 (parte 1)",
+ "proprio": true,
+ "protagonista": "tyk",
+ "parceiro": "kairo",
+ "capa": {
+  "quadro": 0,
+  "l1": "MORRI 100 VEZES",
+  "l2": "E VOLTEI"
+ },
+ "legenda_chave": [
+  "sóis",
+  "fonte",
+  "menina",
+  "sombra",
+  "apaga",
+  "Respawn",
+  "floresta",
+  "quarenta",
+  "golpe",
+  "espada",
+  "cem",
+  "máscara",
+  "rosto",
+  "preso",
+  "chora",
+  "parte"
+ ],
+ "linhas": [
+  {
+   "texto": "E se você morresse atropelado voltando da escola... e acordasse num mundo de fantasia, com dois sóis no céu, na frente de uma fonte de pedra?",
+   "cena": "chega",
+   "musica": "tenso",
+   "sfx": [
+    [
+     "escola",
+     "crash",
+     1.0
+    ],
+    [
+     "acordasse",
+     "whoosh",
+     0.7
+    ],
+    [
+     "sóis",
+     "tingalto",
+     0.6
+    ]
+   ]
+  },
+  {
+   "texto": "Uma menina de cabelo branco estende a mão e sorri: finalmente você chegou. Ela te leva pra cidade, te dá comida e um quarto pra dormir.",
+   "cena": "menina",
+   "musica": "suave",
+   "sfx": [
+    [
+     "mão",
+     "ting",
+     0.6
+    ],
+    [
+     "finalmente",
+     "pop",
+     0.5
+    ],
+    [
+     "quarto",
+     "whoosh",
+     0.5
+    ]
+   ]
+  },
+  {
+   "texto": "Mas na mesma noite, uma sombra de olhos vermelhos entra pela janela, atravessa o seu peito com uma lâmina preta. E tudo apaga.",
+   "cena": "morte1",
+   "musica": "tenso",
+   "sfx": [
+    [
+     "sombra",
+     "lowhit",
+     0.8
+    ],
+    [
+     "janela",
+     "rangido",
+     0.7
+    ],
+    [
+     "atravessa",
+     "thud",
+     1.0
+    ],
+    [
+     "apaga",
+     "pausa",
+     0.7
+    ]
+   ]
+  },
+  {
+   "texto": "Você abre os olhos na frente da fonte. Mesma manhã. Mesmos sóis. E a menina estende a mão de novo: finalmente você chegou.",
+   "cena": "volta",
+   "musica": "tenso",
+   "sfx": [
+    [
+     "Você",
+     "despausa",
+     0.6
+    ],
+    [
+     "sóis",
+     "tingalto",
+     0.5
+    ],
+    [
+     "chegou",
+     "scratch",
+     0.9
+    ]
+   ]
+  },
+  {
+   "texto": "Você morreu e voltou. Respawn.",
+   "cena": "respawn",
+   "musica": "tenso",
+   "sfx": [
+    [
+     "voltou",
+     "whoosh",
+     0.7
+    ],
+    [
+     "Respawn",
+     "trovao",
+     1.0
+    ]
+   ]
+  },
+  {
+   "texto": "Você tenta fugir pela floresta, e morre. Volta. Tenta se esconder no castelo, e morre. Volta. Tenta lutar, e morre de novo.",
+   "cena": "tenta",
+   "musica": "tenso",
+   "sfx": [
+    [
+     "morre",
+     "thud",
+     0.9
+    ],
+    [
+     "Volta",
+     "whoosh",
+     0.7
+    ],
+    [
+     "castelo",
+     "lowhit",
+     0.6
+    ],
+    [
+     "novo",
+     "thud",
+     0.9
+    ]
+   ]
+  },
+  {
+   "texto": "Na morte número quarenta e sete, você já sabe tudo que vai acontecer. Cada passo da sombra. Cada golpe. Cada segundo.",
+   "cena": "sabe",
+   "musica": "leve",
+   "sfx": [
+    [
+     "número",
+     "trovao",
+     0.7
+    ],
+    [
+     "golpe",
+     "whoosh",
+     0.8
+    ],
+    [
+     "segundo",
+     "ting",
+     0.6
+    ]
+   ]
+  },
+  {
+   "texto": "Você desvia antes do ataque, pega a espada do chão e treina toda noite. Vira a pessoa mais forte do reino. Porque já morreu pra tudo.",
+   "cena": "forte",
+   "musica": "leve",
+   "sfx": [
+    [
+     "desvia",
+     "whoosh",
+     0.8
+    ],
+    [
+     "espada",
+     "tingalto",
+     0.8
+    ],
+    [
+     "reino",
+     "cheer",
+     0.6
+    ]
+   ]
+  },
+  {
+   "texto": "Na morte número cem, você finalmente vence a sombra.",
+   "cena": "vence",
+   "musica": "leve",
+   "sfx": [
+    [
+     "número",
+     "trovao",
+     0.7
+    ],
+    [
+     "vence",
+     "crash",
+     1.0
+    ]
+   ]
+  },
+  {
+   "texto": "E quando tira a máscara dela, vê o seu próprio rosto. Mais velho. Cansado.",
+   "cena": "mascara",
+   "musica": "tenso",
+   "sfx": [
+    [
+     "máscara",
+     "whoosh",
+     0.6
+    ],
+    [
+     "rosto",
+     "lowhit",
+     1.0
+    ]
+   ]
+  },
+  {
+   "texto": "Ela sussurra: eu também voltei. Muitas vezes. E agora é a sua vez de ficar preso aqui.",
+   "cena": "sussurra",
+   "musica": "tenso",
+   "sfx": [
+    [
+     "voltei",
+     "scratch",
+     0.8
+    ],
+    [
+     "preso",
+     "lowhit",
+     0.9
+    ]
+   ]
+  },
+  {
+   "texto": "Você acorda na frente da fonte. Mesma manhã. Mas dessa vez a menina não estende a mão. Ela fica parada, olhando pra você.",
+   "cena": "acorda",
+   "musica": "tenso",
+   "sfx": [
+    [
+     "fonte",
+     "despausa",
+     0.6
+    ],
+    [
+     "estende",
+     "pausa",
+     0.6
+    ]
+   ]
+  },
+  {
+   "texto": "Os olhos dela ficam vermelhos, e ela chora: você não devia ter vencido. Continua na parte dois.",
+   "cena": "fim",
+   "musica": "fim",
+   "sfx": [
+    [
+     "vermelhos",
+     "lowhit",
+     1.0
+    ],
+    [
+     "vencido",
+     "trovao",
+     0.8
+    ],
+    [
+     "parte",
+     "dingdong",
+     0.6
+    ]
+   ]
+  }
+ ]
+}

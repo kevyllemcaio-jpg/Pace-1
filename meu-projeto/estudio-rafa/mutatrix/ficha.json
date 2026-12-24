@@ -1,0 +1,502 @@
+{
+ "titulo": "e se você achasse um relógio piscando verde no quintal... e ele te transformasse em ALIEN? ⌚ (parte 1)",
+ "chave": {
+  "Mutatrix": "verde",
+  "Colossauro": "laranja",
+  "Vazio": "azul",
+  "ônibus": "amarelo",
+  "prédio": "laranja",
+  "robôs": "azul",
+  "caçador": "vermelho",
+  "Zona": "verde",
+  "Zero": "verde",
+  "esmaga": "laranja",
+  "existir": "azul",
+  "vermelho": "vermelho",
+  "energia": "vermelho",
+  "dois": "verde",
+  "roubado": "vermelho",
+  "humano": "vermelho"
+ },
+ "linhas": [
+  {
+   "texto": "E se você, do nada, tivesse andando no quintal de casa, olhasse pro chão e visse um relógio piscando verde? Você pega, ele gruda no seu pulso, e uma voz diz: você ganhou o Mutatrix.",
+   "img": 0,
+   "fx": [
+    "flash",
+    [
+     "piscando",
+     "sparks"
+    ],
+    [
+     "gruda",
+     "ring"
+    ],
+    [
+     "Mutatrix",
+     "burst"
+    ]
+   ],
+   "cor": "verde",
+   "sfx": [
+    [
+     "piscando",
+     "tingalto",
+     0.45
+    ],
+    [
+     "Mutatrix",
+     "lowhit",
+     0.55
+    ]
+   ],
+   "foco": [
+    0.55,
+    0.62
+   ]
+  },
+  {
+   "texto": "Você aperta o botão, e o seu corpo explode em músculo e escama. Um dinossauro laranja de três metros. O Colossauro.",
+   "img": 1,
+   "fx": [
+    "flash",
+    [
+     "explode",
+     "burst"
+    ],
+    [
+     "músculo",
+     "shake"
+    ],
+    [
+     "Colossauro",
+     "ring"
+    ]
+   ],
+   "cor": "laranja",
+   "sfx": [
+    [
+     "explode",
+     "lowhit",
+     0.6
+    ],
+    [
+     "Colossauro",
+     "thud",
+     0.5
+    ]
+   ],
+   "foco": [
+    0.5,
+    0.3
+   ]
+  },
+  {
+   "texto": "No dia seguinte, um ônibus perde o freio na ladeira da escola. Você entra na frente e para ele com as duas mãos.",
+   "img": 2,
+   "fx": [
+    [
+     "freio",
+     "speed"
+    ],
+    [
+     "frente",
+     "shake"
+    ],
+    [
+     "mãos",
+     "burst"
+    ]
+   ],
+   "cor": "amarelo",
+   "sfx": [
+    [
+     "freio",
+     "whoosh",
+     0.5
+    ],
+    [
+     "mãos",
+     "thud",
+     0.6
+    ]
+   ],
+   "foco": [
+    0.5,
+    0.45
+   ]
+  },
+  {
+   "texto": "E ele cresce. Dez metros. Do tamanho de um prédio. A cidade inteira filma, e ninguém sabe que é você.",
+   "img": 3,
+   "fx": [
+    [
+     "cresce",
+     "ring"
+    ],
+    [
+     "prédio",
+     "shake"
+    ],
+    [
+     "filma",
+     "sparks"
+    ]
+   ],
+   "cor": "laranja",
+   "sfx": [
+    [
+     "cresce",
+     "lowhit",
+     0.5
+    ],
+    [
+     "prédio",
+     "thud",
+     0.5
+    ]
+   ],
+   "foco": [
+    0.5,
+    0.25
+   ]
+  },
+  {
+   "texto": "Você gira de novo e vira uma sombra cheia de estrelas. O Vazio. Ele para a chuva no ar e apaga um carro com um olhar.",
+   "img": 4,
+   "fx": [
+    "flash",
+    [
+     "estrelas",
+     "sparks"
+    ],
+    [
+     "Vazio",
+     "ring"
+    ],
+    [
+     "apaga",
+     "burst"
+    ]
+   ],
+   "cor": "azul",
+   "sfx": [
+    [
+     "Vazio",
+     "tingalto",
+     0.45
+    ],
+    [
+     "apaga",
+     "pop",
+     0.5
+    ]
+   ],
+   "foco": [
+    0.5,
+    0.32
+   ]
+  },
+  {
+   "texto": "Mas o relógio não caiu do céu por acidente. Ele foi roubado. E o dono quer ele de volta.",
+   "img": 5,
+   "fx": [
+    [
+     "roubado",
+     "shake"
+    ],
+    [
+     "dono",
+     "ring"
+    ]
+   ],
+   "cor": "vermelho",
+   "sfx": [
+    [
+     "roubado",
+     "lowhit",
+     0.5
+    ]
+   ],
+   "foco": [
+    0.4,
+    0.55
+   ]
+  },
+  {
+   "texto": "Naquela noite, o céu rasga, e desce uma nave com um exército de robôs azuis.",
+   "img": 6,
+   "fx": [
+    "flash",
+    [
+     "rasga",
+     "shake"
+    ],
+    [
+     "robôs",
+     "speed"
+    ]
+   ],
+   "cor": "azul",
+   "sfx": [
+    [
+     "rasga",
+     "lowhit",
+     0.6
+    ],
+    [
+     "robôs",
+     "whoosh",
+     0.5
+    ]
+   ],
+   "foco": [
+    0.5,
+    0.3
+   ]
+  },
+  {
+   "texto": "No meio deles, o caçador. Armadura preta, e uma voz que faz o vidro tremer: me dá o relógio, humano.",
+   "img": 7,
+   "fx": [
+    [
+     "caçador",
+     "shake"
+    ],
+    [
+     "tremer",
+     "shake"
+    ],
+    [
+     "relógio",
+     "ring"
+    ]
+   ],
+   "cor": "vermelho",
+   "sfx": [
+    [
+     "caçador",
+     "lowhit",
+     0.6
+    ],
+    [
+     "humano",
+     "thud",
+     0.5
+    ]
+   ],
+   "foco": [
+    0.5,
+    0.45
+   ]
+  },
+  {
+   "texto": "Você responde: vem pegar. E o Mutatrix abre a Zona Zero. Tudo vira escuro, e ali dentro, você não pode perder.",
+   "img": 8,
+   "fx": [
+    [
+     "pegar",
+     "burst"
+    ],
+    [
+     "Zona",
+     "ring"
+    ],
+    [
+     "escuro",
+     "flash"
+    ],
+    [
+     "perder",
+     "speed"
+    ]
+   ],
+   "cor": "verde",
+   "sfx": [
+    [
+     "Zona",
+     "lowhit",
+     0.6
+    ],
+    [
+     "perder",
+     "tingalto",
+     0.4
+    ]
+   ],
+   "foco": [
+    0.55,
+    0.35
+   ]
+  },
+  {
+   "texto": "O Colossauro cresce até as nuvens e esmaga dez robôs com um pisão. O rabo varre uma fileira inteira.",
+   "img": 9,
+   "fx": [
+    "flash",
+    [
+     "nuvens",
+     "ring"
+    ],
+    [
+     "esmaga",
+     "burst"
+    ],
+    [
+     "varre",
+     "shake"
+    ]
+   ],
+   "cor": "laranja",
+   "sfx": [
+    [
+     "esmaga",
+     "thud",
+     0.7
+    ],
+    [
+     "varre",
+     "whoosh",
+     0.5
+    ]
+   ],
+   "foco": [
+    0.5,
+    0.3
+   ]
+  },
+  {
+   "texto": "Você troca pro Vazio. Ele só olha, e metade do exército deixa de existir.",
+   "img": 10,
+   "fx": [
+    "flash",
+    [
+     "olha",
+     "ring"
+    ],
+    [
+     "existir",
+     "sparks"
+    ]
+   ],
+   "cor": "azul",
+   "sfx": [
+    [
+     "olha",
+     "tingalto",
+     0.45
+    ],
+    [
+     "existir",
+     "pop",
+     0.5
+    ]
+   ],
+   "foco": [
+    0.5,
+    0.35
+   ]
+  },
+  {
+   "texto": "O caçador avança. Você gira o relógio pra acabar com ele... e o mostrador fica vermelho. Sem energia.",
+   "img": 11,
+   "fx": [
+    [
+     "avança",
+     "shake"
+    ],
+    [
+     "vermelho",
+     "flash"
+    ],
+    [
+     "energia",
+     "shake"
+    ]
+   ],
+   "cor": "vermelho",
+   "sfx": [
+    [
+     "vermelho",
+     "lowhit",
+     0.6
+    ],
+    [
+     "energia",
+     "boing",
+     0.3
+    ]
+   ],
+   "foco": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "texto": "A Zona Zero quebra. Você volta a ser só um menino, de joelhos, com o caçador olhando de cima.",
+   "img": 12,
+   "fx": [
+    [
+     "quebra",
+     "burst"
+    ],
+    [
+     "menino",
+     "shake"
+    ],
+    [
+     "cima",
+     "ring"
+    ]
+   ],
+   "cor": "vermelho",
+   "sfx": [
+    [
+     "quebra",
+     "lowhit",
+     0.6
+    ]
+   ],
+   "foco": [
+    0.35,
+    0.6
+   ]
+  },
+  {
+   "texto": "Ele estende a mão. E aí o relógio pisca verde de novo, e mostra um alien que você nunca viu. Continua na parte dois.",
+   "img": 13,
+   "fx": [
+    "flash",
+    [
+     "verde",
+     "burst"
+    ],
+    [
+     "alien",
+     "sparks"
+    ],
+    [
+     "dois",
+     "ring"
+    ]
+   ],
+   "cor": "verde",
+   "sfx": [
+    [
+     "verde",
+     "tingalto",
+     0.5
+    ],
+    [
+     "dois",
+     "dingdong",
+     0.5
+    ]
+   ],
+   "foco": [
+    0.5,
+    0.4
+   ]
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "titulo": "GELADEIRA DO AMOR 🍓 Episódio 1: quem fica sozinho vira VITAMINA",
+ "proprio": true,
+ "protagonista": "tyk",
+ "parceiro": "kairo",
+ "capa": {"quadro": 0, "l1": "QUEM FICA SOZINHO", "l2": "VIRA VITAMINA"},
+ "legenda_chave": ["vitamina", "sozinho", "feijão", "Morangela", "Bananildo", "caroço", "Uvanessa", "Limonel", "azedo", "bomba", "Pitaia", "Importada", "trinta", "fiel", "madrugada", "gaveta", "descascando", "comentaram", "ponto", "recombinação", "escolho", "sozinha", "liquidificador", "botão", "Para", "lugar", "Episódio", "salva"],
+ "linhas": [
+  {"texto": "Num reality show dentro da geladeira, quem termina a noite sozinho... vira vitamina.", "cena": "abertura", "voz": "narr", "musica": "tenso", "sfx": [[0, "lowhit", 0.6], ["vitamina", "crash", 0.5]]},
+  {"texto": "Bem-vindos à Geladeira do Amor! Eu sou a Dona Pote. Pareço sorvete... mas sou feijão. Então, aqui dentro, nada é o que parece.", "cena": "apresenta", "voz": "pote", "musica": "leve", "sfx": [["Bem-vindos", "cheer", 0.4], ["feijão", "boing", 0.5]]},
+  {"texto": "Primeiro casal da temporada: Morangela e Bananildo!", "cena": "casal1", "voz": "pote", "musica": "leve", "sfx": [["Morangela", "ting", 0.4], ["Bananildo", "cheer", 0.4]]},
+  {"texto": "Ele é alto, é amarelinho e não tem caroço nenhum. É o homem da minha vida.", "cena": "confm", "voz": "morangela", "musica": "suave", "sfx": [[0, "whoosh", 0.4]]},
+  {"texto": "E a Uvanessa ficou com o Limonel.", "cena": "casal2", "voz": "pote", "musica": "leve", "sfx": [["Limonel", "pop", 0.5]]},
+  {"texto": "Eu não sou azedo, tá? Eu só sou sincero.", "cena": "confl", "voz": "limonel", "musica": "leve", "sfx": [[0, "whoosh", 0.4], ["sincero", "boing", 0.4]]},
+  {"texto": "Mas aí, a porta da geladeira abriu... e entrou uma bomba.", "cena": "bomba", "voz": "pote", "musica": "tenso", "sfx": [["abriu", "rangido", 0.4], ["bomba", "lowhit", 0.7]]},
+  {"texto": "Oi, amores. Eu sou a Pitaia. Importada. Trinta reais o quilo.", "cena": "pitaia", "voz": "pitaia", "musica": "leve", "sfx": [["Importada", "tingalto", 0.4], ["Trinta", "dingdong", 0.4]]},
+  {"texto": "Eu sou fiel, mano. Mas... trinta reais o quilo, né?", "cena": "confb", "voz": "bananildo", "musica": "leve", "sfx": [[0, "whoosh", 0.4], ["trinta", "boing", 0.4]]},
+  {"texto": "De madrugada, o Bananildo foi escondido pra gaveta de legumes.", "cena": "noite", "voz": "pote", "musica": "tenso", "sfx": [["gaveta", "scratch", 0.3]]},
+  {"texto": "Gente! O Bananildo tá descascando pra Pitaia na gaveta!", "cena": "flagra", "voz": "uvanessa", "musica": "tenso", "sfx": [["Gente", "lowhit", 0.6], ["descascando", "crash", 0.4]]},
+  {"texto": "E vocês comentaram: a Morangela merece coisa melhor! E o Bananildo já tá passando do ponto!", "cena": "coment", "voz": "pote", "musica": "leve", "sfx": [["comentaram", "pop", 0.5], ["merece", "pop", 0.4], ["ponto", "risada", 0.4]]},
+  {"texto": "Hora da recombinação. Pitaia, com quem você quer ficar?", "cena": "cerimonia", "voz": "pote", "musica": "tenso", "sfx": [["recombinação", "lowhit", 0.5]]},
+  {"texto": "Eu escolho... o Bananildo.", "cena": "escolha", "voz": "pitaia", "musica": "tenso", "sfx": [["Bananildo", "lowhit", 0.7]]},
+  {"texto": "Pera... eu tô sozinha?", "cena": "sozinha", "voz": "morangela", "musica": "suave"},
+  {"texto": "Morangela... você vai pro liquidificador.", "cena": "liquid", "voz": "pote", "musica": "tenso", "sfx": [["liquidificador", "trovao", 0.5]]},
+  {"texto": "Mas, antes de apertarem o botão, alguém gritou lá do fundo:", "cena": "botao", "voz": "pote", "musica": "tenso", "sfx": [["botão", "taco", 0.5]]},
+  {"texto": "Para tudo! Eu fico no lugar dela!", "cena": "grito", "voz": "misterio", "musica": "tenso", "sfx": [[0, "lowhit", 0.8]]},
+  {"texto": "Quem foi? Episódio dois amanhã. Comenta aí: a Morangela merece ser salva?", "cena": "fim", "voz": "pote", "musica": "fim", "sfx": [["Episódio", "tingalto", 0.4]]}
+ ]
+}

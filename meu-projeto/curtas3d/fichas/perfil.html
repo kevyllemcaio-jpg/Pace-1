@@ -1,0 +1,15 @@
+<!doctype html><html><body style="margin:0"><canvas id="c" width="1600" height="1600"></canvas>
+<script type="module">
+import { Pen, bodyFront } from "../kit/toon.js";
+import { HEROI } from "../coracao/web/elenco.js";
+// TYK — personagem fixo do canal Caiotyk (cabeça amarela #FFD21F, moletom azul #2E86F0, botas vermelhas)
+const g = document.getElementById("c").getContext("2d"), W = 1600, C = W / 2;
+const bg = g.createRadialGradient(C, C * 0.85, 80, C, C, C * 1.1); bg.addColorStop(0, "#5fb0ff"); bg.addColorStop(1, "#1556b8"); g.fillStyle = bg; g.fillRect(0, 0, W, W);
+g.save(); g.translate(C, C * 0.95); for (let i = 0; i < 18; i++) { g.rotate(Math.PI / 9); g.fillStyle = "rgba(255,255,255,.09)"; g.beginPath(); g.moveTo(0, 0); g.lineTo(-90, -1300); g.lineTo(90, -1300); g.fill(); } g.restore();
+const glow = g.createRadialGradient(C, C * 0.8, 50, C, C * 0.8, 620); glow.addColorStop(0, "rgba(255,210,31,.45)"); glow.addColorStop(1, "rgba(255,210,31,0)"); g.fillStyle = glow; g.fillRect(0, 0, W, W);
+// busto: corpo grande, cortado embaixo, com folga para o recorte em círculo
+g.save(); g.translate(C - 300 * 2.35, 150); g.scale(2.35, 2.35);
+bodyFront(new Pen(g), HEROI.base, { mode: "stand", pose: "up", expr: "grin", seed: 3, light: -2.1 });
+g.restore();
+window.pronto = true;
+</script></body></html>
