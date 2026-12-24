@@ -37,7 +37,10 @@ def despausa(): return _sweep(0.45, 120, 1600, 0.5)
 def scratch():
     d = 0.55; t = t_(d); lfo = np.sin(2 * np.pi * 7 * t); f = 600 + 900 * lfo; ph = 2 * np.pi * np.cumsum(np.abs(f)) / SR
     return (0.5 * np.sign(np.sin(ph)) * 0.4 + noise_band(d, 800, 5000) * 0.6) * env(len(t), 0.005, 0.2)
-SONS.update({'taco': taco, 'pausa': pausa, 'despausa': despausa, 'scratch': scratch})
+def rangido():
+    d = 1.3; t = t_(d); f = 180 + 90 * np.sin(2 * np.pi * 1.3 * t) + 40 * np.sin(2 * np.pi * 9 * t); ph = 2 * np.pi * np.cumsum(f) / SR
+    return (np.sign(np.sin(ph)) * 0.25 + np.sin(ph * 3) * 0.2) * env(len(t), 0.05, 0.6) * (0.6 + 0.4 * np.sin(2 * np.pi * 23 * t) ** 2)
+SONS.update({'taco': taco, 'pausa': pausa, 'despausa': despausa, 'scratch': scratch, 'rangido': rangido})
 for l in L:
     for g in l.get('sfx', []):
         w, som, ganho = (g + [0.45])[:3]
