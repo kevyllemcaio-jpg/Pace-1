@@ -42,7 +42,6 @@ export function rua(c) {
   const lu = c.em("luz", c.b - 30), lx = RX + 7, lz = RZ - (c.f - c.a) * 0.03;
   return mk(c, (fx, f) => { pessoa(fx, LUCAS, lx, lz, { expr: f >= lu ? "susto" : "neutro", passo: f >= lu ? 0 : 1, fase: f * 0.32, balanco: 1, bracos: { d: "frente" }, olhar: f >= lu ? [0, -0.6] : [0.3, 0.6], piscar: pisca(f) });
     fx.push({ key: "celularX", cw: 64, ch: 128, x: lx + 0.2, y: 1.13, z: lz + 0.12, w: 0.08, h: 0.16, draw: (p) => { const g = p.g; g.fillStyle = "#111"; g.beginPath(); g.roundRect(4, 4, 56, 120, 10); g.fill(); g.fillStyle = "#8fd3ff"; g.fillRect(10, 14, 44, 96); } });
-    brilho(fx, lx + 0.2, 1.2, lz + 0.16, 0.22, "140,200,255", 0.35);
     for (let i = 0; i < 4; i++) pessoa(fx, AV(i + 4), RX + 6 + (i % 2) * 2.4, RZ - 6 - i * 4 + (f - c.a) * 0.04 * (i % 2 ? 1 : -1), { passo: 1, fase: f * 0.3 + i, balanco: 1 }, { seed: i });
     if (f >= lu) brilho(fx, lx, 1.5, lz - 3, 3 + pr(f, lu, lu + 20) * 30, "255,255,255", 1); }, [
     [null, () => ({ cam: C([lx + 1.2, 1.6, lz + 4.5], [lx, 1.3, lz], 42), noite: 0.62 })],
@@ -148,7 +147,9 @@ export function lagarto_(c) {
     ["garras", () => ({ cam: C([DX + 1.4, 0.9, zl + 2.4], [DX + 0.4, 0.8, zl], 34), noite: 0.55 })],
     ["escuridão", (f, t0) => ({ cam: C([DX - 2.5, 1.3, lz + 3], [DX, 1.2, lz - 5], 48), noite: 0.6, shake: 0.4 })],
     ["recuaram", () => ({ cam: C([DX + 3, 1.4, lz + 4], [DX, 1.1, lz], 46), noite: 0.6 })],
-    ["Tá", () => ({ cam: rosto(DX, lz, 0.95, 0.15, 30), noite: 0.55 })],
+    ["Tá", () => ({ cam: rosto(DX, lz, 0.95, 0.15, 30), noite: 0.5 })],
+    ["nova", () => ({ cam: C([DX - 1.2, 1.2, lz + 3], [DX, 1.3, lz - 2], 44), noite: 0.5 })],
+    ["vida", () => ({ cam: rosto(DX, lz, 0.75, -0.2, 30), noite: 0.5, over: tinta("90,190,255", 0.04) })],
     ["agora", (f, t0) => ({ cam: C([DX + 0.8, 0.5, lz + 2.8], [DX, 1.6, lz], 50), noite: 0.55, flash: flashEm(f, t0) * 0.4 })],
   ]);
 }
@@ -191,12 +192,12 @@ export function aviso(c) {
   const ui = (g, f) => { if (f >= av - 2 && f < pa - 2) janela(g, f, av - 2, [["DUNGEON ESPECIAL DETECTADA", c.em("dungeon", 1e9)], ["RANK: DESCONHECIDO", c.em("Rank", 1e9), "#ff6b6b"]], { titulo: "⚠ AVISO", cor: "#ff4d4d", y: 1120, fs: 50 }); };
   const k = pr(c.f, pa, c.b);
   return mk(c, (fx, f) => { pessoa(fx, LUCAS, lx, lz, { expr: f >= av ? "medo" : "feliz", bracos: { d: "baixo" }, olhar: f >= pa ? [0, 0] : [0, 0.2], piscar: pisca(f) }, { espelho: false }); espadaMao(fx, lx + PULSO.baixo[0], PULSO.baixo[1], lz, 0.7);
-    if (f >= pa) brilho(fx, DX, 4, DZ - 45, 4 + k * 10, "255,40,40", 0.6 * k); }, [
+    if (f >= pa) brilho(fx, DX, 4, DZ - 44.5, 3 + k * 4, "255,40,40", 0.3 * k); }, [
     [null, () => ({ cam: rosto(lx, lz, 0.95, 0.1, 30), noite: 0.5 })],
     ["aviso", (f, t0) => ({ cam: rosto(lx, lz, 0.85, -0.1, 30), noite: 0.5, over: junta(tinta("255,40,40", 0.12), glitch(f < t0 + 6 ? 1 : 0, f)), shake: 0.5 })],
     ["Rank", (f, t0) => ({ cam: corpo(lx, lz, 3.2, 42), noite: 0.5, over: junta(tinta("255,40,40", 0.12), glitch(f < t0 + 8 ? 0.8 : 0, f)) })],
     ["porta", () => ({ cam: C([lx + 0.4, 1.7, lz + 3], [DX, 3.5, DZ - 46], 40), noite: 0.6 })],
-    ["abrir", () => ({ cam: C([DX + 1.5, 1.6, DZ - 34], [DX, 3.6, DZ - 46], 46), noite: 0.6, over: tinta("255,30,30", 0.06), shake: 0.4 })],
+    ["abrir", () => ({ cam: C([DX + 1.5, 1.8, DZ - 27], [DX, 3.8, DZ - 46], 46), noite: 0.6, over: tinta("255,30,30", 0.04), shake: 0.4 })],
   ], ui, c.f >= pa ? sm(pr(c.f, pa, c.b + 10)) : 0);
 }
 // 12 — a criatura no trono; olhos vermelhos; "que tipo de monstro é esse?"
@@ -205,7 +206,7 @@ export function trono(c) {
   const kO = pr(c.f, ol, ol + 16);
   return mk(c, (fx, f) => { criatura(fx, TX, 1.0, TZ - 12.4, { olhos: kO }, 9.5); pessoa(fx, LUCAS, lx, lz, { expr: "medo", boca: fala(c, "Que"), bracos: { d: "baixo" }, piscar: false }, {}); espadaMao(fx, lx + PULSO.baixo[0], PULSO.baixo[1], lz, 0.7);
     for (let i = 0; i < 8; i++) brilho(fx, TX + (i % 2 ? 8 : -8), 3.8, TZ + 8 - Math.floor(i / 2) * 6, 1.6, "255,90,30", 0.5); }, [
-    [null, (f, t0) => ({ cam: C([DX, 3.6, DZ - 36 - pr(f, t0, t0 + 40) * 8], [DX, 3.6, DZ - 46], 46), noite: 0.6, over: tinta("255,30,30", 0.1 + pr(f, t0, t0 + 40) * 0.6) }), portaK => 1],
+    [null, (f, t0) => ({ cam: C([DX, 3.6, DZ - 36 - pr(f, t0, t0 + 40) * 8], [DX, 3.6, DZ - 46], 46), noite: 0.6, over: tinta("255,30,30", 0.06 + pr(f, t0, t0 + 40) * 0.2) })],
     ["criatura", () => ({ cam: C([TX + 0.5, 2, TZ + 14], [TX, 5, TZ - 10], 50), noite: 0.68, over: tinta("120,0,0", 0.12) })],
     ["gigante", () => ({ cam: C([TX + 2.5, 0.6, TZ - 2], [TX, 8, TZ - 12], 58), noite: 0.68, over: tinta("120,0,0", 0.12) })],
     ["trono", () => ({ cam: C([TX + 9, 3, TZ - 4], [TX, 4, TZ - 12], 46), noite: 0.68, over: tinta("120,0,0", 0.1) })],
