@@ -60,7 +60,7 @@ export function rua(c) {
     ["casa", () => ({ cam: C([lx - 3.5, 4, lz + 9], [lx, 1, lz - 3], 50), noite: 0.62 })],
     ["celular", () => ({ cam: C([lx + 0.4, 1.35, lz + 1.4], [lx + 0.05, 1.3, lz], 32), noite: 0.6, over: tinta("80,160,255", 0.08) })],
     ["luz", (f, t0) => ({ cam: rosto(lx, lz, 1.0, -0.1, 30), noite: 0.6 * (1 - pr(f, t0, t0 + 14)), over: branco(pr(f, t0 + 4, t0 + 22)), shake: 0.6 })],
-    ["engoliu", (f, t0) => ({ cam: rosto(lx, lz, 1.0, 0, 30), over: branco(1) })],
+    ["engoliu", (f, t0) => ({ cam: rosto(lx, lz, 1.0, 0, 30), over: junta(branco(1), linhas(1, "150,200,255")) })],
   ]);
 }
 // 2 — acorda na floresta gigante, céu vermelho, castelo
@@ -84,7 +84,7 @@ export function assoc(c) {
     ["armadura", () => ({ cam: C([AX + 1, 1.5, AZ + 6], [AX, 1.3, AZ + 1.5], 34), luz: "golden", over: mult("255,190,170", 0.15) })],
     ["mim", () => ({ cam: rosto(lx, lz, 0.95, 0.2, 30), luz: "golden" })],
     ["placa", () => ({ cam: C([lx - 1, 1.0, lz + 3.5], [AX, 8, AZ - 16], 58), luz: "golden" })],
-    ["Associação", () => ({ cam: C([AX, 7.5, AZ + 3], [AX, 10, AZ - 16], 46), luz: "golden" })],
+    ["Associação", (f, t0) => ({ cam: C([AX - 1.5 + (f - t0) * 0.06, 7.2 + (f - t0) * 0.02, AZ + 4 - (f - t0) * 0.08], [AX, 10, AZ - 16], 46), luz: "golden" })],
     ["dungeons", () => ({ cam: C([AX - 6, 3, AZ + 16], [AX + 2, 4, AZ - 8], 54), luz: "golden" })],
   ]);
 }
@@ -107,11 +107,11 @@ export function portal(c) {
 // 5 — a janela do SISTEMA
 export function sistema(c) {
   const lx = AX - 2, lz = AZ + 7, ja = c.em("janela", c.a + 20);
-  const ui = (g, f) => janela(g, f, ja, [["USUÁRIO: LUCAS", c.em("Usuário", 1e9)], ["NÍVEL: 1", c.em("Nível", 1e9)], ["CLASSE: ???", c.em("Classe", 1e9)], ["HABILIDADE: DESCONHECIDA", c.em("desconhecida", 1e9), "#ffd166"]], { titulo: c.f >= c.em("Sistema", 1e9) ? "SISTEMA IDENTIFICADO" : "...", y: 1180, fs: 50, lh: 78 });
+  const ui = (g, f) => janela(g, f, ja, [["USUÁRIO: LUCAS", c.em("Usuário", 1e9)], ["NÍVEL: 1", c.em("Nível", 1e9)], ["CLASSE: ???", c.em("Classe", 1e9)], ["HABILIDADE: DESCONHECIDA", c.em("desconhecida", 1e9), "#ffd166"]], { titulo: c.f >= c.em("Sistema", 1e9) ? "SISTEMA IDENTIFICADO" : "...", y: 1400, fs: 46, lh: 70 });
   return mk(c, (fx, f) => { pessoa(fx, LUCAS, lx, lz, { expr: "susto", olhar: [0, 0], piscar: pisca(f) }); if (f >= ja) brilho(fx, lx, 1.4, lz - 0.4, 2.2, "90,200,255", 0.35); avs(fx, f, c.a); }, [
     [null, () => ({ cam: corpo(lx, lz, 3.4, 42), luz: "golden" })],
     ["janela", (f, t0) => ({ cam: rosto(lx, lz, 0.95, 0, 30), luz: "golden", over: tinta("70,170,255", 0.05), flash: flashEm(f, t0) * 0.4 })],
-    ["Sistema", () => ({ cam: C([lx + 1.0, 1.1, lz + 2.8], [lx, 1.5, lz], 44), luz: "golden", over: tinta("70,170,255", 0.05) })],
+    ["Sistema", (f, t0) => ({ cam: C([lx + 1.2 - (f - t0) * 0.03, 1.1 + (f - t0) * 0.006, lz + 3.2 - (f - t0) * 0.03], [lx, 1.5, lz], 44), luz: "golden", over: tinta("70,170,255", 0.05) })],
     ["Nível", () => ({ cam: rosto(lx, lz, 0.8, 0.15, 30), luz: "golden", over: tinta("70,170,255", 0.05) })],
     ["Classe", () => ({ cam: corpo(lx, lz, 3.0, 40), luz: "golden", over: tinta("70,170,255", 0.1) })],
   ], ui);
@@ -119,7 +119,7 @@ export function sistema(c) {
 // 6 — "Como assim? Eu consigo ver isso?" — só ele enxerga
 export function unico(c) {
   const lx = AX - 2, lz = AZ + 7;
-  const ui = (g, f) => { const j = c.em("único", 1e9); if (f < j + 30) janela(g, f, c.a - 20, [["USUÁRIO: LUCAS", -99], ["NÍVEL: 1", -99]], { titulo: "SISTEMA", y: 1240, fs: 50, lh: 78 }); };
+  const ui = (g, f) => { const j = c.em("único", 1e9); if (f < j + 30) janela(g, f, c.a - 20, [["USUÁRIO: LUCAS", -99], ["NÍVEL: 1", -99]], { titulo: "SISTEMA", y: 1420, fs: 50, lh: 78 }); };
   return mk(c, (fx, f) => { avs(fx, f, c.a); pessoa(fx, LUCAS, lx, lz, { expr: "susto", boca: fala(c, "Como", "isso"), bracos: { d: f >= c.em("ver", 1e9) && f < c.em("único", 1e9) ? "frente" : "baixo" }, olhar: [0, 0], piscar: pisca(f) }); }, [
     [null, () => ({ cam: rosto(lx, lz, 0.9, -0.15, 30), luz: "golden", over: tinta("70,170,255", 0.08) })],
     ["ver", () => ({ cam: corpo(lx, lz, 3.0, 42), luz: "golden", over: tinta("70,170,255", 0.06) })],
@@ -136,7 +136,7 @@ export function dungeon(c) {
     if (f < jg - 2) { pessoa(fx, LUCAS, AX - 2, AZ + 7, { expr: "medo", bracos: { d: "baixo" }, olhar: [0.4, 0.4] }); espadaMao(fx, AX - 2 + PULSO.baixo[0], PULSO.baixo[1], AZ + 7, 0.7); }
     else { pessoa(fx, LUCAS, DX, lz, { expr: "medo", bracos: { d: "baixo" }, passo: 0.5, fase: f * 0.25, piscar: pisca(f) }); espadaMao(fx, DX + PULSO.baixo[0], PULSO.baixo[1], lz, 0.7); grupo(fx, f, lz); nevoa(fx, DX, 0.3, lz - 2, 10, f, 0.4); }
   }, [
-    [null, () => ({ cam: C([AX - 1.1, 1.3, AZ + 10], [AX - 1.8, 1.1, AZ + 7], 38), luz: "golden" })],
+    [null, (f, t0) => ({ cam: C([AX - 0.6 - (f - t0) * 0.025, 1.3, AZ + 10.4 - (f - t0) * 0.03], [AX - 1.8, 1.1, AZ + 7], 38), luz: "golden" })],
     ["jogaram", (f, t0) => ({ cam: C([DX + 2, 2.2, lz + 7], [DX, 1.3, lz - 3], 50), noite: 0.6, flash: flashEm(f, t0) * 0.6, over: linhas(f < t0 + 8 ? 1 : 0) })],
     ["Pedra", () => ({ cam: C([DX + 3, 2.5, lz - 2], [DX + 7, 3, lz - 6], 50), noite: 0.6 })],
     ["cristais", () => ({ cam: C([DX - 2, 1.6, lz - 2], [DX - 6.2, 0.8, lz - 12], 46), noite: 0.3, over: tinta("60,170,255", 0.08) })],
@@ -167,7 +167,7 @@ export function lagarto_(c) {
 // 9 — avança, desvia, golpe; monstro derrotado, +XP +moedas
 export function golpe(c) {
   const lz = DZ - 2, av = c.a, de = c.em("desviei", c.a + 25), go = c.em("golpe", c.a + 50), mo = c.em("Monstro", c.a + 70), ci = c.em("cinquenta", c.b - 30);
-  const ui = (g, f) => { if (f >= mo - 2) janela(g, f, mo - 2, [["+20 XP", ci - 14, "#a7f3d0"], ["+50 MOEDAS", ci, "#ffd166"]], { titulo: "MONSTRO DERROTADO", y: 1180, fs: 58 }); if (f >= ci) moedas(f, ci)(g); };
+  const ui = (g, f) => { if (f >= mo - 2) janela(g, f, mo - 2, [["+20 XP", ci - 14, "#a7f3d0"], ["+50 MOEDAS", ci, "#ffd166"]], { titulo: "MONSTRO DERROTADO", y: 1420, fs: 58 }); if (f >= ci) moedas(f, ci)(g); };
   const gs = go - 7; // preparação começa antes da palavra; o corte acerta na palavra
   return mk(c, (fx, f) => {
     const zl = f < de ? lerp(lz - 6, lz - 0.5, eo(pr(f, av, de))) : lz - 0.5, xl = DX - 1.0;
@@ -190,7 +190,7 @@ const lx0 = () => DX + 0.6;
 // 10 — luz azul, nível 2, habilidade
 export function nivel(c) {
   const lz = DZ - 2, lx = DX + 0.6, ni = c.em("Nível", c.a + 30), ha = c.em("Habilidade", c.a + 50), ab = c.em("absorção", c.b - 20);
-  const ui = (g, f) => { if (f >= ni - 2) janela(g, f, ni - 2, [["NÍVEL 1  →  NÍVEL 2", ni, "#a7f3d0"], ...(f >= ha ? [["HABILIDADE DESBLOQUEADA:", ha, "#e7fbff"], ["ABSORÇÃO DE EXPERIÊNCIA", ab, "#7ae0ff"]] : [])], { titulo: "LEVEL UP", y: 1100, fs: 52, lh: 82 }); };
+  const ui = (g, f) => { if (f >= ni - 2) janela(g, f, ni - 2, [["NÍVEL 1  →  NÍVEL 2", ni, "#a7f3d0"], ...(f >= ha ? [["HABILIDADE DESBLOQUEADA:", ha, "#e7fbff"], ["ABSORÇÃO DE EXPERIÊNCIA", ab, "#7ae0ff"]] : [])], { titulo: "LEVEL UP", y: 1400, fs: 50, lh: 80 }); };
   return mk(c, (fx, f) => { pessoa(fx, LUCAS, lx, lz, { expr: f >= ha ? "feliz" : "susto", inclina: resp(f), bracos: { d: "baixo", e: "abre" }, piscar: pisca(f) }); espadaMao(fx, lx + PULSO.baixo[0], PULSO.baixo[1], lz, 0.7, 1.0, 1);
     brilho(fx, lx, 1.1, lz - 0.1, 2.6 + Math.sin(f * 0.4) * 0.3, "90,190,255", 0.28); for (let i = 0; i < 10; i++) brilho(fx, lx - 0.6 + (i * 0.37) % 1.2, ((f * 0.03 + i * 0.27) % 2.4), lz + 0.2, 0.14, "170,230,255", 0.9); }, [
     [null, (f, t0) => ({ cam: corpo(lx, lz, 3.6, 44), noite: 0.5, flash: flashEm(f, t0) * 0.5 })],
@@ -203,7 +203,7 @@ export function nivel(c) {
 // 11 — AVISO vermelho; a porta preta se abre
 export function aviso(c) {
   const lz = DZ - 2, lx = DX + 0.6, av = c.em("aviso", c.a + 15), pa = c.em("porta", c.b - 50), abr = c.em("abrir", c.b - 20);
-  const ui = (g, f) => { if (f >= av - 2 && f < pa - 2) janela(g, f, av - 2, [["DUNGEON ESPECIAL DETECTADA", c.em("dungeon", 1e9)], ["RANK: DESCONHECIDO", c.em("Rank", 1e9), "#ff6b6b"]], { titulo: "⚠ AVISO", cor: "#ff4d4d", y: 1120, fs: 50 }); };
+  const ui = (g, f) => { if (f >= av - 2 && f < pa - 2) janela(g, f, av - 2, [["DUNGEON ESPECIAL DETECTADA", c.em("dungeon", 1e9)], ["RANK: DESCONHECIDO", c.em("Rank", 1e9), "#ff6b6b"]], { titulo: "⚠ AVISO", cor: "#ff4d4d", y: 1420, fs: 50 }); };
   const k = pr(c.f, pa, c.b);
   return mk(c, (fx, f) => { pessoa(fx, LUCAS, lx, lz, { expr: f >= av ? "medo" : "feliz", bracos: { d: "baixo" }, olhar: f >= pa ? [0, 0] : [0, 0.2], piscar: pisca(f) }, { espelho: false }); espadaMao(fx, lx + PULSO.baixo[0], PULSO.baixo[1], lz, 0.7);
     if (f >= pa) brilho(fx, DX, 4, DZ - 44.5, 3 + k * 4, "255,40,40", 0.3 * k); }, [
@@ -233,8 +233,8 @@ export function trono(c) {
 // 13 — congela; escolha A/B; 500 likes; tela preta
 export function cta(c) {
   const en = c.em("enfrentar", c.a + 30), fu = c.em("fugir", c.a + 70), qu = c.em("quinhentos", c.b - 60);
-  const ui = (g, f) => { janela(g, f, c.a + 4, [["A — ENFRENTAR O MONSTRO", en, "#ff8787"], ["B — FUGIR E FICAR MAIS FORTE", fu, "#7ae0ff"]], { titulo: "VOCÊ DECIDE", y: 1000, fs: 46, lh: 90, w: 940 });
-    if (f >= qu) texto(g, "500 LIKES = HABILIDADE SECRETA", 1520, "#ffd166", 54, eo(pr(f, qu, qu + 6))); preto(pr(f, c.b - 14, c.b - 2))(g); };
+  const ui = (g, f) => { janela(g, f, c.a + 4, [["A — ENFRENTAR O MONSTRO", en, "#ff8787"], ["B — FUGIR E FICAR MAIS FORTE", fu, "#7ae0ff"]], { titulo: "VOCÊ DECIDE", y: 1410, fs: 46, lh: 90, w: 940 });
+    if (f >= qu) texto(g, "500 LIKES = HABILIDADE SECRETA", 1820, "#ffd166", 52, eo(pr(f, qu, qu + 6))); preto(pr(f, c.b - 14, c.b - 2))(g); };
   return mk(c, (fx, f) => { rei(fx, TX, TZ - 9.8, { olhos: 1, levanta: 0.35 }); for (let i = 0; i < 8; i++) brilho(fx, TX + (i % 2 ? 8 : -8), 3.8, TZ + 8 - Math.floor(i / 2) * 6, 1.6, "255,90,30", 0.5); }, [
     [null, (f, t0) => ({ cam: C([TX + 0.3, 3.5, TZ + 13 - pr(f, t0, c.b) * 3], [TX, 6.8, TZ - 10], 50), noite: 0.5, over: junta(tinta("120,0,0", 0.1), (g) => { g.save(); g.globalCompositeOperation = "saturation"; g.fillStyle = "rgba(128,128,128,.55)"; g.fillRect(0, 0, 1080, 1920); g.restore(); }) })],
   ], ui, 1);
