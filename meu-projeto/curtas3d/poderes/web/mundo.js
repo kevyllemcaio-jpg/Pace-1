@@ -492,8 +492,6 @@ export function construir(M) {
     const ch = new THREE.Mesh(new THREE.PlaneGeometry(40, 50), cor("#1b1a1f")); ch.rotation.x = -Math.PI / 2; ch.position.set(x0, 0.01, z0); R.add(ch);
     R.add(box(40, 20, 1, cor("#141216"), x0, 0, z0 - 16)); for (const sx of [-1, 1]) R.add(box(1, 20, 50, cor("#141216"), x0 + sx * 18, 0, z0));
     for (let i = 0; i < 4; i++) for (const sx of [-1, 1]) { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 1.1, 16, 12), cor("#2e2a33")); p.position.set(x0 + sx * 9, 8, z0 + 8 - i * 6); R.add(p); const fg = new THREE.Mesh(new THREE.ConeGeometry(0.35, 0.9, 8), new THREE.MeshBasicMaterial({ color: "#ff3b1f" })); fg.position.set(x0 + sx * 8, 3.6, z0 + 8 - i * 6); R.add(fg); }
-    for (let i = 0; i < 4; i++) R.add(box(10 - i * 1.5, 0.5, 2, cor("#3a3540"), x0, i * 0.5, z0 - 6 - i * 1.2));
-    R.add(box(7, 2, 4, cor("#4a4452"), x0, 2, z0 - 12)); R.add(box(7, 11, 1.4, cor("#3f3946"), x0, 2, z0 - 13.6)); for (const sx of [-1, 1]) R.add(box(1.2, 3.4, 4, cor("#4a4452"), x0 + sx * 3.4, 2, z0 - 12));
     const tap = new THREE.Mesh(new THREE.PlaneGeometry(3, 24), new THREE.MeshLambertMaterial({ color: "#5c0f14" })); tap.rotation.x = -Math.PI / 2; tap.position.set(x0, 0.02, z0 + 4); R.add(tap);
   }
   return { ...W, montanha };

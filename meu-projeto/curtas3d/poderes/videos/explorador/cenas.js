@@ -4,7 +4,7 @@
 import { quadro, sm, pr, eo, lerp, kick, shake, explosao, XR, XF, XA, XD, XT, EXP } from "../../web/livre.js";
 import { pessoa } from "../../web/pessoa.js";
 import { espada } from "../../web/respawn.js";
-import { lagarto, criatura, brilho, nevoa, janela } from "../../web/explorador.js";
+import { lagarto, criatura, rei, brilho, nevoa, janela, espadaPunho } from "../../web/explorador.js";
 
 const LUCAS = { id: "lucas", pele: "#f0c7a4", cabelo: "#141418", olhos: "#5a3418", camisa: "#18181d", miolo: "#3a3d46", calca: "#141418", tenis: "#e9ecef", estilo: "liso", mangaLonga: true };
 const AV = (i) => ({ id: "av" + i, pele: ["#e0ac69", "#8d5524", "#f1c27d", "#c68642"][i % 4], cabelo: ["#7f4f24", "#1b1b1b", "#e9c46a", "#a8442a"][i % 4], olhos: "#3a2a1a", camisa: ["#8d99ae", "#6c757d", "#adb5bd", "#5c677d"][i % 4], calca: ["#343a40", "#495057", "#3d405b", "#2b2d42"][i % 4], tenis: "#5c3d2e", volume: 0.85, estilo: i % 2 ? "liso" : undefined });
@@ -27,8 +27,19 @@ function texto(g, t, y, cor, tam, k = 1) { if (k <= 0) return; g.save(); g.trans
 /** boca do Lucas quando ele fala (entre duas palavras) */
 const fala = (c, de, ate) => { const a = c.em(de, null), b = ate ? c.em(ate, null) + 14 : c.b; return a != null && c.f >= a - 2 && c.f <= b ? 0.25 + 0.55 * Math.abs(Math.sin(c.f * 0.95)) : 0; };
 /** espada empunhada: mão em (hx, hy), r = inclinação da lâmina */
-const espadaMao = (fx, hx, hy, z, r = 0.6, L = 1.0, b = 0) => espada(fx, hx + 0.38 * L * Math.sin(r), hy + 0.38 * L * Math.cos(r), z + 0.05, L, r, b);
+const espadaMao = (fx, hx, hy, z, r = 0.6, L = 1.0, b = 0) => espadaPunho(fx, hx, hy, z + 0.06, r, LUCAS.pele, b, L);
 const PULSO = { alto: [0.316, 1.77], baixo: [0.223, 0.854] };
+// ===== animação articulada: posição real da mão (mesma geometria do boneco) e golpe com preparação, giro e follow-through =====
+const resp = (f) => Math.sin(f * 0.08) * 0.015; // respiração (ninguém fica duro parado)
+function maoMundo(a, ag = 0, inc = 0) { const S = [348, 348 + ag * 170], E = [S[0] + Math.sin(a[0]) * 128, S[1] + Math.cos(a[0]) * 128], W = [E[0] + Math.sin(a[1]) * 112, E[1] + Math.cos(a[1]) * 112];
+  const dx = W[0] - 256, dy = W[1] - 1000, c = Math.cos(inc), sn = Math.sin(inc), px = 256 + dx * c - dy * sn, py = 1000 + dx * sn + dy * c; return { hx: (px - 256) / 512, hy: (1024 - py) / 512, r: Math.PI - a[1] + inc }; }
+const L2 = (A, B, t) => [lerp(A[0], B[0], t), lerp(A[1], B[1], t)];
+const KF = [[0, [0.9, 2.3], 0, 0], [0.32, [2.55, 3.45], -0.13, 0.1], [0.5, [-0.25, -0.45], 0.2, 0.28], [0.68, [-0.5, -0.95], 0.16, 0.22], [1, [0.9, 2.3], 0, 0]];
+/** golpe de espada (t 0..1): guarda → arma atrás da cabeça (corpo recua) → corte diagonal (corpo gira e abaixa) → follow-through → guarda */
+function golpeAnim(t) { t = Math.max(0, Math.min(1, t)); let i = 0; while (i < KF.length - 2 && t > KF[i + 1][0]) i++; const [t0, a0, i0, g0] = KF[i], [t1, a1, i1, g1] = KF[i + 1]; let k = (t - t0) / (t1 - t0); k = i === 1 ? eo(k) : sm(k); return { a: L2(a0, a1, k), inc: lerp(i0, i1, k), ag: lerp(g0, g1, k) }; }
+/** Lucas com espada numa pose articulada qualquer */
+function lucasEspada(fx, x, z, a, op = {}, brilhoE = 1) { const ag = op.agacha || 0, inc = op.inclina || 0; pessoa(fx, LUCAS, x, z, { ...op, bracos: { ...(op.bracos || {}), d: a } }); const m = maoMundo(a, ag, inc); espadaPunho(fx, x + m.hx, m.hy, z + 0.06, m.r, LUCAS.pele, brilhoE); }
+const GUARDA = [0.9, 2.3], ALTO = [2.75, 2.95];
 const porta = (k) => { if (EXP.portaE) { EXP.portaE.rotation.y = -k * 1.35; EXP.portaD.rotation.y = k * 1.35; } };
 /** planos por palavra */
 function planos(c, lista) { let i = 0, t0 = c.a; lista.forEach(([w], k) => { const t = w == null ? c.a : c.em(w, null) - 2; if (t != null && t >= 0 && c.f >= t && t >= t0 - 1) { i = k; t0 = t; } }); const r = lista[i][1](c.f, t0, c.f - t0); r.cam = kick({ ...r.cam, fov: r.cam.fov * (1 - 0.0025 * Math.min(40, c.f - t0)) }, c.f, t0, 0.6); r.t0 = t0; return r; }
@@ -138,8 +149,8 @@ export function lagarto_(c) {
   return mk(c, (fx, f) => {
     const lg = c.em("lagarto", 1e9) - 2, vis = f >= lg; if (vis) lagarto(fx, DX, zl - (1 - sm(pr(f, lg, lg + 20))) * 3, { fase: f * 0.15, ataque: false });
     else for (const s2 of [-0.16, 0.16]) brilho(fx, DX + s2, 1.9, zl - 3, 0.5, "255,214,10", 0.9 * pr(f, c.a, c.a + 10));
-    pessoa(fx, LUCAS, DX, lz, { expr: f >= c.em("Tá", 1e9) ? "foco" : "medo", boca: fala(c, "Tá"), bracos: { d: f >= c.em("agora", 1e9) ? "alto" : "baixo" }, piscar: pisca(f) });
-    if (f >= c.em("agora", 1e9)) espadaMao(fx, DX + PULSO.alto[0], PULSO.alto[1], lz, 0.1, 1.0, 1); else espadaMao(fx, DX + PULSO.baixo[0], PULSO.baixo[1], lz, 0.7);
+    { const ag2 = c.em("agora", 1e9), kk = sm(pr(f, ag2 - 4, ag2 + 8)); const pose = f < ag2 - 4 ? GUARDA : L2(GUARDA, ALTO, kk);
+      lucasEspada(fx, DX, lz, pose, { expr: f >= c.em("Tá", 1e9) ? "foco" : "medo", boca: fala(c, "Tá"), inclina: resp(f) - 0.05 * kk, agacha: 0.08 * Math.sin(kk * Math.PI), piscar: pisca(f) }, f >= ag2 ? 1 : 0); }
     grupo(fx, f, lz + 2.2 * sm(pr(f, re, re + 14))); nevoa(fx, DX, 0.3, lz - 3, 10, f, 0.35); }, [
     [null, () => ({ cam: C([DX + 1.6, 1.5, lz + 0.5], [DX, 1.8, zl - 3], 36), noite: 0.5 })],
     ["lagarto", () => ({ cam: C([DX + 1.5, 1.2, lz - 1], [DX, 1.2, lz - 11], 44), noite: 0.6 })],
@@ -157,19 +168,22 @@ export function lagarto_(c) {
 export function golpe(c) {
   const lz = DZ - 2, av = c.a, de = c.em("desviei", c.a + 25), go = c.em("golpe", c.a + 50), mo = c.em("Monstro", c.a + 70), ci = c.em("cinquenta", c.b - 30);
   const ui = (g, f) => { if (f >= mo - 2) janela(g, f, mo - 2, [["+20 XP", ci - 14, "#a7f3d0"], ["+50 MOEDAS", ci, "#ffd166"]], { titulo: "MONSTRO DERROTADO", y: 1180, fs: 58 }); if (f >= ci) moedas(f, ci)(g); };
+  const gs = go - 7; // preparação começa antes da palavra; o corte acerta na palavra
   return mk(c, (fx, f) => {
-    const zl = f < de ? lerp(lz - 6, lz - 1.6, eo(pr(f, av, de))) : lz - 1.2, xl = f < de ? DX : DX - 0.2;
-    if (f < mo + 30) lagarto(fx, xl, zl, { ataque: f < go, fase: f * 0.2, morto: pr(f, mo - 4, mo + 26) });
-    if (f >= go && f < go + 14) explosao(fx, DX, 1.4, zl + 0.3, pr(f, go, go + 14), 2.6, "#9be7ff");
-    const lx = f >= de && f < go ? DX + 0.9 : DX + 0.6;
-    pessoa(fx, LUCAS, lx, lz, { expr: f < go ? "grito" : "foco", inclina: f >= de && f < go ? 0.22 : 0, bracos: { d: f >= go && f < go + 10 ? "frente" : "alto" }, piscar: false });
-    if (f >= go && f < go + 10) espada(fx, lx - 0.3, 1.2, lz + 0.1, 1.1, -1.4, 1); else espadaMao(fx, lx + PULSO.alto[0], PULSO.alto[1], lz, 0.1, 1.0, 1);
+    const zl = f < de ? lerp(lz - 6, lz - 0.5, eo(pr(f, av, de))) : lz - 0.5, xl = DX - 1.0;
+    const atq = f < de - 4 ? 0.5 * pr(f, av, de - 4) : f < go ? 0.5 + 0.5 * pr(f, de - 4, de + 6) : 1; // ergue as garras → golpeia
+    if (f < mo + 30) lagarto(fx, xl, zl, { ataque: f >= go ? 1 - 0.6 * pr(f, go, go + 5) : atq, fase: f * 0.2, morto: pr(f, mo - 4, mo + 26) });
+    if (f >= go && f < go + 14) explosao(fx, xl + 0.2, 1.3, zl + 0.3, pr(f, go, go + 14), 2.4, "#9be7ff");
+    const desv = sm(pr(f, de - 3, de + 5)) * (1 - sm(pr(f, gs - 2, gs + 4)) * 0.4), lx = DX + 0.75 * desv;
+    let pose = GUARDA, inc = resp(f) - 0.28 * desv, ag = 0.32 * desv * (1 - pr(f, de + 6, gs)) + 0.05;
+    if (f >= gs) { const A = golpeAnim(pr(f, gs, gs + 20)); pose = A.a; inc = A.inc; ag = A.ag; }
+    lucasEspada(fx, lx, lz, pose, { expr: f >= gs && f < gs + 16 ? "grito" : f < de + 6 ? "susto" : "foco", inclina: inc, agacha: ag, passo: f >= de - 3 && f < de + 5 ? 0.6 : 0, fase: f * 0.6, piscar: false }, 1);
   }, [
-    [null, (f, t0) => ({ cam: C([DX + 0.7, 1.4, lz + 2.6], [DX, 1.3, lz - 3], 46), noite: 0.55, over: linhas(1), shake: 0.6 })],
-    ["desviei", (f, t0) => ({ cam: C([DX + 3, 1.2, lz + 1], [DX + 0.3, 1.2, lz - 1], 44), noite: 0.55, over: linhas(0.7) })],
-    ["golpe", (f, t0) => ({ cam: C([DX - 2.4, 1.0, lz + 1.6], [DX + 0.3, 1.3, lz - 1], 44), noite: 0.5, flash: flashEm(f, t0), shake: f < t0 + 10 ? 1.6 : 0, over: linhas(f < t0 + 12 ? 1 : 0, "160,230,255") })],
-    ["Monstro", () => ({ cam: C([DX + 1.6, 1.4, lz + 3.6], [DX, 1.2, lz - 1], 46), noite: 0.5, over: tinta("90,190,255", 0.06) })],
-    ["cinquenta", () => ({ cam: rosto(lx0(), lz, 0.9, 0.1, 30), noite: 0.5 })],
+    [null, (f, t0) => ({ cam: C([DX, 1.4, lz + 5.2], [DX - 0.15, 1.3, lz - 1], 48), noite: 0.55, over: linhas(1), shake: 0.6 })],
+    ["desviei", (f, t0) => ({ cam: C([DX + 1.0, 1.2, lz + 5], [DX, 1.2, lz - 0.3], 48), noite: 0.55, over: linhas(0.7) })],
+    ["golpe", (f, t0) => ({ cam: C([DX - 0.2, 1.1, lz + 5.4], [DX - 0.2, 1.2, lz - 0.3], 48), noite: 0.5, flash: flashEm(f, t0), shake: f < t0 + 10 ? 1.6 : 0, over: linhas(f < t0 + 12 ? 1 : 0, "160,230,255") })],
+    ["Monstro", () => ({ cam: C([DX - 0.2, 1.4, lz + 4], [DX - 0.3, 1.2, lz - 0.5], 46), noite: 0.5, over: tinta("90,190,255", 0.06) })],
+    ["cinquenta", () => ({ cam: rosto(DX + 0.45, lz, 0.9, 0.1, 30), noite: 0.5 })],
   ], ui);
 }
 const lx0 = () => DX + 0.6;
@@ -177,7 +191,7 @@ const lx0 = () => DX + 0.6;
 export function nivel(c) {
   const lz = DZ - 2, lx = DX + 0.6, ni = c.em("Nível", c.a + 30), ha = c.em("Habilidade", c.a + 50), ab = c.em("absorção", c.b - 20);
   const ui = (g, f) => { if (f >= ni - 2) janela(g, f, ni - 2, [["NÍVEL 1  →  NÍVEL 2", ni, "#a7f3d0"], ...(f >= ha ? [["HABILIDADE DESBLOQUEADA:", ha, "#e7fbff"], ["ABSORÇÃO DE EXPERIÊNCIA", ab, "#7ae0ff"]] : [])], { titulo: "LEVEL UP", y: 1100, fs: 52, lh: 82 }); };
-  return mk(c, (fx, f) => { pessoa(fx, LUCAS, lx, lz, { expr: f >= ha ? "feliz" : "susto", bracos: { d: "baixo", e: "abre" }, piscar: pisca(f) }); espadaMao(fx, lx + PULSO.baixo[0], PULSO.baixo[1], lz, 0.7, 1.0, 1);
+  return mk(c, (fx, f) => { pessoa(fx, LUCAS, lx, lz, { expr: f >= ha ? "feliz" : "susto", inclina: resp(f), bracos: { d: "baixo", e: "abre" }, piscar: pisca(f) }); espadaMao(fx, lx + PULSO.baixo[0], PULSO.baixo[1], lz, 0.7, 1.0, 1);
     brilho(fx, lx, 1.1, lz - 0.1, 2.6 + Math.sin(f * 0.4) * 0.3, "90,190,255", 0.28); for (let i = 0; i < 10; i++) brilho(fx, lx - 0.6 + (i * 0.37) % 1.2, ((f * 0.03 + i * 0.27) % 2.4), lz + 0.2, 0.14, "170,230,255", 0.9); }, [
     [null, (f, t0) => ({ cam: corpo(lx, lz, 3.6, 44), noite: 0.5, flash: flashEm(f, t0) * 0.5 })],
     ["corpo", () => ({ cam: C([lx + 0.6, 0.4, lz + 2.6], [lx, 1.6, lz], 54), noite: 0.5 })],
@@ -204,13 +218,14 @@ export function aviso(c) {
 export function trono(c) {
   const ol = c.em("olhos", c.a + 70), lx = TX, lz = TZ + 8;
   const kO = pr(c.f, ol, ol + 16);
-  return mk(c, (fx, f) => { criatura(fx, TX, 1.0, TZ - 12.4, { olhos: kO }, 9.5); pessoa(fx, LUCAS, lx, lz, { expr: "medo", boca: fala(c, "Que"), bracos: { d: "baixo" }, piscar: false }, {}); espadaMao(fx, lx + PULSO.baixo[0], PULSO.baixo[1], lz, 0.7);
+  return mk(c, (fx, f) => { rei(fx, TX, TZ - 9.8, { olhos: kO }); pessoa(fx, LUCAS, lx, lz, { expr: "medo", boca: fala(c, "Que"), bracos: { d: "baixo" }, piscar: false }, {}); espadaMao(fx, lx + PULSO.baixo[0], PULSO.baixo[1], lz, 0.7);
     for (let i = 0; i < 8; i++) brilho(fx, TX + (i % 2 ? 8 : -8), 3.8, TZ + 8 - Math.floor(i / 2) * 6, 1.6, "255,90,30", 0.5); }, [
     [null, (f, t0) => ({ cam: C([DX, 3.6, DZ - 36 - pr(f, t0, t0 + 40) * 8], [DX, 3.6, DZ - 46], 46), noite: 0.6, over: tinta("255,30,30", 0.06 + pr(f, t0, t0 + 40) * 0.2) })],
-    ["criatura", () => ({ cam: C([TX + 0.5, 2, TZ + 14], [TX, 5, TZ - 10], 50), noite: 0.68, over: tinta("120,0,0", 0.12) })],
-    ["gigante", () => ({ cam: C([TX + 2.5, 0.6, TZ - 2], [TX, 8, TZ - 12], 58), noite: 0.68, over: tinta("120,0,0", 0.12) })],
-    ["trono", () => ({ cam: C([TX + 9, 3, TZ - 4], [TX, 4, TZ - 12], 46), noite: 0.68, over: tinta("120,0,0", 0.1) })],
-    ["olhos", (f, t0) => ({ cam: C([TX, 6.4, TZ - 5], [TX, 6.3, TZ - 12.4], 34), noite: 0.62, flash: flashEm(f, t0 + 12) * 0.5, shake: f > t0 + 10 ? 0.8 : 0, over: tinta("140,0,0", 0.1) })],
+    ["criatura", () => ({ cam: C([TX + 0.5, 3, TZ + 17], [TX, 6.3, TZ - 10], 50), noite: 0.5, over: tinta("120,0,0", 0.12) })],
+    ["gigante", () => ({ cam: C([TX + 3, 0.8, TZ - 1], [TX, 7.5, TZ - 10], 62), noite: 0.5, over: tinta("120,0,0", 0.12) })],
+    ["sentada", () => ({ cam: C([TX - 1, 1.2, TZ + 8], [TX, 5, TZ - 10], 62), noite: 0.5, over: tinta("120,0,0", 0.1) })],
+    ["trono", () => ({ cam: C([TX + 6, 3.5, TZ + 13], [TX, 6.3, TZ - 10], 50), noite: 0.5, over: tinta("120,0,0", 0.1) })],
+    ["olhos", (f, t0) => ({ cam: C([TX, 10.3, TZ - 3.5], [TX, 10.4, TZ - 9.8], 34), noite: 0.5, flash: flashEm(f, t0 + 12) * 0.3, shake: f > t0 + 10 ? 0.8 : 0 })],
     ["Que", () => ({ cam: rosto(lx, lz, 0.95, 0.15, 30), noite: 0.6, over: tinta("140,0,0", 0.14) })],
     ["monstro", () => ({ cam: rosto(lx, lz, 0.7, -0.05, 30), noite: 0.6, over: tinta("140,0,0", 0.16), shake: 0.8 })],
   ], null, 1);
@@ -220,7 +235,7 @@ export function cta(c) {
   const en = c.em("enfrentar", c.a + 30), fu = c.em("fugir", c.a + 70), qu = c.em("quinhentos", c.b - 60);
   const ui = (g, f) => { janela(g, f, c.a + 4, [["A — ENFRENTAR O MONSTRO", en, "#ff8787"], ["B — FUGIR E FICAR MAIS FORTE", fu, "#7ae0ff"]], { titulo: "VOCÊ DECIDE", y: 1000, fs: 46, lh: 90, w: 940 });
     if (f >= qu) texto(g, "500 LIKES = HABILIDADE SECRETA", 1520, "#ffd166", 54, eo(pr(f, qu, qu + 6))); preto(pr(f, c.b - 14, c.b - 2))(g); };
-  return mk(c, (fx, f) => { criatura(fx, TX, 1.0, TZ - 12.4, { olhos: 1, levanta: 0.35 }, 9.5); for (let i = 0; i < 8; i++) brilho(fx, TX + (i % 2 ? 8 : -8), 3.8, TZ + 8 - Math.floor(i / 2) * 6, 1.6, "255,90,30", 0.5); }, [
-    [null, (f, t0) => ({ cam: C([TX + 0.3, 3, TZ + 9 - pr(f, t0, c.b) * 3], [TX, 6, TZ - 12], 48), noite: 0.66, over: junta(tinta("120,0,0", 0.1), (g) => { g.save(); g.globalCompositeOperation = "saturation"; g.fillStyle = "rgba(128,128,128,.55)"; g.fillRect(0, 0, 1080, 1920); g.restore(); }) })],
+  return mk(c, (fx, f) => { rei(fx, TX, TZ - 9.8, { olhos: 1, levanta: 0.35 }); for (let i = 0; i < 8; i++) brilho(fx, TX + (i % 2 ? 8 : -8), 3.8, TZ + 8 - Math.floor(i / 2) * 6, 1.6, "255,90,30", 0.5); }, [
+    [null, (f, t0) => ({ cam: C([TX + 0.3, 3.5, TZ + 13 - pr(f, t0, c.b) * 3], [TX, 6.8, TZ - 10], 50), noite: 0.5, over: junta(tinta("120,0,0", 0.1), (g) => { g.save(); g.globalCompositeOperation = "saturation"; g.fillStyle = "rgba(128,128,128,.55)"; g.fillRect(0, 0, 1080, 1920); g.restore(); }) })],
   ], ui, 1);
 }
