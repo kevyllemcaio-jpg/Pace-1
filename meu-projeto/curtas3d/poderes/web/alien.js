@@ -14,7 +14,19 @@ function magmo(g, op) {
   const V = "#f77f00", VE = "#c25e00", VC = "#ffc27a", BAR = "#fff1d6", ESP = "#8a3b00";
   const pele = (path, cor = V) => { g.fillStyle = cor; g.strokeStyle = TINTA; g.lineWidth = 7; g.fill(path); g.stroke(path); };
   // cauda grossa saindo por trás (lado direito)
-  { const c = new Path2D(); c.moveTo(330, 700); c.quadraticCurveTo(470, 760, 500, 960); c.quadraticCurveTo(470, 900, 300, 790); c.closePath(); pele(c, VE); }
+  { // cauda normal: grossa na base, afinando, curvando pra fora; escamas no corpo e placas no dorso
+    const P = (t) => [350 + 140 * Math.sin(t * 1.9) - 20 * t, 770 + 240 * t], W = (t) => 52 * (1 - t) + 6;
+    const N = 24, esq = [], dir = [];
+    for (let i = 0; i <= N; i++) { const t = i / N, [x, y] = P(t), [x2, y2] = P(Math.min(1, t + 0.01)), dx = x2 - x, dy = y2 - y, l = Math.hypot(dx, dy) || 1, nx = -dy / l, ny = dx / l; esq.push([x + nx * W(t), y + ny * W(t)]); dir.push([x - nx * W(t), y - ny * W(t)]); }
+    const c = new Path2D(); c.moveTo(...esq[0]); esq.forEach((p) => c.lineTo(...p)); dir.reverse().forEach((p) => c.lineTo(...p)); c.closePath();
+    pele(c, V); g.save(); g.clip(c);
+    g.strokeStyle = VE; g.lineWidth = 3.5;
+    for (let i = 1; i < 22; i++) { const t = i / 23, [x, y] = P(t), w = W(t); for (let j = -2; j <= 2; j++) { const xx = x + j * w * 0.42 + (i % 2) * w * 0.21; g.beginPath(); g.arc(xx, y, w * 0.24, 0.15, Math.PI - 0.15); g.stroke(); } }
+    g.fillStyle = "rgba(0,0,0,.12)"; g.beginPath(); dir.forEach((p, i) => (i ? g.lineTo(...p) : g.moveTo(...p))); g.lineTo(P(1)[0], P(1)[1]); g.fill();
+    g.restore(); g.strokeStyle = TINTA; g.lineWidth = 7; g.stroke(c);
+    g.fillStyle = ESP; g.strokeStyle = TINTA; g.lineWidth = 4;
+    for (let k = 1; k < 9; k++) { const t = k / 10, [x, y] = P(t), [x2, y2] = P(t + 0.01), a = Math.atan2(y2 - y, x2 - x), w = W(t), h = 10 + w * 0.45, ex = x + Math.cos(a - Math.PI / 2) * w, ey = y + Math.sin(a - Math.PI / 2) * w; g.save(); g.translate(ex, ey); g.rotate(a); g.beginPath(); g.moveTo(-h * 0.55, 2); g.lineTo(0, -h); g.lineTo(h * 0.55, 2); g.closePath(); g.fill(); g.stroke(); g.restore(); }
+  }
   // pernas musculosas com garras
   for (const s of [-1, 1]) { const l = new Path2D(); l.moveTo(256 + s * 30, 700); l.quadraticCurveTo(256 + s * 170, 720, 256 + s * 150, 860); l.lineTo(256 + s * 130, 960); l.lineTo(256 + s * 50, 960); l.quadraticCurveTo(256 + s * 60, 830, 256 + s * 20, 760); l.closePath(); pele(l);
     g.fillStyle = VE; g.beginPath(); g.ellipse(256 + s * 120, 800, 36, 60, s * 0.3, 0, 7); g.fill();
