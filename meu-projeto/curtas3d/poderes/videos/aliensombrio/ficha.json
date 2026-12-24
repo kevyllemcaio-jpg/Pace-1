@@ -10,10 +10,10 @@
  },
  "legenda_chave": [
   "Mutatrix",
-  "Magmo",
+  "Colossauro",
   "prédio",
   "animal",
-  "Preso",
+  "Vazio",
   "lembrança",
   "robôs",
   "Zona",
@@ -32,7 +32,7 @@
    "sfx": []
   },
   {
-   "texto": "Você gira o mostrador e o seu corpo explode em músculo e escama. Um dinossauro laranja de três metros. O Magmo.",
+   "texto": "Você gira o mostrador e o seu corpo explode em músculo e escama. Um dinossauro laranja de três metros. O Colossauro.",
    "cena": "gira",
    "musica": "leve",
    "sfx": []
@@ -50,7 +50,7 @@
    "sfx": []
   },
   {
-   "texto": "Você gira de novo e vira uma sombra cheia de estrelas, sem boca. O Preso. Ele muda a realidade. Apaga um carro. Para a chuva no ar.",
+   "texto": "Você gira de novo e vira uma sombra cheia de estrelas, sem boca. O Vazio. Ele muda a realidade. Apaga um carro. Para a chuva no ar.",
    "cena": "preso",
    "musica": "tenso",
    "sfx": []
@@ -74,13 +74,13 @@
    "sfx": []
   },
   {
-   "texto": "O Magmo cresce até as nuvens e esmaga dez robôs com um pisão. O rabo varre uma fileira inteira.",
+   "texto": "O Colossauro cresce até as nuvens e esmaga dez robôs com um pisão. O rabo varre uma fileira inteira.",
    "cena": "luta1",
    "musica": "leve",
    "sfx": []
   },
   {
-   "texto": "O Preso só olha, e metade do exército deixa de existir. Os outros viram poeira no ar.",
+   "texto": "O Vazio só olha, e metade do exército deixa de existir. Os outros viram poeira no ar.",
    "cena": "luta2",
    "musica": "leve",
    "sfx": []
@@ -98,7 +98,7 @@
    "sfx": []
   },
   {
-   "texto": "Os robôs não eram invasores. Eram guardas. E o Preso não era um poder. Era o prisioneiro.",
+   "texto": "Os robôs não eram invasores. Eram guardas. E o Vazio não era um poder. Era um prisioneiro.",
    "cena": "verdade",
    "musica": "tenso",
    "sfx": []
