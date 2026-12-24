@@ -49,7 +49,7 @@ function magmo(g, op) {
   // sombra de volume nos ombros
   g.fillStyle = "rgba(0,0,0,.12)"; g.beginPath(); g.ellipse(400, 420, 50, 110, -0.3, 0, 7); g.fill();
   // losango do relógio no peito
-  { const cx = 256, cy = 420, r = 34; g.fillStyle = "#0b0b0d"; g.beginPath(); g.arc(cx, cy, r + 12, 0, 7); g.fill(); g.strokeStyle = "#f8f9fa"; g.lineWidth = 6; g.stroke(); const gr = g.createRadialGradient(cx, cy, 2, cx, cy, r); gr.addColorStop(0, "#39ff6a"); gr.addColorStop(1, "#0f9d3a"); g.fillStyle = gr; g.beginPath(); g.arc(cx, cy, r, 0, 7); g.fill(); g.fillStyle = "#050506"; g.beginPath(); g.moveTo(cx, cy - r * 0.9); g.lineTo(cx + r * 0.55, cy); g.lineTo(cx, cy + r * 0.9); g.lineTo(cx - r * 0.55, cy); g.closePath(); g.fill(); }
+  emblemaPixel(g, 256, 420, 6, 11, true);
   // braços enormes: bíceps, antebraço e mão de 3 garras
   for (const s of [-1, 1]) { const a = ap * 2.3 + 0.18, S = [256 + s * 165, 345], E = [S[0] + s * Math.sin(a) * 70 + s * 20, S[1] + Math.cos(a) * 160], W = [E[0] + s * Math.sin(a * 1.05) * 30, E[1] + Math.cos(a * 1.05) * 150];
     cap(g, [S, E], 92, V, 7); cap(g, [E, W], 74, V, 7);
@@ -115,12 +115,8 @@ function preso(g, op) {
   g.save(); g.shadowColor = "rgba(120,140,230,.9)"; g.shadowBlur = 16; g.drawImage(L, 0, 0); g.shadowBlur = 3; g.shadowColor = BORDA; g.drawImage(L, 0, 0); g.restore(); g.drawImage(L, 0, 0);
   // olhos brilhando
   for (const s of [-1, 1]) { brilho(g, 256 + s * 44, 185, 60, "rgba(230,230,255,.55)"); g.fillStyle = "#f4f4ff"; g.beginPath(); g.ellipse(256 + s * 44, 185, 31, 18, s * -0.35, 0, 7); g.fill(); g.fillStyle = "#000"; g.beginPath(); g.ellipse(256 + s * 44, 186, 5, 14, 0, 0, 7); g.fill(); }
-  // símbolo do relógio pequeno e PIXELADO no peito (grade 9×9)
-  { const px = 3.2, cx = 256, cy = 385, N = 9, c0 = (N - 1) / 2;
-    for (let yy = 0; yy < N; yy++) for (let xx = 0; xx < N; xx++) { const dx = xx - c0, dy = yy - c0, d = Math.hypot(dx, dy); let cor = null;
-      if (d <= 4.4 && d > 3.5) cor = "#f8f9fa"; else if (d <= 3.5) cor = Math.abs(dx) / 1.9 + Math.abs(dy) / 3.4 <= 1 ? "#050506" : (d < 2.2 ? "#39ff6a" : "#14b34a");
-      if (cor) { g.fillStyle = cor; g.fillRect(Math.round(cx + dx * px - px / 2), Math.round(cy + dy * px - px / 2), Math.ceil(px), Math.ceil(px)); } }
-    brilho(g, cx, cy, 26, "rgba(57,255,106,.35)"); }
+  // símbolo do relógio pequeno e pixelado no peito
+  emblemaPixel(g, 256, 385, 3.2, 9, true);
 }
 
 // símbolo rúnico do relógio (original: triângulo invertido cortado + olho)
@@ -128,7 +124,24 @@ export function simbolo(g, x, y, r, cor) { g.save(); g.strokeStyle = cor; g.line
 
 // relógio: todo preto, aro branco, mostrador com dois triângulos verdes (base com base = losango) e dois pretos nos cantos;
 // apagado, o verde vira vermelho. op = { luz (1 aceso, 0 apagado), giro }
+// emblema pixelado: aro branco, disco verde (ou vermelho apagado) e losango preto, em grade N×N
+export function emblemaPixel(g, cx, cy, px, N, ac = true) {
+  const c0 = (N - 1) / 2, rr = N / 2, C = ac ? "#39ff6a" : "#ff2a2a", C2 = ac ? "#14b34a" : "#a51515";
+  brilho(g, cx, cy, px * N * 0.9, ac ? "rgba(57,255,106,.35)" : "rgba(255,42,42,.3)");
+  g.fillStyle = "#0b0b0d"; g.fillRect(Math.round(cx - (rr + 0.6) * px), Math.round(cy - (rr + 0.6) * px), 0, 0);
+  for (let yy = 0; yy < N; yy++) for (let xx = 0; xx < N; xx++) { const dx = xx - c0, dy = yy - c0, d = Math.hypot(dx, dy); let cor = null;
+    if (d <= rr - 0.1 && d > rr - 1.0) cor = "#f8f9fa"; else if (d <= rr - 1.0) cor = Math.abs(dx) / (rr * 0.5) + Math.abs(dy) / (rr * 0.82) <= 1 ? "#050506" : (d < rr * 0.5 ? C : C2);
+    if (cor) { g.fillStyle = cor; g.fillRect(Math.round(cx + dx * px - px / 2), Math.round(cy + dy * px - px / 2), Math.ceil(px), Math.ceil(px)); } }
+}
+
 export function relogio(g, cx, cy, R, op = {}) {
+  // pixelado: desenha o relógio liso num canvas pequeno e amplia sem suavização
+  const PX = op.pixel ?? Math.max(3, R / 14), K = Math.ceil((R * 4.2) / PX), cv = document.createElement("canvas"); cv.width = cv.height = K;
+  const q = cv.getContext("2d"); q.save(); q.scale(1 / PX, 1 / PX); relogioLiso(q, K * PX / 2, K * PX / 2, R, op); q.restore();
+  g.save(); g.imageSmoothingEnabled = false; g.drawImage(cv, cx - K * PX / 2, cy - K * PX / 2, K * PX, K * PX); g.restore();
+}
+
+function relogioLiso(g, cx, cy, R, op = {}) {
   const luz = op.luz ?? 1, gi = op.giro || 0, ac = luz > 0.5, C = ac ? "#39ff6a" : "#ff2a2a", C2 = ac ? "#0f9d3a" : "#9d0f0f";
   // pulseira preta com placas
   for (const s of [-1, 1]) { const y0 = s < 0 ? cy - R * 1.95 : cy + R * 0.55; g.fillStyle = "#121214"; g.strokeStyle = TINTA; g.lineWidth = R * 0.05; g.beginPath(); g.roundRect(cx - R * 0.62, y0, R * 1.24, R * 1.4, R * 0.14); g.fill(); g.stroke();
