@@ -1,5 +1,5 @@
 # e se o seu reflexo se mexesse 1 segundo ANTES de você!? 🪞
-Vídeo animado de 1min12 com cenários próprios (banheiro com espelho de verdade e pátio da escola) e personagens de corpo normal.
+Vídeo animado de 1min11 com cenários próprios (banheiro com espelho de verdade e pátio da escola) e personagens de corpo normal.
 
 **Título:** e se o seu reflexo se mexesse 1 segundo ANTES de você!? 🪞
 
