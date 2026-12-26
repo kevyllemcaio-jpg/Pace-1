@@ -1,12 +1,12 @@
 # 7 jogos offline que parecem de console: pacote de postagem
 
 ## Título (escolha 1)
-1. Ninguém acredita que isso é jogo de celular
-2. Testei no modo avião e parece PS4
-3. Isso roda no seu celular SEM INTERNET?!
+1. 7 MELHORES JOGOS OFFLINE PARA CELULAR 2026 (parecem de console)
+2. Os 7 Melhores Jogos OFFLINE para Celular em 2026
+3. TOP 7 Jogos OFFLINE para Android e iPhone 2026
 
 ## Descrição
-7 jogos de celular que rodam 100% OFFLINE e parecem de console, do 7 ao 1. O número 2 é brasileiro!
+Os 7 melhores jogos offline para celular em 2026: rodam 100% SEM INTERNET e parecem de console, do 7 ao 1. O número 2 é brasileiro!
 
 Qual desses você já jogou? Comenta aí 👇
 
