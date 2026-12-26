@@ -43,6 +43,26 @@ SEG += [
              ('existe', 13.4, (1.35, .5, .45))],
       pops=[('celular', 'ISSO É CELULAR?!'), ('offline', '✈ 100% OFFLINE'), ('pago', 'É PAGO')]),
 ]
+SEG += [
+ dict(n='abre', card=False, voz=['00-gancho', '01-promessa', '02-regra', '03-antecipa'],
+      tiros=[('esse', ('gr', 14.2)), ('celular', ('gr', 9.4)), ('modo', ('gr', 2.4)), ('internet', ('gr', 17.4)), ('print', ('gr', 15.0, ), (1.35, .5, .45)),
+             ('eu', ('sf', 24.0)), ('monte', ('itd', 24.2), (1.3, .6, .4)), ('achar', ('gv', 20.4)), ('parecem', ('dc', 17.4)), ('console', ('oh', 2.4)),
+             ('número', ('dd', 51.4)), ('graça', ('gr', 19.6)), ('cola', ('gr', 9.4), (1.35, .5, .45)),
+             ('regra', ('oh', 12.4)), ('offline', ('dd', 55.4)), ('ônibus', ('gv', 13.4)), ('avião', ('dc', 26.4)), ('banheiro', ('itd', 31.0)),
+             ('internet', ('sf', 28.6)), ('vou', ('sf', 49.3)), ('até', ('gr', 14.2), (1.3, .5, .45)),
+             ('número', ('dd', 16.4)), ('parece', ('gr', 3.4)), ('antes', ('sf', 36.5)), ('fala', ('itd', 37.5)), ('qual', ('dc', 42.4)), ('bora', ('sf', 46.7))],
+      pops=[('celular', 'ISSO É CELULAR'), ('avião', '✈ MODO AVIÃO'), ('print', 'NÃO É PS5'), ('7', '7 JOGOS OFFLINE'), ('console', 'CARA DE CONSOLE'),
+            ('offline', '✈ 100% OFFLINE'), ('ônibus', 'ÔNIBUS • AVIÃO • BANHEIRO'), ('vou', 'DO #7 AO #1'), ('brasileiro', '#2 É BRASILEIRO'),
+            ('ps', '#1 = PS4 NO BOLSO'), ('comentários', 'QUAL VOCÊ JÁ JOGOU?')]),
+ dict(n='like', card=False, voz='08-like',
+      tiros=[('se', ('oh', 26.4)), ('like', ('dc', 12.4)), ('3', ('dd', 58.4)), ('nível', ('gr', 12.4)), ('número', ('gr', 19.6), (1.35, .5, .45))],
+      pops=[('like', 'DEIXA O LIKE'), ('3', 'TOP 3 É OUTRO NÍVEL')]),
+ dict(n='fim', card=False, voz=['12-encerramento-a', '13-encerramento-b'], fim=11.0,
+      tiros=[('esses', ('sf', 49.3)), ('baixou', ('gv', 24.4)), ('vídeo', ('dc', 49.4)), ('agora', ('oh', 14.4)), ('inscreve', ('dd', 27.4)),
+             ('semana', ('gr', 2.4)), ('perder', ('gv', 19.4)), ('mais', ('gv', 22.4)), ('online', ('dc', 12.4)), ('clica', ('oh', 5.4)),
+             ('valeu', ('gr', 9.4))],
+      pops=[('7', 'ESSES SÃO OS 7'), ('inscreve', 'INSCREVA-SE'), ('semana', 'JOGO NOVO TODA SEMANA'), ('clica', 'ASSISTA ESSE AQUI')]),
+]
 CARD = 1.0
 
 def palavras(al):
@@ -171,45 +191,93 @@ def impacto():
     n = int(0.5 * SR); t = np.arange(n) / SR
     return np.sin(2 * np.pi * (40 + 90 * np.exp(-t * 20)) * t) * np.exp(-t * 7)
 
+FONTES = {'sf': (f'{UP}/54dd5511-596763.mp4', '980:552:149:4'), 'itd': (f'{UP}/f84cada5-596782.mp4', '980:552:149:4'),
+          'gv': (f'{UP}/751fca5f-596816.mp4', '980:552:149:4'), 'dc': (f'{UP}/4b9c8049-596817.mp4', '980:552:148:4'),
+          'oh': (f'{UP}/24d3a05e-596818.mp4', '980:552:149:4'), 'dd': (f'{UP}/89fad1bd-596819.mp4', '924:520:174:2'),
+          'gr': (f'{UP}/4a567e10-596822.mp4', '1080:606:0:1')}
+
+def voz(seg, pasta):
+    vs = seg['voz'] if isinstance(seg['voz'], list) else [seg['voz']]
+    if len(vs) == 1: return json.load(open(f'{NAR}/{vs[0]}.json')), f'{NAR}/{vs[0]}.mp3'
+    GAP = 0.35; al = {'characters': [], 'character_start_times_seconds': [], 'character_end_times_seconds': []}; off = 0; partes = []
+    for v in vs:
+        a = json.load(open(f'{NAR}/{v}.json'))
+        al['characters'] += a['characters'] + [' ']
+        al['character_start_times_seconds'] += [x + off for x in a['character_start_times_seconds']] + [off + a['character_end_times_seconds'][-1]]
+        al['character_end_times_seconds'] += [x + off for x in a['character_end_times_seconds']] + [off + a['character_end_times_seconds'][-1]]
+        d = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f'{NAR}/{v}.mp3'], capture_output=True, text=True).stdout)
+        partes.append((v, off)); off += d + GAP
+    fl = ''.join(f'[{i}:a]adelay={int(o * 1000)}:all=1[a{i}];' for i, (v, o) in enumerate(partes)) + ''.join(f'[a{i}]' for i in range(len(partes))) + f'amix=inputs={len(partes)}:normalize=0'
+    ins = sum([['-i', f'{NAR}/{v}.mp3'] for v, o in partes], [])
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', *ins, '-filter_complex', fl, '-ac', '1', '-ar', str(SR), f'{pasta}/voz.wav'], check=True)
+    al['character_end_times_seconds'][-1] = al['character_end_times_seconds'][-2]
+    return al, f'{pasta}/voz.wav'
+
+def telafinal(path):
+    im = Image.new('RGBA', (W, H), (6, 6, 12, 200)); d = ImageDraw.Draw(im)
+    fn = fonte(96); t = 'ASSISTA TAMBÉM'; bb = d.textbbox((0, 0), t, font=fn)
+    d.text((W // 2 - (bb[2] - bb[0]) // 2 - bb[0], 110), t, font=fn, fill=(255, 210, 0), stroke_width=6, stroke_fill=(0, 0, 0))
+    d.rounded_rectangle([170, 330, 170 + 860, 330 + 484], 26, outline=(255, 255, 255), width=8)
+    d.ellipse([1300, 380, 1300 + 380, 380 + 380], outline=(255, 255, 255), width=8)
+    fn2 = fonte(64); t2 = 'INSCREVA-SE'; bb = d.textbbox((0, 0), t2, font=fn2); bw = bb[2] - bb[0]
+    d.rounded_rectangle([1490 - bw // 2 - 30, 800, 1490 + bw // 2 + 30, 890], 20, fill=(229, 57, 53))
+    d.text((1490 - bw // 2 - bb[0], 845 - (bb[3] + bb[1]) // 2), t2, font=fn2, fill=(255, 255, 255))
+    im.save(path)
+
 def segmento(seg):
-    al = json.load(open(f'{NAR}/{seg["voz"]}.json')); pal = palavras(al)
-    vdur = al['character_end_times_seconds'][-1]; T0 = CARD - 0.1; tot = T0 + vdur + 0.6
+    pasta = f'{TMP}/{seg["n"]}'; os.makedirs(pasta, exist_ok=True)
+    temcard = seg.get('card', True); CD = CARD if temcard else 0.0
+    al, vozpath = voz(seg, pasta); pal = palavras(al)
+    vdur = al['character_end_times_seconds'][-1]; T0 = (CARD - 0.1) if temcard else 0.15; vend = T0 + vdur + 0.6
+    tot = vend + seg.get('fim', 0)
     # cortes por palavra
     idx = -1; marcas = []
     for w, s, *zf in seg['tiros']:
         idx = acha(pal, w, idx); marcas.append((T0 + pal[idx]['a'] - 0.04, s, zf[0] if zf else None))
-    marcas[0] = (CARD,) + marcas[0][1:]
-    pasta = f'{TMP}/{seg["n"]}'; os.makedirs(pasta, exist_ok=True)
-    card_frames(seg, f'{pasta}/card')
-    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-framerate', str(FPS), '-i', f'{pasta}/card/c%03d.png', '-c:v', 'libx264', '-crf', '12',
-                    '-pix_fmt', 'yuv420p', f'{pasta}/t00.mp4'], check=True)
-    lista = [f'{pasta}/t00.mp4']; fr = int(CARD * FPS); cortes = []
+    marcas[0] = (CD,) + marcas[0][1:]
+    lista = []
+    if temcard:
+        card_frames(seg, f'{pasta}/card')
+        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-framerate', str(FPS), '-i', f'{pasta}/card/c%03d.png', '-c:v', 'libx264', '-crf', '12',
+                        '-pix_fmt', 'yuv420p', f'{pasta}/t00.mp4'], check=True)
+        lista = [f'{pasta}/t00.mp4']
+    fr = int(CD * FPS); cortes = []
     for k, (a, s, zf) in enumerate(marcas):
         b = marcas[k + 1][0] if k + 1 < len(marcas) else tot
         n = round(b * FPS) - fr; out = f'{pasta}/t{k + 1:02d}.mp4'
-        tiro(seg['src'], seg['crop'], s, n / FPS, out, k, zf); lista.append(out); cortes.append(fr / FPS); fr += n
+        src, crop = (FONTES[s[0]][0], FONTES[s[0]][1]) if isinstance(s, tuple) else (seg['src'], seg['crop']); s = s[1] if isinstance(s, tuple) else s
+        tiro(src, crop, s, n / FPS, out, k, zf); lista.append(out); cortes.append(fr / FPS); fr += n
     open(f'{pasta}/lista.txt', 'w').write(''.join(f"file '{p}'\n" for p in lista))
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', f'{pasta}/lista.txt', '-c', 'copy', f'{pasta}/base.mp4'], check=True)
     # sobreposições
-    placa(seg, f'{pasta}/placa.png'); ins = ['-i', f'{pasta}/base.mp4', '-loop', '1', '-i', f'{pasta}/placa.png']
-    fc = [f"[1:v]format=rgba,fade=in:st={CARD + 0.1}:d=0.25:alpha=1,trim=duration={tot}[pl]", f"[0:v][pl]overlay=0:0:shortest=1[v0]"]
+    if temcard:
+        placa(seg, f'{pasta}/placa.png'); ins = ['-i', f'{pasta}/base.mp4', '-loop', '1', '-i', f'{pasta}/placa.png']
+        fc = [f"[1:v]format=rgba,fade=in:st={CARD + 0.1}:d=0.25:alpha=1,trim=duration={tot}[pl]", f"[0:v][pl]overlay=0:0:shortest=1[v0]"]
+    else:
+        ins = ['-i', f'{pasta}/base.mp4']; fc = ["[0:v]null[v0]"]
+    base_in = len(ins) // 2 if not temcard else 2
     last = 'v0'; idx = -1; inis = []; ii = -1
     for w, _ in seg['pops']: ii = acha(pal, w, ii); inis.append(T0 + pal[ii]['a'])
     for j, (w, txt) in enumerate(seg['pops']):
         idx = acha(pal, w, idx); a = T0 + pal[idx]['a']; b = min(a + 1.6, tot - 0.1, (inis[j + 1] - 0.05) if j + 1 < len(inis) else 1e9)
-        pop(txt, f'{pasta}/pop{j}.png'); ins += ['-loop', '1', '-i', f'{pasta}/pop{j}.png']; q = j + 2
+        pop(txt, f'{pasta}/pop{j}.png'); q = len([x for x in ins if x == '-i']); ins += ['-loop', '1', '-i', f'{pasta}/pop{j}.png']
         fc.append(f"[{q}:v]format=rgba,trim=duration={tot},fade=in:st={a}:d=0.12:alpha=1,fade=out:st={b - 0.15}:d=0.15:alpha=1[p{j}]")
         fc.append(f"[{last}][p{j}]overlay=0:0:enable='between(t,{a},{b})'[v{j + 1}]"); last = f'v{j + 1}'
     # flash branco na saída da vinheta
-    fc.append(f"[{last}]drawbox=c=white@0.85:t=fill:enable='between(t,{CARD},{CARD + 0.07})',fade=out:st={tot - 0.2}:d=0.2:color=black[vf]")
+    if seg.get('fim'):
+        telafinal(f'{pasta}/fim.png'); q = len([x for x in ins if x == '-i']); ins += ['-loop', '1', '-i', f'{pasta}/fim.png']
+        fc.append(f"[{q}:v]format=rgba,trim=duration={tot},fade=in:st={vend - 0.4}:d=0.4:alpha=1[fim]")
+        fc.append(f"[{last}][fim]overlay=0:0:enable='gte(t,{vend - 0.4})'[vfim]"); last = 'vfim'
+    flash = f"drawbox=c=white@0.85:t=fill:enable='between(t,{CARD},{CARD + 0.07})'," if temcard else ''
+    fc.append(f"[{last}]{flash}fade=out:st={tot - 0.3}:d=0.3:color=black[vf]")
     # áudio
     mix = np.zeros(int(tot * SR) + SR)
     m = musica(tot) * 0.16; mix[:len(m)] += m
-    vz = subprocess.run(['ffmpeg', '-v', 'error', '-i', f'{NAR}/{seg["voz"]}.mp3', '-f', 's16le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True).stdout
+    vz = subprocess.run(['ffmpeg', '-v', 'error', '-i', vozpath, '-f', 's16le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True).stdout
     vz = np.frombuffer(vz, np.int16) / 32768; p = int(T0 * SR)
     env = np.ones(len(mix)); env[p:p + len(vz) + SR // 4] = 0.45; env = np.convolve(env, np.ones(4000) / 4000, 'same')
     mix *= env; mix[p:p + len(vz)] += vz * 1.0
-    wh = whoosh(); q = int((CARD - 0.32) * SR); mix[q:q + len(wh)] += 0.35 * wh
+    if temcard: wh = whoosh(); q = int((CARD - 0.32) * SR); mix[q:q + len(wh)] += 0.35 * wh
     im = impacto(); q = int(0.02 * SR); mix[q:q + len(im)] += 0.6 * im
     for c in cortes[1:]:
         w2 = whoosh(0.22, False); q = int((c - 0.08) * SR); mix[q:q + len(w2)] += 0.12 * w2
@@ -217,18 +285,20 @@ def segmento(seg):
     with wave.open(f'{pasta}/audio.wav', 'wb') as wv:
         wv.setnchannels(1); wv.setsampwidth(2); wv.setframerate(SR); wv.writeframes((mix * 32767).astype(np.int16).tobytes())
     out = f'{pasta}/seg.mp4'
+    na = len([x for x in ins if x == '-i'])
     subprocess.run(['ffmpeg', '-y', '-v', 'error', *ins, '-i', f'{pasta}/audio.wav', '-filter_complex', ';'.join(fc), '-map', '[vf]',
-                    '-map', f'{len(seg["pops"]) + 2}:a', '-c:v', 'libx264', '-crf', '14', '-preset', 'slow', '-pix_fmt', 'yuv420p',
+                    '-map', f'{na}:a', '-c:v', 'libx264', '-crf', '14', '-preset', 'slow', '-pix_fmt', 'yuv420p',
                     '-c:a', 'aac', '-b:a', '256k', '-t', f'{tot:.3f}', out], check=True)
     print('segmento', seg['n'], round(tot, 2), 's')
     return out
 
 if __name__ == '__main__':
-    so = [int(a) for a in sys.argv[1:]] or [s['n'] for s in SEG]
+    so = [int(a) if a.isdigit() else a for a in sys.argv[1:]] or [s['n'] for s in SEG]
     from concurrent.futures import ProcessPoolExecutor
-    with ProcessPoolExecutor(2) as ex: outs = list(ex.map(segmento, [s for s in SEG if s['n'] in so]))
+    ORD = ['abre', 7, 6, 5, 4, 'like', 3, 2, 1, 'fim']
+    with ProcessPoolExecutor(2) as ex: outs = list(ex.map(segmento, sorted([s for s in SEG if s['n'] in so], key=lambda s: ORD.index(s['n']))))
     open(f'{TMP}/final.txt', 'w').write(''.join(f"file '{p}'\n" for p in outs))
-    dst = f'{R}/../publicacao/rafa/' + ('jogos-offline-top7.mp4' if len(outs) == 7 else 'jogos-offline-parcial.mp4')
+    dst = f'{R}/../publicacao/rafa/' + ('jogos-offline-completo.mp4' if len(outs) == 10 else 'jogos-offline-parcial.mp4')
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', f'{TMP}/final.txt', '-c:v', 'libx264', '-crf', '14',
                     '-preset', 'slow', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11',
                     '-movflags', '+faststart', dst], check=True)
