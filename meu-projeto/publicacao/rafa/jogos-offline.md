@@ -1,9 +1,9 @@
 # 7 jogos offline que parecem de console: pacote de postagem
 
-## Título (escolha 1 e teste os outros)
-1. 7 Jogos Mobile OFFLINE que Parecem de CONSOLE (sem internet)
-2. Esses Jogos de Celular Rodam SEM INTERNET e Parecem de PS4
-3. 7 Jogos OFFLINE pra Celular que Ninguém Acredita que São Mobile
+## Título (escolha 1)
+1. Ninguém acredita que isso é jogo de celular
+2. Testei no modo avião e parece PS4
+3. Isso roda no seu celular SEM INTERNET?!
 
 ## Descrição
 7 jogos de celular que rodam 100% OFFLINE e parecem de console, do 7 ao 1. O número 2 é brasileiro!
