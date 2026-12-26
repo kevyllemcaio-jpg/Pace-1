@@ -20,7 +20,30 @@ SEG = [
              ('tensão', 29.2), ('offline', 16.25, (1.4, .62, .38)), ('graça', 33.3, (1.4, .62, .38))],
       pops=[('terror', 'CARA DE FILME'), ('offline', '✈ 100% OFFLINE'), ('graça', 'COMEÇA DE GRAÇA')]),
 ]
-CARD = 1.0  # vinheta do número
+SEG += [
+ dict(n=5, nome='GRIMVALOR', tag='AÇÃO', voz='06-n5-grimvalor', src=f'{UP}/751fca5f-596816.mp4', crop='980:552:149:4',
+      tiros=[('grimvalor', 24.4), ('esse', 0.4), ('parece', 13.4), ('steam', 6.4), ('celular', 22.4), ('combate', 19.4),
+             ('preciso', 20.4), ('mundo', 1.4), ('chefe', 23.3), ('primeiros', 11.4)],
+      pops=[('steam', 'CARA DE JOGO DE PC'), ('celular', '✈ 100% OFFLINE'), ('primeiros', 'COMEÇA GRÁTIS')]),
+ dict(n=4, nome='DEAD CELLS', tag='ROGUELIKE', voz='07-n4-deadcells', src=f'{UP}/4b9c8049-596817.mp4', crop='980:552:148:4',
+      tiros=[('dead', 49.4), ('esse', 12.4), ('console', 17.4), ('mesmo', 18.2), ('prêmio', 26.4), ('pc', 28.4),
+             ('portado', 34.4), ('celular', 42.4), ('liso', 44.2), ('offline', 24.4)],
+      pops=[('prêmio', 'PREMIADO NO PC E PS4'), ('offline', '✈ 100% OFFLINE')]),
+ dict(n=3, nome='OCEANHORN 2', tag='AVENTURA', voz='09-n3-oceanhorn2', src=f'{UP}/24d3a05e-596818.mp4', crop='980:552:149:4',
+      tiros=[('no', 12.4), ('olha', 2.4), ('switch', 14.4), ('você', 4.4), ('mundo', 26.4), ('aventura', 20.4),
+             ('dublado', 8.4), ('bolso', 5.4), ('internet', 28.4)],
+      pops=[('switch', 'PARECE SWITCH'), ('internet', '✈ 100% OFFLINE')]),
+ dict(n=2, nome='DANDARA', tag='METROIDVANIA', voz='10-n2-dandara', src=f'{UP}/89fad1bd-596819.mp4', crop='924:520:174:2',
+      tiros=[('agora', 26.4), ('orgulho', 22.4), ('dandara', 27.4), ('feito', 34.4), ('jeito', 50.4), ('você', 51.4),
+             ('nunca', 53.4), ('arte', 16.4), ('trilha', 58.4), ('show', 60.4), ('metroidvania', 33.4), ('offline', 55.4)],
+      pops=[('orgulho', 'FEITO NO BRASIL'), ('offline', '✈ 100% OFFLINE')]),
+ dict(n=1, nome='GRID AUTOSPORT', tag='CORRIDA', voz='11-n1-grid', src=f'{UP}/4a567e10-596822.mp4', crop='1080:606:0:1',
+      tiros=[('e', 2.4), ('pausa', 8.4), ('isso', 0.4), ('mesmo', 5.4), ('inteirinho', 9.4), ('gráfico', 14.2), ('física', 15.0, (1.35, .5, .45)),
+             ('campeonato', 12.4), ('tudo', 3.4, (1.35, .5, .45)), ('quando', 17.4), ('acreditei', 19.6), ('pago', 6.4, (1.35, .5, .45)), ('mais', 10.4),
+             ('existe', 13.4, (1.35, .5, .45))],
+      pops=[('celular', 'ISSO É CELULAR?!'), ('offline', '✈ 100% OFFLINE'), ('pago', 'É PAGO')]),
+]
+CARD = 1.0
 
 def palavras(al):
     ch, st, en = al['characters'], al['character_start_times_seconds'], al['character_end_times_seconds']
@@ -170,9 +193,10 @@ def segmento(seg):
     # sobreposições
     placa(seg, f'{pasta}/placa.png'); ins = ['-i', f'{pasta}/base.mp4', '-loop', '1', '-i', f'{pasta}/placa.png']
     fc = [f"[1:v]format=rgba,fade=in:st={CARD + 0.1}:d=0.25:alpha=1,trim=duration={tot}[pl]", f"[0:v][pl]overlay=0:0:shortest=1[v0]"]
-    last = 'v0'; idx = -1
+    last = 'v0'; idx = -1; inis = []; ii = -1
+    for w, _ in seg['pops']: ii = acha(pal, w, ii); inis.append(T0 + pal[ii]['a'])
     for j, (w, txt) in enumerate(seg['pops']):
-        idx = acha(pal, w, idx); a = T0 + pal[idx]['a']; b = min(a + 1.6, tot - 0.1)
+        idx = acha(pal, w, idx); a = T0 + pal[idx]['a']; b = min(a + 1.6, tot - 0.1, (inis[j + 1] - 0.05) if j + 1 < len(inis) else 1e9)
         pop(txt, f'{pasta}/pop{j}.png'); ins += ['-loop', '1', '-i', f'{pasta}/pop{j}.png']; q = j + 2
         fc.append(f"[{q}:v]format=rgba,trim=duration={tot},fade=in:st={a}:d=0.12:alpha=1,fade=out:st={b - 0.15}:d=0.15:alpha=1[p{j}]")
         fc.append(f"[{last}][p{j}]overlay=0:0:enable='between(t,{a},{b})'[v{j + 1}]"); last = f'v{j + 1}'
@@ -201,9 +225,10 @@ def segmento(seg):
 
 if __name__ == '__main__':
     so = [int(a) for a in sys.argv[1:]] or [s['n'] for s in SEG]
-    outs = [segmento(s) for s in SEG if s['n'] in so]
+    from concurrent.futures import ProcessPoolExecutor
+    with ProcessPoolExecutor(2) as ex: outs = list(ex.map(segmento, [s for s in SEG if s['n'] in so]))
     open(f'{TMP}/final.txt', 'w').write(''.join(f"file '{p}'\n" for p in outs))
-    dst = f'{R}/../publicacao/rafa/jogos-offline-7-e-6.mp4'
+    dst = f'{R}/../publicacao/rafa/' + ('jogos-offline-top7.mp4' if len(outs) == 7 else 'jogos-offline-parcial.mp4')
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', f'{TMP}/final.txt', '-c:v', 'libx264', '-crf', '14',
                     '-preset', 'slow', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11',
                     '-movflags', '+faststart', dst], check=True)
