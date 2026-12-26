@@ -1,6 +1,7 @@
 // "E se eu acordasse com os poderes do Sukuna?" — 1ª pessoa, cidade japonesa (cruzamento de Tóquio) e domínio próprio
-import { ator, pis, desliza, quadro, sm, pr, eo, ei, lerp, kick, shake, explosao, fumaca, POVO, TOQUIO } from "../../web/livre.js";
-const SUKU = { jacket: "#1d1922", pants: "#1d1922", boots: "#111015", skin: "#ecb995", hat: "messy", hair: "#f39bb6", limbs: "normal", sash: "#a51c2a", kimono: { red: "#a51c2a", gola: "#16131a" }, marcas: true, iris: "#d0101e", irisGlow: 0.5 };
+import { ator, pis, desliza, quadro as quadro0, sm, pr, eo, ei, lerp, kick, shake, explosao, fumaca, POVO, TOQUIO } from "../../web/livre.js";
+// Rei Carmesim: personagem original do canal (cabelo vermelho-escuro, quimono roxo com dourado, olhos âmbar, marcas douradas)
+const SUKU = { jacket: "#2a1640", pants: "#1e1030", boots: "#120a18", skin: "#e8b48e", hat: "messy", hair: "#8e1424", limbs: "normal", sash: "#d4a017", kimono: { red: "#d4a017", gola: "#1a0d28" }, marcas: "#e0a92a", iris: "#ffb020", irisGlow: 0.8 };
 const SS = 0.97;
 const suku = (x, z, opts = {}, ex = {}) => ator(SUKU, x, z, { expr: "smirk", blink: 0, ...opts }, { scale: SS, seed: 31, ...ex });
 const [CX, , CZ] = TOQUIO, X = CX, Z = CZ + 2, EY = 1.41 * SS, HX = X + 0.36, HY = EY - 0.1; // ele no meio do cruzamento; olhos; mão erguida
@@ -11,6 +12,10 @@ const tinta = (rgba) => (g) => { g.fillStyle = rgba; g.fillRect(0, 0, 1080, 1920
 const junta = (...fs) => (g, f) => fs.forEach((x) => x && x(g, f));
 const R = (i, k = 1) => ((Math.sin(i * 12.9898 + k * 78.233) * 43758.5453) % 1 + 1) % 1;
 
+// luz volumétrica: feixes de sol entre os prédios (cartões aditivos suaves que oscilam devagar)
+function quadro(o) { if (!o.semRaios) { const fx = (o.fx = o.fx || []), t = (o.cam?.pos?.[0] || 0) * 0.01;
+    for (let i = 0; i < 5; i++) fx.push({ key: "raio" + i, kind: "glow", cw: 128, ch: 512, x: X - 7 + i * 3.4, y: 9, z: Z - 9 - (i % 2) * 3, w: 1.6 + (i % 3) * 0.6, h: 22, rot: 0.42, draw: (p) => { const g = p.g, gr = g.createLinearGradient(0, 0, 0, 512); gr.addColorStop(0, "rgba(255,236,190,.0)"); gr.addColorStop(0.25, "rgba(255,236,190,.16)"); gr.addColorStop(1, "rgba(255,236,190,0)"); g.fillStyle = gr; g.fillRect(0, 0, 128, 512); const h = g.createLinearGradient(0, 0, 128, 0); h.addColorStop(0, "rgba(0,0,0,1)"); h.addColorStop(0.5, "rgba(0,0,0,0)"); h.addColorStop(1, "rgba(0,0,0,1)"); g.globalCompositeOperation = "destination-out"; g.fillStyle = h; g.fillRect(0, 0, 128, 512); } }); }
+  return quadro0(o); }
 // multidão andando pela faixa (ou fugindo)
 function multidao(f, n = 14, foge = 0, perto = 0) {
   return Array.from({ length: n }, (_, i) => { const dir = i % 2 ? 1 : -1, zz = Z - 3 + (i % 7) * 1.1 - perto, v = foge ? 0.09 : 0.03, x0 = X - 9 + R(i) * 18;
@@ -50,7 +55,7 @@ const DOMINIO = (p, f) => { const g = p.g, W = 1024, H = 1024; const gr = g.crea
   for (let i = 0; i < 26; i++) { const x = R(i, 7) * W, h = 60 + R(i, 8) * 120, y = 1024; g.fillStyle = `rgba(255,${60 + R(i, 9) * 80},30,.55)`; g.beginPath(); g.moveTo(x - 20, y); g.quadraticCurveTo(x + Math.sin(f * 0.3 + i) * 15, y - h, x + 20, y); g.fill(); } };
 // círculo no chão com símbolos
 const CIRCULO = (p, a) => { const g = p.g; g.translate(512, 512); g.strokeStyle = `rgba(255,40,50,${a})`; g.lineWidth = 14; g.beginPath(); g.arc(0, 0, 480, 0, 7); g.stroke(); g.lineWidth = 6; g.beginPath(); g.arc(0, 0, 400, 0, 7); g.stroke(); g.beginPath(); g.arc(0, 0, 240, 0, 7); g.stroke();
-  g.fillStyle = `rgba(255,60,60,${a})`; g.font = "900 64px serif"; g.textAlign = "center"; const S = "呪領域展開伏魔御厨子"; for (let i = 0; i < 18; i++) { g.save(); g.rotate(i * 0.349); g.fillText(S[i % S.length], 0, -425); g.restore(); }
+  g.lineWidth = 7; for (let i = 0; i < 18; i++) { g.save(); g.rotate(i * 0.349); g.translate(0, -440); const k = i % 4; g.beginPath(); if (k === 0) { g.moveTo(-18, 18); g.lineTo(0, -22); g.lineTo(18, 18); g.moveTo(-10, 4); g.lineTo(10, 4); } else if (k === 1) { g.arc(0, 0, 16, 0, 7); g.moveTo(0, -24); g.lineTo(0, 24); } else if (k === 2) { g.moveTo(-18, -16); g.lineTo(18, -16); g.lineTo(-18, 18); g.lineTo(18, 18); } else { g.moveTo(-16, -18); g.lineTo(16, 18); g.moveTo(16, -18); g.lineTo(-16, 18); g.moveTo(0, -24); g.lineTo(0, 24); } g.stroke(); g.restore(); } // runas inventadas
   for (let i = 0; i < 6; i++) { g.save(); g.rotate(i * 1.047); g.beginPath(); g.moveTo(0, -400); g.lineTo(0, -240); g.stroke(); g.restore(); } };
 const anelEnergia = (fx, x, y, z, t, cor = "255,40,60", w = 6) => t > 0 && t < 1 && fx.push({ key: "anelE" + cor + Math.round(t * 10), kind: "glow", cw: 256, ch: 256, x, y, z, w: w * t, h: w * t * 0.35, flat: false, draw: (p) => { const g = p.g; g.strokeStyle = `rgba(${cor},${1 - t})`; g.lineWidth = 10; g.beginPath(); g.ellipse(128, 128, 120, 120, 0, 0, 7); g.stroke(); } });
 
@@ -143,7 +148,7 @@ export function dominio(c) {
   const gente = [suku(X, Z, { pose: f >= ex ? "abre" : undefined, expr: "evil", look: 0 })];
   const cam = f < ex ? desliza(c, { pos: [X, EY + 0.01, Z + 1.0], look: [X, EY + 0.01, Z], fov: 30 }, { pos: [X, EY + 0.01, Z + 0.8], look: [X, EY + 0.01, Z], fov: 28 }, pr(f, c.a, ex))
     : desliza(c, { pos: [X, 1.4, Z + 3.4], look: [X, 1.2, Z], fov: 50 }, { pos: [X + 0.3, 4.6, Z + 7], look: [X, 2.5, Z - 6], fov: 58 }, sm(pr(f, ex + 10, c.b)));
-  return quadro({ luz: "golden", dim: lerp(0.8, 0.55, esc), cam: shake(cam, f, f >= dm && f < dm + 16 ? 0.8 : 0), foco: [X, 1.3, Z], gente, fx, pts, flash: f >= dm && f < dm + 3 ? [0.4, 0.25, 0.1][f - dm] : 0, over: junta(tinta(`rgba(120,0,10,${esc * 0.25})`), preto(esc * (1 - troca) * 0.45)) });
+  return quadro({ semRaios: troca > 0.5, luz: "golden", dim: lerp(0.8, 0.55, esc), cam: shake(cam, f, f >= dm && f < dm + 16 ? 0.8 : 0), foco: [X, 1.3, Z], gente, fx, pts, flash: f >= dm && f < dm + 3 ? [0.4, 0.25, 0.1][f - dm] : 0, over: junta(tinta(`rgba(120,0,10,${esc * 0.25})`), preto(esc * (1 - troca) * 0.45)) });
 }
 export function poder(c) {
   const { f } = c, fx = [], pts = [];
@@ -153,7 +158,7 @@ export function poder(c) {
   for (let i = 0; i < 48; i++) { const y = 0.1 + ((f - c.a) * 0.01 * (0.6 + R(i)) + R(i, 2) * 0.5) % 3.2, a = R(i, 3) * 6.28, r = 0.9 + R(i, 4) * 4.5; pedra(fx, X + Math.cos(a) * r, y, Z - 0.8 + Math.sin(a) * r * 0.6, 0.1 + R(i, 5) * 0.28, f * 0.03 * (R(i, 6) - 0.5), "fl" + (i % 3)); } // escombros procedurais
   const gente = [suku(X, Z, { pose: "abre", expr: "evil", look: 0 })];
   const cam = desliza(c, { pos: [X + 0.4, 1.3, Z + 3.0], look: [X, 1.25, Z], fov: 48 }, { pos: [X, EY - 0.05, Z + 1.5], look: [X, EY - 0.08, Z], fov: 36 }, sm(pr(f, c.a, c.b)));
-  return quadro({ luz: "golden", dim: 0.55, cam, foco: [X, EY, Z], gente, fx, pts, over: tinta("rgba(120,0,10,.22)") });
+  return quadro({ semRaios: true, luz: "golden", dim: 0.55, cam, foco: [X, EY, Z], gente, fx, pts, over: tinta("rgba(120,0,10,.22)") });
 }
 export function final(c) {
   const { f } = c, de = c.em("derrotar", c.b - 30), fx = [], pts = [];

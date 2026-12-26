@@ -4,6 +4,25 @@ import * as THREE from "three";
 import { lam } from "../../kit/motor.js";
 import { facadeHD, roofHD, planksHD, ctex } from "../../kit/paint.js";
 import { construir as cidade } from "../../coracao/web/world.js";
+import { Reflector } from "three/examples/jsm/objects/Reflector.js";
+// ---- PBR procedural: mapa de relevo (normal) e rugosidade gerados por código ----
+const _pbr = new Map();
+function pbrMapas(nome, w, h, altura, rugos) {
+  if (_pbr.has(nome)) return _pbr.get(nome);
+  const H = new Float32Array(w * h); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) H[y * w + x] = altura(x, y);
+  const mk = () => { const c = document.createElement("canvas"); c.width = w; c.height = h; return c; };
+  const cn = mk(), gn = cn.getContext("2d"), dn = gn.createImageData(w, h), cr = mk(), gr = cr.getContext("2d"), dr = gr.createImageData(w, h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = y * w + x, hx = H[y * w + ((x + 1) % w)] - H[y * w + ((x - 1 + w) % w)], hy = H[((y + 1) % h) * w + x] - H[((y - 1 + h) % h) * w + x];
+    let nx = -hx * 2, ny = -hy * 2, nz = 1; const m = Math.hypot(nx, ny, nz); nx /= m; ny /= m; nz /= m;
+    dn.data[i * 4] = (nx * 0.5 + 0.5) * 255; dn.data[i * 4 + 1] = (ny * 0.5 + 0.5) * 255; dn.data[i * 4 + 2] = nz * 255; dn.data[i * 4 + 3] = 255;
+    const [r, mt] = rugos(x, y, H[i]); dr.data[i * 4] = 255; dr.data[i * 4 + 1] = r * 255; dr.data[i * 4 + 2] = mt * 255; dr.data[i * 4 + 3] = 255; }
+  gn.putImageData(dn, 0, 0); gr.putImageData(dr, 0, 0);
+  const tn = new THREE.CanvasTexture(cn), tr = new THREE.CanvasTexture(cr); tn.wrapS = tn.wrapT = tr.wrapS = tr.wrapT = THREE.RepeatWrapping;
+  const out = { normalMap: tn, roughnessMap: tr, metalnessMap: tr }; _pbr.set(nome, out); return out;
+}
+const ruido = (x, y, s) => { const v = Math.sin(x * 12.9898 * s + y * 78.233 * s) * 43758.5453; return v - Math.floor(v); };
+const fbm = (x, y) => { let v = 0, a = 0.5, f = 1 / 32; for (let k = 0; k < 4; k++) { const X = x * f, Y = y * f, xi = Math.floor(X), yi = Math.floor(Y), tx = X - xi, ty = Y - yi, sx = tx * tx * (3 - 2 * tx), sy = ty * ty * (3 - 2 * ty);
+  const n = (i, j) => ruido(i, j, 1.7 + k); v += a * ((n(xi, yi) * (1 - sx) + n(xi + 1, yi) * sx) * (1 - sy) + (n(xi, yi + 1) * (1 - sx) + n(xi + 1, yi + 1) * sx) * sy); a *= 0.5; f *= 2; } return v; };
 const box = (w, h, d, m, x, y, z, ry = 0) => { const g = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); g.position.set(x, y + h / 2, z); g.rotation.y = ry; g.castShadow = g.receiveShadow = true; return g; };
 const cor = (c) => lam("c" + c, () => ({ color: c }));
 export const CASA = [75, 0, 32], PORTA = [75, 0, 36.9], QUINTAL = [75, 0, 40], ESCOLA = [250, 0, 200], CAMPO = [40, 0, 80], AUDITORIO = [300, 0, 200], SHOPPING = [360, 0, 200], LAB = [440, 0, 200], PARQUE = [-60, 0, 60], QUADRA = [820, 0, 200], FERRO = [620, 0, 200], MIRANTE = [720, 0, 200], CORREDOR = [720, 0, 320], TEMPLO = [920, 0, 200], TOQUIO = [920, 0, 320], TERRACO = [1100, 0, 200];
@@ -173,17 +192,22 @@ export function construir(M) {
   // CRUZAMENTO DE TÓQUIO à noite: faixas em X, prédios com letreiros de neon, máquinas de bebida
   { const [cx2, , cz2] = TOQUIO;
     const asf = ctex("asfaltoTk", 1024, 1024, (g) => { g.fillStyle = "#2b2d36"; g.fillRect(0, 0, 1024, 1024); g.fillStyle = "#e8e8e8"; const faixa = (x0, y0, dx, dy, n, vert) => { for (let k = 0; k < n; k++) vert ? g.fillRect(x0 + k * 40, y0, 22, dy) : g.fillRect(x0, y0 + k * 40, dx, 22); }; faixa(300, 120, 0, 110, 11, true); faixa(300, 794, 0, 110, 11, true); faixa(120, 300, 110, 0, 11, false); faixa(794, 300, 110, 0, 11, false); g.save(); g.translate(512, 512); g.rotate(Math.PI / 4); for (let k = -6; k <= 6; k++) g.fillRect(-300, k * 40, 600, 0); g.restore(); g.strokeStyle = "#e8e8e8"; g.lineWidth = 14; g.setLineDash([]); g.save(); g.translate(512, 512); for (const r of [Math.PI / 4, -Math.PI / 4]) { g.save(); g.rotate(r); for (let k = -7; k <= 7; k++) g.fillRect(k * 40 - 11, -60, 22, 120); g.restore(); } g.restore(); });
-    const rua = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshLambertMaterial({ map: asf })); rua.rotation.x = -Math.PI / 2; rua.position.set(cx2, 0.02, cz2); rua.receiveShadow = true; R.add(rua);
-    const calc = cor("#8c8f99"); for (const [x, z] of [[-15, -15], [15, -15], [-15, 15], [15, 15]]) R.add(box(10, 0.18, 10, calc, cx2 + x, 0, cz2 + z));
+    const mAsf = pbrMapas("asfPBR", 512, 512, (x, y) => fbm(x * 3, y * 3) * 0.9 + ruido(x, y, 0.3) * 0.25, (x, y, h) => { const poca = fbm(x * 0.6 + 50, y * 0.6) > 0.56; return [poca ? 0.08 : 0.55 + h * 0.35, 0]; });
+    const rua = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshStandardMaterial({ map: asf, ...mAsf, normalScale: new THREE.Vector2(0.8, 0.8), metalness: 0.0, roughness: 1, transparent: true, opacity: 0.82 })); rua.rotation.x = -Math.PI / 2; rua.position.set(cx2, 0.02, cz2); rua.receiveShadow = true; R.add(rua);
+    const espelho = new Reflector(new THREE.PlaneGeometry(40, 40), { textureWidth: 540, textureHeight: 960, color: 0x8a8f9c, clipBias: 0.003 }); espelho.rotation.x = -Math.PI / 2; espelho.position.set(cx2, 0.012, cz2); R.add(espelho);
+    const mConc = pbrMapas("concPBR", 256, 256, (x, y) => fbm(x * 4, y * 4) * 0.6 + ((x % 64 < 2 || y % 64 < 2) ? -0.6 : 0), (x, y, h) => [0.75 + h * 0.2, 0]);
+    const calc = new THREE.MeshStandardMaterial({ color: "#8c8f99", ...mConc, metalness: 0, roughness: 1 }); for (const [x, z] of [[-15, -15], [15, -15], [-15, 15], [15, 15]]) R.add(box(10, 0.18, 10, calc, cx2 + x, 0, cz2 + z));
+    const janVid = (x, y) => (y % 46) >= 20 && (y % 46) < 50 && ((x - 16) % 46 + 46) % 46 < 30 && y >= 20 && x >= 16 && x < 240;
+    const mJan = pbrMapas("janPBR", 256, 1024, (x, y) => (janVid(x, y) ? -1 : 0) + fbm(x * 6, y * 6) * 0.3, (x, y) => janVid(x, y) ? [0.12, 0.85] : [0.85, 0]);
     const janelas = (nome, base) => ctex(nome, 256, 1024, (g) => { g.fillStyle = base; g.fillRect(0, 0, 256, 1024); for (let y = 20; y < 1000; y += 46) for (let x = 16; x < 240; x += 46) { g.fillStyle = (x * 7 + y * 3) % 5 < 3 ? "#ffd98a" : "#1c2033"; g.fillRect(x, y, 30, 30); } });
     const neon = (txt, c1, w, h) => ctex("neon" + txt, 512, 160, (g) => { g.fillStyle = "#14121c"; g.fillRect(0, 0, 512, 160); g.strokeStyle = c1; g.lineWidth = 10; g.strokeRect(8, 8, 496, 144); g.fillStyle = c1; g.shadowColor = c1; g.shadowBlur = 25; g.font = "900 96px Arial Black, Arial"; g.textAlign = "center"; g.fillText(txt, 256, 112); });
     [[-15, -15, 34, "#3a3f5c", "RAMEN", "#ff3b7f"], [15, -15, 40, "#2f3550", "GAMES", "#3ad6ff"], [-15, 15, 26, "#41394f", "KARAOKÊ", "#ffd23f"], [15, 15, 30, "#353a52", "ANIME", "#7cff6b"], [-3, -32, 46, "#2c3148", "TÓQUIO", "#ff6b3a"], [9, -32, 38, "#383d58", "SUSHI", "#ff3b7f"]].forEach(([x, z, h, base, txt, c1], i) => {
-      const m = new THREE.MeshLambertMaterial({ map: janelas("jan" + i, base) }); const b = new THREE.Mesh(new THREE.BoxGeometry(9, h, 9), [m, m, cor("#22252f"), cor("#22252f"), m, m]); b.position.set(cx2 + x, h / 2, cz2 + z); R.add(b);
+      const m = new THREE.MeshStandardMaterial({ map: janelas("jan" + i, base), ...mJan, emissiveMap: janelas("jan" + i, "#000000"), emissive: new THREE.Color("#ffd98a"), emissiveIntensity: 0.6, metalness: 1, roughness: 1 }); const b = new THREE.Mesh(new THREE.BoxGeometry(9, h, 9), [m, m, cor("#22252f"), cor("#22252f"), m, m]); b.position.set(cx2 + x, h / 2, cz2 + z); R.add(b);
       const pl = new THREE.Mesh(new THREE.PlaneGeometry(6, 1.9), new THREE.MeshBasicMaterial({ map: neon(txt, c1) })); pl.position.set(cx2 + x, Math.min(h - 3, 10), cz2 + z + 4.56 * (z < 0 ? 1 : -1)); if (z > 0) pl.rotation.y = Math.PI; R.add(pl);
       const vt = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 7), new THREE.MeshBasicMaterial({ map: ctex("vneon" + i, 96, 512, (g) => { g.fillStyle = "#14121c"; g.fillRect(0, 0, 96, 512); g.fillStyle = c1; g.shadowColor = c1; g.shadowBlur = 20; for (let k = 0; k < 5; k++) g.fillRect(24, 30 + k * 96, 48, 60); }) })); vt.position.set(cx2 + x + (x < 0 ? 4.56 : -4.56), 6, cz2 + z + (z < 0 ? 3 : -3)); vt.rotation.y = x < 0 ? Math.PI / 2 : -Math.PI / 2; R.add(vt); });
     // instanciamento procedural: centenas de prédios até o horizonte num único InstancedMesh (posição, altura e cor por instância)
     { let sem = 1337; const rnd = () => ((sem = (sem * 16807) % 2147483647) / 2147483647);
-      const jan = janelas("janInst", "#ffffff"), mat = new THREE.MeshLambertMaterial({ map: jan });
+      const jan = janelas("janInst", "#ffffff"), mat = new THREE.MeshStandardMaterial({ map: jan, ...mJan, metalness: 1, roughness: 1 });
       const cel = []; for (let gx = -132; gx <= 132; gx += 11) for (let gz = -132; gz <= 132; gz += 11) { const ax = Math.abs(gx), az = Math.abs(gz); if (ax < 24 && az < 40) continue; if (rnd() < 0.18) continue; cel.push([gx + (rnd() - 0.5) * 3, gz + (rnd() - 0.5) * 3, Math.max(ax, az)]); }
       const inst = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), mat, cel.length), mt = new THREE.Matrix4(), q = new THREE.Quaternion(), tons = ["#4a5878", "#5d6a86", "#3e4862", "#6f7890", "#545d78", "#7a6f8e", "#40556e"];
       cel.forEach(([x, z, dist], i) => { const w = 6 + rnd() * 4, h = 10 + rnd() * 26 + dist * 0.25 * rnd(); mt.compose(new THREE.Vector3(cx2 + x, h / 2, cz2 + z), q, new THREE.Vector3(w, h, w)); inst.setMatrixAt(i, mt); inst.setColorAt(i, new THREE.Color(tons[Math.floor(rnd() * tons.length)])); });

@@ -1,18 +1,18 @@
 # Títulos e descrições — Sukuna e Gojo vs Sukuna
 
-## 1. Sukuna
+## 1. Rei Carmesim (personagem original)
 
-**Título:** E se eu acordasse com os poderes do Sukuna? 👹
+**Título:** E se eu acordasse com os poderes do Rei Carmesim? 👹
 
 **Descrição:**
-E se você acordasse amanhã com os poderes do Rei das Maldições? 👹
+E se você acordasse amanhã com os poderes do Rei Carmesim? 👹
 Cortes invisíveis, chamas que incendeiam o céu, regeneração sobrenatural e a temida Expansão de Domínio… no meio de Tóquio! 🔥
 
 Será que alguém conseguiria derrotar esse poder? Comenta aí 👇
 
 👉 Se inscreva no Caiotyk para mais "E se…?" animados!
 
-#Sukuna #JujutsuKaisen #ESe #Anime #Shorts #Animação #Caiotyk
+#ReiCarmesim #ESe #Superpoderes #Anime #Shorts #Animação #Caiotyk
 
 ---
 
