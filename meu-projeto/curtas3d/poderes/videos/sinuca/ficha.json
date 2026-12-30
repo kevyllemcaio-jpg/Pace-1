@@ -1,0 +1,205 @@
+{
+ "titulo": "e se você pausasse o mundo na sinuca com seu tio!? 🎱",
+ "proprio": true,
+ "protagonista": "tyk",
+ "parceiro": "kairo",
+ "capa": {
+  "quadro": 0,
+  "l1": "PAUSEI O MUNDO",
+  "l2": ""
+ },
+ "linhas": [
+  {
+   "texto": "Seu tio apostou cinquenta reais que você não encaçapa essa bola. Logo essa, colada na tabela. E ele já tá rindo da sua cara antes de você tacar.",
+   "cena": "abre",
+   "musica": "leve",
+   "sfx": [
+    [
+     0,
+     "taco",
+     0.5
+    ],
+    [
+     "cinquenta",
+     "pop",
+     0.4
+    ],
+    [
+     "rindo",
+     "risada",
+     0.35
+    ]
+   ]
+  },
+  {
+   "texto": "Aí você fecha o olho com força, o coração dispara... e o mundo simplesmente para. O copo fica no ar. O relógio trava. Você pode pausar tudo por dez segundos.",
+   "cena": "poder",
+   "musica": "suave",
+   "sfx": [
+    [
+     0,
+     "whoosh",
+     0.4
+    ],
+    [
+     "mundo",
+     "pausa",
+     0.7
+    ],
+    [
+     "relógio",
+     "ting",
+     0.35
+    ],
+    [
+     "dez",
+     "tingalto",
+     0.4
+    ]
+   ]
+  },
+  {
+   "texto": "Regra simples: pausou, você mexe no que quiser. Despausou, ninguém viu nada. Mas passou de dez segundos, já era: todo mundo vê.",
+   "cena": "regra",
+   "musica": "leve",
+   "sfx": [
+    [
+     0,
+     "whoosh",
+     0.4
+    ],
+    [
+     "mexe",
+     "pop",
+     0.45
+    ],
+    [
+     "despausou",
+     "despausa",
+     0.6
+    ],
+    [
+     "era",
+     "lowhit",
+     0.5
+    ]
+   ]
+  },
+  {
+   "texto": "Uma bola. Duas. Três. Você pausa de novo, e de novo, e de novo. A mesa tá limpando sozinha, e seu tio já tá coçando a cabeça sem entender nada.",
+   "cena": "escala",
+   "musica": "tenso",
+   "sfx": [
+    [
+     0,
+     "whoosh",
+     0.4
+    ],
+    [
+     "uma",
+     "taco",
+     0.6
+    ],
+    [
+     "duas",
+     "taco",
+     0.6
+    ],
+    [
+     "tres",
+     "taco",
+     0.6
+    ],
+    [
+     "novo",
+     "pausa",
+     0.45
+    ],
+    [
+     "cabeça",
+     "boing",
+     0.4
+    ]
+   ]
+  },
+  {
+   "texto": "Só tem um problema: sua mãe nunca pausa. Mãe é imune. E ela acabou de entrar no bar, andando normal, com o chinelo na mão.",
+   "cena": "mae",
+   "musica": "tenso",
+   "sfx": [
+    [
+     0,
+     "whoosh",
+     0.4
+    ],
+    [
+     "problema",
+     "scratch",
+     0.6
+    ],
+    [
+     "nunca",
+     "lowhit",
+     0.7
+    ],
+    [
+     "imune",
+     "boing",
+     0.35
+    ],
+    [
+     "chinelo",
+     "thud",
+     0.6
+    ]
+   ]
+  },
+  {
+   "texto": "E é por isso que até hoje você nunca mais apostou na sinuca com seu tio.",
+   "cena": "fim",
+   "musica": "fim",
+   "sfx": [
+    [
+     0,
+     "whoosh",
+     0.4
+    ],
+    [
+     "isso",
+     "crash",
+     0.35
+    ],
+    [
+     "sinuca",
+     "taco",
+     0.5
+    ]
+   ]
+  }
+ ],
+ "legenda_chave": [
+  "cinquenta",
+  "reais",
+  "bola",
+  "tio",
+  "pausar",
+  "mundo",
+  "para",
+  "copo",
+  "relógio",
+  "dez",
+  "segundos",
+  "pausou",
+  "despausou",
+  "era",
+  "uma",
+  "duas",
+  "três",
+  "sozinha",
+  "mãe",
+  "nunca",
+  "imune",
+  "chinelo",
+  "sinuca"
+ ]
+}

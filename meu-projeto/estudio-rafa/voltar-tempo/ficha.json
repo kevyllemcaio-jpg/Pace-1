@@ -1,0 +1,334 @@
+{
+ "titulo": "e se você pudesse voltar 10 segundos no tempo!? ⏪",
+ "chave": {
+  "feijão": "laranja",
+  "derrubou": "vermelho",
+  "teto": "vermelho",
+  "estala": "azul",
+  "tempo": "azul",
+  "trás": "azul",
+  "segundos": "amarelo",
+  "dez": "amarelo",
+  "gol": "verde",
+  "bicicleta": "verde",
+  "ri": "rosa",
+  "branco": "vermelho",
+  "velhinho": "vermelho",
+  "oitenta": "vermelho",
+  "enrugado": "vermelho",
+  "cai": "vermelho",
+  "senhor": "vermelho",
+  "mãe": "vermelho"
+ },
+ "linhas": [
+  {
+   "texto": "Você tava ajudando na cozinha e derrubou o pote de feijão da sua mãe. Feijão pra todo lado, no chão, na parede, até no teto. E ela tá chegando.",
+   "img": 0,
+   "fx": [
+    "flash",
+    [
+     "derrubou",
+     "shake"
+    ],
+    [
+     "teto",
+     "shake"
+    ]
+   ],
+   "cor": "vermelho",
+   "sfx": [
+    [
+     "derrubou",
+     "lowhit",
+     0.5
+    ]
+   ],
+   "foco": [
+    0.5,
+    0.38
+   ]
+  },
+  {
+   "texto": "No desespero, você estala os dedos, e tudo para. Um relógio azul gigante aparece no ar, e o tempo começa a correr pra trás.",
+   "img": 1,
+   "fx": [
+    [
+     "estala",
+     "ring"
+    ],
+    [
+     "trás",
+     "sparks"
+    ]
+   ],
+   "cor": "azul",
+   "sfx": [
+    [
+     "estala",
+     "tingalto",
+     0.45
+    ]
+   ],
+   "foco": [
+    0.5,
+    0.45
+   ]
+  },
+  {
+   "texto": "O feijão sobe do chão, volta pra panela inteirinho, e a sua mãe entra sem saber de nada. Você descobriu: cada estalo volta dez segundos.",
+   "img": 2,
+   "fx": [
+    [
+     "sobe",
+     "speed"
+    ],
+    [
+     "descobriu",
+     "burst"
+    ]
+   ],
+   "cor": "azul",
+   "sfx": [
+    [
+     "inteirinho",
+     "pop",
+     0.4
+    ]
+   ],
+   "foco": [
+    0.5,
+    0.4
+   ]
+  },
+  {
+   "texto": "Primeiro teste: prova surpresa de matemática. Você espia as respostas na mesa do professor, estala os dedos, e entrega a prova perfeita. Dez.",
+   "img": 3,
+   "fx": [
+    [
+     "estala",
+     "ring"
+    ],
+    [
+     "dez",
+     "burst"
+    ]
+   ],
+   "cor": "amarelo",
+   "sfx": [
+    [
+     "dez",
+     "ting",
+     0.45
+    ]
+   ],
+   "foco": [
+    0.5,
+    0.38
+   ]
+  },
+  {
+   "texto": "Segundo teste: futebol na rua. Você chuta e isola a bola no telhado do vizinho. Estala. Chuta de novo, de bicicleta, e faz o gol mais bonito da história.",
+   "img": 4,
+   "fx": [
+    [
+     "estala",
+     "ring"
+    ],
+    [
+     "bicicleta",
+     "speed"
+    ],
+    [
+     "gol",
+     "burst"
+    ]
+   ],
+   "cor": "verde",
+   "sfx": [
+    [
+     "gol",
+     "cheer",
+     0.4
+    ]
+   ],
+   "foco": [
+    0.5,
+    0.4
+   ]
+  },
+  {
+   "texto": "Terceiro teste: você chama a menina mais bonita da sala pra sair. Ela ri da sua cara. Estala. Ela ri de novo. Estala. Estala. Estala.",
+   "img": 5,
+   "fx": [
+    [
+     "ri",
+     "shake"
+    ],
+    [
+     "estala",
+     "ring"
+    ]
+   ],
+   "cor": "rosa",
+   "sfx": [
+    [
+     "ri",
+     "risada",
+     0.35
+    ]
+   ],
+   "foco": [
+    0.5,
+    0.36
+   ]
+  },
+  {
+   "texto": "Só que tem um detalhe que ninguém te contou: cada estalo deixa o seu cabelo um pouco mais branco.",
+   "img": 6,
+   "fx": [
+    [
+     "branco",
+     "burst"
+    ]
+   ],
+   "cor": "vermelho",
+   "sfx": [
+    [
+     "branco",
+     "lowhit",
+     0.5
+    ]
+   ],
+   "foco": [
+    0.5,
+    0.35
+   ]
+  },
+  {
+   "texto": "Na décima tentativa, ela finalmente diz sim... pro velhinho de bengala parado na frente dela. Que é você. Com oitenta anos.",
+   "img": 7,
+   "fx": [
+    [
+     "velhinho",
+     "shake"
+    ],
+    [
+     "oitenta",
+     "burst"
+    ]
+   ],
+   "cor": "vermelho",
+   "sfx": [
+    [
+     "oitenta",
+     "boing",
+     0.45
+    ]
+   ],
+   "foco": [
+    0.5,
+    0.38
+   ]
+  },
+  {
+   "texto": "Você corre pra casa pra desfazer tudo, mas o seu dedo tá tão velho e enrugado que não estala mais. Nem um barulhinho.",
+   "img": 8,
+   "fx": [
+    [
+     "corre",
+     "speed"
+    ],
+    [
+     "mais",
+     "shake"
+    ]
+   ],
+   "cor": "vermelho",
+   "sfx": [
+    [
+     "barulhinho",
+     "pop",
+     0.35
+    ]
+   ],
+   "foco": [
+    0.5,
+    0.45
+   ]
+  },
+  {
+   "texto": "Você tenta, tenta, tenta, e no meio da tentativa esbarra na mesa, e o pote de feijão cai de novo.",
+   "img": 9,
+   "fx": [
+    [
+     "esbarra",
+     "shake"
+    ],
+    [
+     "cai",
+     "burst"
+    ]
+   ],
+   "cor": "amarelo",
+   "sfx": [
+    [
+     "cai",
+     "thud",
+     0.5
+    ]
+   ],
+   "foco": [
+    0.5,
+    0.4
+   ]
+  },
+  {
+   "texto": "Nessa hora a sua mãe entra na cozinha, olha pra você e grita: quem é esse senhor no meio do meu feijão?",
+   "img": 10,
+   "fx": [
+    [
+     "grita",
+     "burst"
+    ],
+    [
+     "senhor",
+     "shake"
+    ]
+   ],
+   "cor": "vermelho",
+   "sfx": [
+    [
+     "grita",
+     "lowhit",
+     0.5
+    ]
+   ],
+   "foco": [
+    0.5,
+    0.34
+   ]
+  },
+  {
+   "texto": "E você ajeita a bengala, respira fundo, e responde: sou eu, mãe. E o feijão tá no chão de novo.",
+   "img": 11,
+   "fx": [
+    [
+     "mãe",
+     "ring"
+    ]
+   ],
+   "cor": "azul",
+   "sfx": [
+    [
+     "feijão",
+     "ting",
+     0.4
+    ]
+   ],
+   "foco": [
+    0.5,
+    0.4
+   ]
+  }
+ ]
+}

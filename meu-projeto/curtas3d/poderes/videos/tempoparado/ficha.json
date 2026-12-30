@@ -1,0 +1,103 @@
+{
+ "titulo": "e se você pudesse PARAR o tempo... mas descobrisse que não é o único? ⏸️",
+ "proprio": true,
+ "protagonista": "tyk",
+ "parceiro": "kairo",
+ "capa": {
+  "quadro": 0,
+  "l1": "TEM MAIS ALGUÉM",
+  "l2": "NO TEMPO PARADO"
+ },
+ "legenda_chave": [
+  "inteiro",
+  "atrasado",
+  "simples",
+  "congelado",
+  "andando",
+  "continua",
+  "pessoas",
+  "baixinho",
+  "ninguém",
+  "barulho"
+ ],
+ "linhas": [
+  {
+   "texto": "Você bate palma, e o mundo inteiro para. Os pombos congelam no ar. A água da fonte vira vidro.",
+   "cena": "palma",
+   "musica": "leve",
+   "sfx": []
+  },
+  {
+   "texto": "Você usa isso pra tudo: pega lanche de graça, nunca mais chega atrasado, lê a prova na mesa do professor.",
+   "cena": "usa",
+   "musica": "leve",
+   "sfx": []
+  },
+  {
+   "texto": "A única regra é simples: no tempo parado, nada se mexe. Só você.",
+   "cena": "regra",
+   "musica": "suave",
+   "sfx": []
+  },
+  {
+   "texto": "Até que, numa tarde na praça, com o mundo congelado... um pombo cai no chão. Sozinho.",
+   "cena": "pombo",
+   "musica": "tenso",
+   "sfx": []
+  },
+  {
+   "texto": "Lá no fundo, tem um homem de casaco cinza andando. No tempo parado. E ele tá olhando pra você.",
+   "cena": "homem",
+   "musica": "tenso",
+   "sfx": []
+  },
+  {
+   "texto": "Você bate palma pra voltar o tempo. Nada. Bate de novo. O mundo continua congelado.",
+   "cena": "naovolta",
+   "musica": "tenso",
+   "sfx": []
+  },
+  {
+   "texto": "Você corre pro metrô. As pessoas paradas no meio do passo. O trem parado na boca do túnel.",
+   "cena": "metro",
+   "musica": "tenso",
+   "sfx": []
+  },
+  {
+   "texto": "Toda vez que você olha pra trás, o homem tá um pouco mais perto. Mas você nunca vê ele andando.",
+   "cena": "perto",
+   "musica": "tenso",
+   "sfx": []
+  },
+  {
+   "texto": "Ele para do seu lado, e você vê o rosto dele. É você. Mais velho. Muito mais velho.",
+   "cena": "rosto",
+   "musica": "tenso",
+   "sfx": []
+  },
+  {
+   "texto": "Ele fala baixinho: no tempo parado, você continua envelhecendo. Eu parei tantas vezes que vivi sessenta anos num segundo.",
+   "cena": "explica",
+   "musica": "tenso",
+   "sfx": []
+  },
+  {
+   "texto": "Eu voltei pra te avisar. Porque, no tempo parado... ninguém te ouve gritar.",
+   "cena": "aviso",
+   "musica": "tenso",
+   "sfx": []
+  },
+  {
+   "texto": "Ele bate palma. O mundo volta: o barulho, o trem, as pessoas. E ele sumiu.",
+   "cena": "volta",
+   "musica": "suave",
+   "sfx": []
+  },
+  {
+   "texto": "Você jura que nunca mais vai parar o tempo. Até que, no vidro do metrô, você vê um fio de cabelo branco. E você não lembra de ter parado o tempo hoje.",
+   "cena": "fim",
+   "musica": "fim",
+   "sfx": []
+  }
+ ]
+}

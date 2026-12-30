@@ -1,0 +1,106 @@
+{
+ "titulo": "e se você achasse um caderno onde todo nome escrito MORRE à meia-noite? 📓",
+ "proprio": true,
+ "protagonista": "tyk",
+ "parceiro": "kairo",
+ "capa": {
+  "quadro": 0,
+  "l1": "ESCREVI O NOME",
+  "l2": "DO MEU AMIGO"
+ },
+ "legenda_chave": [
+  "caderno",
+  "brincadeira",
+  "Meia-noite",
+  "seguinte",
+  "Naquela",
+  "Embaixo",
+  "quintal",
+  "cinquenta",
+  "reconhece",
+  "estivesse",
+  "entende",
+  "segundos",
+  "carteira"
+ ],
+ "linhas": [
+  {
+   "texto": "Você acha um caderno preto no corredor da escola. Na primeira página, tá escrito: todo nome escrito aqui morre à meia-noite.",
+   "cena": "achou",
+   "musica": "tenso",
+   "sfx": []
+  },
+  {
+   "texto": "Você ri. E, só de brincadeira, escreve o nome do Caio, o valentão que te empurra no armário todo dia.",
+   "cena": "escreve",
+   "musica": "leve",
+   "sfx": []
+  },
+  {
+   "texto": "Meia-noite chega. Nada acontece. Você joga o caderno no lixo e vai dormir rindo.",
+   "cena": "meianoite",
+   "musica": "suave",
+   "sfx": []
+  },
+  {
+   "texto": "No dia seguinte, a escola inteira tá em silêncio. A carteira do Caio tá vazia. E ninguém sabe explicar o que aconteceu.",
+   "cena": "silencio",
+   "musica": "tenso",
+   "sfx": []
+  },
+  {
+   "texto": "Naquela noite, você entra no quarto... e o caderno tá em cima da sua cama. Você jogou ele no lixo. Você tem certeza.",
+   "cena": "cama",
+   "musica": "tenso",
+   "sfx": []
+  },
+  {
+   "texto": "Você abre. Embaixo do nome do Caio, tem uma letra que não é a sua: gostei. Escreve mais um.",
+   "cena": "letra",
+   "musica": "tenso",
+   "sfx": []
+  },
+  {
+   "texto": "Você rasga a página, queima no quintal e vai dormir com a luz acesa.",
+   "cena": "queima",
+   "musica": "tenso",
+   "sfx": []
+  },
+  {
+   "texto": "Onze e cinquenta e nove. O caderno abre sozinho em cima da mesa. A caneta levanta. E começa a escrever, devagar.",
+   "cena": "caneta",
+   "musica": "tenso",
+   "sfx": []
+  },
+  {
+   "texto": "Você reconhece a primeira letra. Depois a segunda. É o seu nome.",
+   "cena": "nome",
+   "musica": "tenso",
+   "sfx": []
+  },
+  {
+   "texto": "Você risca com força. Mas a tinta volta, letra por letra, como se o papel estivesse sangrando.",
+   "cena": "risca",
+   "musica": "tenso",
+   "sfx": []
+  },
+  {
+   "texto": "E aí você entende a regra que ninguém leu: o caderno precisa de um nome por noite. Se você não der um... ele escreve o seu.",
+   "cena": "regra",
+   "musica": "tenso",
+   "sfx": []
+  },
+  {
+   "texto": "Faltam dez segundos. Com a mão tremendo, você vira a página e escreve o primeiro nome que vem na cabeça. O nome do seu melhor amigo.",
+   "cena": "escolhe",
+   "musica": "tenso",
+   "sfx": []
+  },
+  {
+   "texto": "Na manhã seguinte, a carteira dele tá vazia. Você abre a mochila, e o caderno tá lá, com uma página nova, na letra dele: por que você fez isso? E embaixo, aparecendo devagar... o seu nome.",
+   "cena": "fim",
+   "musica": "fim",
+   "sfx": []
+  }
+ ]
+}

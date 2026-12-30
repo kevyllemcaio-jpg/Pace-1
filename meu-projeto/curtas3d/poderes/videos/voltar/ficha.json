@@ -1,0 +1,277 @@
+{
+ "titulo": "e se você pudesse voltar 10 segundos no tempo!? ⏪",
+ "proprio": true,
+ "protagonista": "tyk",
+ "parceiro": "kairo",
+ "capa": {
+  "quadro": "auto",
+  "l1": "VOLTEI NO TEMPO",
+  "l2": ""
+ },
+ "legenda_chave": [
+  "feijão",
+  "derrubou",
+  "teto",
+  "estala",
+  "tempo",
+  "trás",
+  "segundos",
+  "dez",
+  "gol",
+  "bicicleta",
+  "ri",
+  "branco",
+  "velhinho",
+  "oitenta",
+  "enrugado",
+  "cai",
+  "senhor",
+  "mãe"
+ ],
+ "linhas": [
+  {
+   "texto": "Você tava ajudando na cozinha e derrubou o pote de feijão da sua mãe. Feijão pra todo lado, no chão, na parede, até no teto. E ela tá chegando.",
+   "cena": "derruba",
+   "musica": "tenso",
+   "sfx": [
+    [
+     0,
+     "whoosh",
+     0.4
+    ],
+    [
+     "derrubou",
+     "crash",
+     0.5
+    ],
+    [
+     "chegando",
+     "thud",
+     0.4
+    ]
+   ]
+  },
+  {
+   "texto": "No desespero, você estala os dedos, e tudo para. Um relógio azul gigante aparece no ar, e o tempo começa a correr pra trás.",
+   "cena": "estala",
+   "musica": "suave",
+   "sfx": [
+    [
+     "estala",
+     "pausa",
+     0.7
+    ],
+    [
+     "relógio",
+     "tingalto",
+     0.4
+    ],
+    [
+     "trás",
+     "despausa",
+     0.5
+    ]
+   ]
+  },
+  {
+   "texto": "O feijão sobe do chão, volta pra panela inteirinho, e a sua mãe entra sem saber de nada. Você descobriu: cada estalo volta dez segundos.",
+   "cena": "volta",
+   "musica": "leve",
+   "sfx": [
+    [
+     "sobe",
+     "whoosh",
+     0.45
+    ],
+    [
+     "inteirinho",
+     "pop",
+     0.4
+    ],
+    [
+     "descobriu",
+     "tingalto",
+     0.45
+    ]
+   ]
+  },
+  {
+   "texto": "Primeiro teste: prova surpresa de matemática. Você espia as respostas na mesa do professor, estala os dedos, e entrega a prova perfeita. Dez.",
+   "cena": "prova",
+   "musica": "leve",
+   "sfx": [
+    [
+     "estala",
+     "pausa",
+     0.5
+    ],
+    [
+     "dez",
+     "ting",
+     0.45
+    ]
+   ]
+  },
+  {
+   "texto": "Segundo teste: futebol na rua. Você chuta e isola a bola no telhado do vizinho. Estala. Chuta de novo, de bicicleta, e faz o gol mais bonito da história.",
+   "cena": "futebol",
+   "musica": "leve",
+   "sfx": [
+    [
+     "chuta",
+     "thud",
+     0.4
+    ],
+    [
+     "estala",
+     "pausa",
+     0.5
+    ],
+    [
+     "gol",
+     "cheer",
+     0.45
+    ]
+   ]
+  },
+  {
+   "texto": "Terceiro teste: você chama a menina mais bonita da sala pra sair. Ela ri da sua cara. Estala. Ela ri de novo. Estala. Estala. Estala.",
+   "cena": "menina",
+   "musica": "leve",
+   "sfx": [
+    [
+     "ri",
+     "risada",
+     0.35
+    ],
+    [
+     "Estala",
+     "pausa",
+     0.4
+    ],
+    [
+     "Estala.",
+     "pausa",
+     0.4
+    ]
+   ]
+  },
+  {
+   "texto": "Só que tem um detalhe que ninguém te contou: cada estalo deixa o seu cabelo um pouco mais branco.",
+   "cena": "branco",
+   "musica": "tenso",
+   "sfx": [
+    [
+     "detalhe",
+     "lowhit",
+     0.45
+    ],
+    [
+     "branco",
+     "boing",
+     0.4
+    ]
+   ]
+  },
+  {
+   "texto": "Na décima tentativa, ela finalmente diz sim... pro velhinho de bengala parado na frente dela. Que é você. Com oitenta anos.",
+   "cena": "velho",
+   "musica": "leve",
+   "sfx": [
+    [
+     "sim",
+     "dingdong",
+     0.4
+    ],
+    [
+     "você",
+     "lowhit",
+     0.45
+    ],
+    [
+     "oitenta",
+     "boing",
+     0.45
+    ]
+   ]
+  },
+  {
+   "texto": "Você corre pra casa pra desfazer tudo, mas o seu dedo tá tão velho e enrugado que não estala mais. Nem um barulhinho.",
+   "cena": "corre",
+   "musica": "tenso",
+   "sfx": [
+    [
+     "corre",
+     "whoosh",
+     0.4
+    ],
+    [
+     "estala",
+     "scratch",
+     0.4
+    ],
+    [
+     "barulhinho",
+     "pop",
+     0.35
+    ]
+   ]
+  },
+  {
+   "texto": "Você tenta, tenta, tenta, e no meio da tentativa esbarra na mesa, e o pote de feijão cai de novo.",
+   "cena": "cai",
+   "musica": "tenso",
+   "sfx": [
+    [
+     "esbarra",
+     "thud",
+     0.45
+    ],
+    [
+     "cai",
+     "crash",
+     0.5
+    ]
+   ]
+  },
+  {
+   "texto": "Nessa hora a sua mãe entra na cozinha, olha pra você e grita: quem é esse senhor no meio do meu feijão?",
+   "cena": "mae",
+   "musica": "tenso",
+   "sfx": [
+    [
+     "grita",
+     "lowhit",
+     0.5
+    ],
+    [
+     "senhor",
+     "boing",
+     0.4
+    ]
+   ]
+  },
+  {
+   "texto": "E você ajeita a bengala, respira fundo, e responde: sou eu, mãe. E o feijão tá no chão de novo.",
+   "cena": "fim",
+   "musica": "fim",
+   "sfx": [
+    [
+     "bengala",
+     "pop",
+     0.35
+    ],
+    [
+     "mãe",
+     "ting",
+     0.4
+    ],
+    [
+     "chão",
+     "crash",
+     0.35
+    ]
+   ]
+  }
+ ]
+}
